@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1528" />
+  <title>GAURAV — Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</title>
+  <style>
+    /* =====================================================================
+       GAURAV CBT MOCK TEST HUB — DESIGN TOKENS & RESPONSIVE THEME
+       Self-contained high-contrast dark slate/blue Testbook-style UI
+    ===================================================================== */
+    :root {
+      --bg-canvas: #070d19;
+      --bg-surface: #0e1a30;
+      --bg-surface-elevated: #142442;
+      --bg-card: #101e38;
+      --bg-input: #0a1324;
+      --brand-primary: #2563eb;
+      --brand-primary-hover: #1d4ed8;
+      --brand-accent: #0ea5e9;
+      --brand-glow: rgba(37, 99, 235, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 24px rgba(2, 6, 23, 0.45);
+      --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    input, select, textarea {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 20px 20px 64px;
+      }
+    }
+
+    /* Top Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0d2247 0%, #13346b 55%, #0b1b36 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #2563eb, #0284c7);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+    }
+
+    .btn-pill:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(125, 211, 252, 0.5);
+    }
+
+    .btn-pill.unlocked {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #a7f3d0;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(2, 6, 23, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .dot.syncing {
+      background: var(--warning);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-value.purple { color: #c084fc; }
+    .stat-value.green { color: #34d399; }
+    .stat-value.amber { color: #fbbf24; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--brand-glow);
+    }
+
+    /* Section Containers */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .panel {
+        padding: 20px;
+      }
+    }
+
+    /* Type Summary Cards (Full Test & Chapter Test) */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .type-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .type-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .type-card.active-filter {
+      border-color: var(--brand-accent);
+      background: var(--bg-surface-elevated);
+    }
+
+    .type-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .type-icon.full {
+      background: rgba(139, 92, 246, 0.18);
+      color: #c4b5fd;
+    }
+
+    .type-icon.chapter {
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+    }
+
+    .type-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .type-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Search & Add Row */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px 10px;
+    }
+
+    .search-box-wrap input {
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 8px 4px;
+    }
+
+    .filter-all-badge {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .btn-add-plus {
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px var(--brand-glow);
+    }
+
+    .btn-add-plus:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    /* Subject Pills */
+    .subject-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .pill.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* Test Cards Grid */
+    .tests-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .tests-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tests-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .test-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .tag.subject {
+      background: rgba(14, 165, 233, 0.15);
+      color: #7dd3fc;
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .test-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .test-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .test-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(2, 6, 23, 0.35);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-open-test {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .btn-open-test:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-elevated);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .btn-icon.delete:hover {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .btn-icon.edit:hover {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(14, 165, 233, 0.45);
+      color: #bae6fd;
+    }
+
+    /* Form & Builder Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .question-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #7dd3fc;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* CBT Exam Runner */
+    .cbt-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-badge {
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .timer-badge.low {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+    }
+
+    .cbt-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .cbt-layout {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .option-btn:hover {
+      border-color: var(--brand-accent);
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    .option-btn.selected {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .palette-btn {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+    }
+
+    .palette-btn.answered {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .palette-btn.review {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+    }
+
+    .palette-btn.current {
+      outline: 2px solid #38bdf8;
+      color: #ffffff;
+    }
+
+    /* Score Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--bg-surface-elevated);
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      color: #f8fafc;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.7);
+      background: #2a0d12;
+      color: #fecaca;
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.7);
+      background: #09241b;
+      color: #a7f3d0;
+    }
+
+    /* PIN & Change PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      font-size: 1.4rem;
+      letter-spacing: 10px;
+      text-align: center;
+      font-weight: 800;
+      padding: 12px;
+      background: var(--bg-input);
+    }
+
+    .error-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Brand Banner -->
+    <header class="hero-banner">
+      <div class="hero-top">
+        <div class="brand-group">
+          <div class="brand-badge" aria-hidden="true">G</div>
+          <div>
+            <div class="brand-title">GAURAV</div>
+            <div id="heroSubtitle" class="brand-subtitle">Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="pinStatusBtn" type="button" class="btn-pill" onclick="handlePinButtonClick()">
+            <span id="pinLockIcon">🔒</span>
+            <span id="pinLockLabel">PIN लॉक</span>
+          </button>
+          <button id="changePinBtn" type="button" class="btn-pill" onclick="openChangePinModal()">
+            <span>🔑</span>
+            <span id="changePinLabel">PIN बदलें</span>
+          </button>
+          <button id="syncBtn" type="button" class="btn-pill" onclick="syncTestsFromServer(true)">
+            <span>🔄</span>
+            <span id="syncBtnLabel">सिंक</span>
+          </button>
+          <button id="langBtn" type="button" class="btn-pill" onclick="toggleLanguage()">
+            <span id="langBtnLabel">हिन्दी / EN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <span class="status-chip">
+          <span id="offlineDot" class="dot"></span>
+          <span id="offlineStatusText">ऑफ़लाइन तैयार</span>
+        </span>
+        <span class="status-chip">
+          <span id="syncDot" class="dot"></span>
+          <span id="syncStatusText">सिंक है</span>
+        </span>
+        <span class="status-chip" id="adminAccessChip">
+          🔒 दर्शक मोड (केवल टेस्ट देखें / दें)
+        </span>
+      </div>
+    </header>
+
+    <!-- Summary Counters -->
+    <section class="stats-grid" aria-label="Performance summary">
+      <div class="stat-card">
+        <div id="statTotalLabel" class="stat-label">कुल टेस्ट</div>
+        <div id="statTotalValue" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div id="statAvgLabel" class="stat-label">औसत स्कोर %</div>
+        <div id="statAvgValue" class="stat-value purple">0%</div>
+      </div>
+      <div class="stat-card">
+        <div id="statAccLabel" class="stat-label">सटीकता %</div>
+        <div id="statAccValue" class="stat-value green">0%</div>
+      </div>
+      <div class="stat-card">
+        <div id="statBestLabel" class="stat-label">सर्वश्रेष्ठ</div>
+        <div id="statBestValue" class="stat-value amber">0%</div>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Main sections">
+      <button id="tabBtnTests" type="button" class="nav-tab active" onclick="switchTab('tests')">मॉक टेस्ट</button>
+      <button id="tabBtnCreate" type="button" class="nav-tab" onclick="requestCreateTab()">नया टेस्ट</button>
+      <button id="tabBtnScores" type="button" class="nav-tab" onclick="switchTab('scores')">स्कोर</button>
+      <button id="tabBtnBackup" type="button" class="nav-tab" onclick="switchTab('backup')">बैकअप</button>
+    </nav>
+
+    <!-- TAB 1: MOCK TESTS DIRECTORY -->
+    <main id="sectionTests">
+      <div class="panel">
+        <div class="type-grid">
+          <button id="typeFullCard" type="button" class="type-card" onclick="toggleTypeFilter('full')">
+            <div class="type-icon full">📚</div>
+            <div>
+              <div id="fullTestTitle" class="type-title">फ़ुल टेस्ट</div>
+              <div id="fullTestCount" class="type-meta">0 टेस्ट</div>
+            </div>
+          </button>
+
+          <button id="typeChapterCard" type="button" class="type-card" onclick="toggleTypeFilter('chapter')">
+            <div class="type-icon chapter">🧩</div>
+            <div>
+              <div id="chapterTestTitle" class="type-title">चैप्टर टेस्ट</div>
+              <div id="chapterTestCount" class="type-meta">0 टेस्ट • 0 दिया</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box-wrap">
+            <span>🔍</span>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="टेस्ट खोजें..."
+              oninput="renderTests()"
+            />
+            <span id="allCountBadge" class="filter-all-badge">सभी</span>
+          </div>
+          <button id="plusAddBtn" type="button" class="btn-add-plus" onclick="requestCreateTest()">
+            + जोड़ें
+          </button>
+        </div>
+
+        <div id="subjectPills" class="subject-pills" role="group" aria-label="Subject filters"></div>
+      </div>
+
+      <div id="testsGrid" class="tests-grid"></div>
+    </main>
+
+    <!-- TAB 2: CREATE / EDIT TEST (PIN PROTECTED) -->
+    <section id="sectionCreate" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div>
+          <h2 id="builderHeading" style="font-size:1.15rem; font-weight:800; color:#fff;">नया मॉक टेस्ट बनाएं</h2>
+          <p id="builderSubheading" style="font-size:0.84rem; color:var(--text-secondary);">द्विभाषी (हिन्दी / English) प्रश्न और अंकन योजना जोड़ें</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="switchTab('tests')">← मॉक टेस्ट</button>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div>
+          <label class="field-label" for="testTitleInput">टेस्ट का नाम (हिन्दी / शीर्षक) *</label>
+          <input id="testTitleInput" type="text" placeholder="उदा. प्रतिशत (Percentage) — प्रैक्टिस सेट" />
+        </div>
+        <div>
+          <label class="field-label" for="testTitleEnInput">Test Title (English optional)</label>
+          <input id="testTitleEnInput" type="text" placeholder="e.g. Percentage Practice Mock" />
+        </div>
+      </div>
+
+      <div class="form-grid cols-3">
+        <div>
+          <label class="field-label" for="testSubjectSelect">विषय (Subject)</label>
+          <select id="testSubjectSelect">
+            <option value="गणित">गणित</option>
+            <option value="BSED / फ़िटर">BSED / फ़िटर</option>
+            <option value="रीज़निंग">रीज़निंग</option>
+            <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+            <option value="विज्ञान">विज्ञान</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="testTypeSelect">टेस्ट प्रकार (Type)</label>
+          <select id="testTypeSelect">
+            <option value="chapter">चैप्टर टेस्ट (Chapter Test)</option>
+            <option value="full">फ़ुल टेस्ट (Full Test)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="testDurationInput">समय (मिनट)</label>
+          <input id="testDurationInput" type="number" min="1" max="300" value="15" />
+        </div>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div>
+          <label class="field-label" for="testPositiveInput">सही उत्तर के अंक (+)</label>
+          <input id="testPositiveInput" type="number" step="0.01" value="1" />
+        </div>
+        <div>
+          <label class="field-label" for="testNegativeInput">गलत उत्तर के अंक (नेगेटिव मान, जैसे -0.33)</label>
+          <input id="testNegativeInput" type="number" step="0.01" value="-0.33" />
+        </div>
+      </div>
+
+      <div style="margin:14px 0 10px; display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:0.98rem; font-weight:700; color:#7dd3fc;">प्रश्न सूची (Questions)</h3>
+        <button type="button" class="btn-secondary" onclick="addQuestionBlock()">+ प्रश्न जोड़ें</button>
+      </div>
+
+      <div id="questionsBuilderList"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <button type="button" class="btn-primary" onclick="saveNewOrEditedTest()">💾 टेस्ट सहेजें</button>
+        <button type="button" class="btn-secondary" onclick="resetBuilderForm()">फ़ॉर्म साफ़ करें</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCORE HISTORY -->
+    <section id="sectionScores" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:1.15rem; font-weight:800; color:#fff;">स्कोर हिस्ट्री (Score History)</h2>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">आपके द्वारा दिए गए सभी ऑफ़लाइन CBT मॉक टेस्ट के परिणाम</p>
+        </div>
+        <button type="button" class="btn-danger" onclick="clearScoreHistory()">हिस्ट्री साफ़ करें</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>दिनांक</th>
+              <th>टेस्ट</th>
+              <th>विषय</th>
+              <th>स्कोर</th>
+              <th>प्रतिशत</th>
+              <th>सटीकता</th>
+            </tr>
+          </thead>
+          <tbody id="scoresTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: BACKUP / IMPORT / MERGE / AUTO-SYNC -->
+    <section id="sectionBackup" class="panel hidden">
+      <h2 style="font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:6px;">बैकअप, मर्ज और सिंक</h2>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:16px;">
+        ऑफ़लाइन JSON बैकअप एक्सपोर्ट करें, किसी अन्य JSON फ़ाइल के टेस्ट मर्ज करें, या GitHub (`tests.json`) से पब्लिक टेस्ट सिंक करें।
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-primary" onclick="exportBackupJson()">⬇️ बैकअप डाउनलोड करें (.json)</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          ⬆️ बैकअप फ़ाइल चुनें (Import / Merge)
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)" />
+        </label>
+        <button type="button" class="btn-secondary" onclick="syncTestsFromServer(true)">🔄 tests.json सिंक करें</button>
+      </div>
+
+      <div class="field-label" for="jsonBackupTextarea">JSON डेटा (कॉपी या पेस्ट करके मर्ज करें)</div>
+      <textarea id="jsonBackupTextarea" rows="8" placeholder='{"tests": [...], "scores": [...]}'></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="mergeJsonFromTextarea()">🔀 JSON मर्ज करें</button>
+        <button type="button" class="btn-secondary" onclick="fillTextareaWithCurrentBackup()">📋 वर्तमान डेटा लोड करें</button>
+      </div>
+    </section>
+
+    <!-- CBT TEST RUNNER VIEW -->
+    <section id="sectionRunner" class="panel hidden">
+      <div class="cbt-topbar">
+        <div>
+          <div id="runnerTestTitle" style="font-size:1.08rem; font-weight:800; color:#fff;"></div>
+          <div id="runnerMetaInfo" style="font-size:0.8rem; color:#cbd5e1;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="runnerTimer" class="timer-badge">00:00</div>
+          <button type="button" class="btn-danger" onclick="submitCbtTest(false)">सबमिट करें</button>
+          <button type="button" class="btn-secondary" onclick="exitCbtTest()">बाहर निकलें</button>
+        </div>
+      </div>
+
+      <div class="cbt-layout">
+        <div class="question-box" style="margin-bottom:0;">
+          <div id="runnerQuestionIndex" style="font-size:0.82rem; font-weight:700; color:#7dd3fc; margin-bottom:6px;"></div>
+          <div id="runnerQuestionText" style="font-size:1.02rem; font-weight:700; color:#fff; margin-bottom:14px;"></div>
+          <div id="runnerOptionsList"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button type="button" class="btn-secondary" onclick="prevQuestion()">← पिछला</button>
+            <button type="button" class="btn-secondary" onclick="toggleMarkReview()">🚩 रिव्यू के लिए मार्क</button>
+            <button type="button" class="btn-secondary" onclick="clearCurrentAnswer()">उत्तर हटाएं</button>
+            <button type="button" class="btn-primary" onclick="nextQuestion()">अगला →</button>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-bottom:0;">
+          <div style="font-size:0.9rem; font-weight:700; color:#fff;">प्रश्न पैलेट</div>
+          <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">
+            हरा = उत्तर दिया • पीला = रिव्यू
+          </div>
+          <div id="runnerPalette" class="palette-grid"></div>
+        </div>
+      </div>
+
+      <div id="runnerResultBox" class="question-box hidden" style="margin-top:16px; border-color:var(--border-strong);"></div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       4-DIGIT PIN UNLOCK MODAL (FOR ADD / DELETE ACTIONS)
+  ===================================================================== -->
+  <div id="pinModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <div id="pinModalTitle" class="modal-title">🔒 एडमिन PIN दर्ज करें</div>
+      <div id="pinModalDesc" class="modal-desc">
+        टेस्ट जोड़ने या डिलीट करने के लिए 4-अंकों का PIN डालें (डिफ़ॉल्ट PIN: 2003)। बाकी सभी सुविधाएं सभी के लिए खुली हैं।
+      </div>
+
+      <input
+        id="pinInputField"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        class="pin-input"
+        placeholder="••••"
+        autocomplete="off"
+        onkeydown="handlePinKeydown(event)"
+      />
+
+      <div id="pinErrorBanner" class="error-banner">
+        गलत PIN! कृपया सही 4-अंकों का PIN दर्ज करें। (Incorrect PIN! Test was not added or deleted.)
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closePinModal()">रद्द करें</button>
+        <button id="pinSubmitBtn" type="button" class="btn-primary" onclick="verifyAndUnlockPin()">अनलॉक करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CHANGE PIN MODAL (CUSTOM PIN STORED IN LOCALSTORAGE)
+  ===================================================================== -->
+  <div id="changePinBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changePinModalTitle">
+    <div class="modal-card">
+      <div id="changePinModalTitle" class="modal-title">🔑 4-अंकों का PIN बदलें</div>
+      <div class="modal-desc">
+        अपना नया 4-अंकों का PIN सेट करें। (यदि सेशन लॉक है तो वर्तमान PIN भी डालें; डिफ़ॉल्ट PIN 2003 है।)
+      </div>
+
+      <div id="currentPinGroup" style="margin-bottom:10px;">
+        <label class="field-label" for="currentPinInput">वर्तमान PIN (Current PIN)</label>
+        <input id="currentPinInput" type="password" inputmode="numeric" maxlength="4" class="pin-input" placeholder="2003" />
+      </div>
+
+      <div>
+        <label class="field-label" for="newPinInput">नया 4-अंकों का PIN (New 4-digit PIN)</label>
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" class="pin-input" placeholder="••••" />
+      </div>
+
+      <div id="changePinErrorBanner" class="error-banner"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeChangePinModal()">रद्द करें</button>
+        <button type="button" class="btn-primary" onclick="saveCustomPin()">PIN सहेजें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURATION & STORAGE KEYS
+       Hosted at https://gauravghopla-ai.github.io/cbt-moc-hub/
+    ===================================================================== */
+    const STORAGE_KEYS = {
+      TESTS: "gaurav_cbt_tests_v1",
+      SCORES: "gaurav_cbt_scores_v1",
+      LANG: "gaurav_cbt_lang_v1",
+      CUSTOM_PIN: "gaurav_admin_pin_v1",
+      LAST_SYNC: "gaurav_cbt_last_sync_v1"
+    };
+
+    const DEFAULT_PIN = "2003";
+    const TESTS_JSON_URL = "./tests.json";
+
+    /* Default seed mock tests so the hub works immediately offline */
+    const DEFAULT_TESTS = [
+      {
+        id: "pct-concept-50",
+        title: "प्रतिशत (Percentage) — Complete Concept & PYQ",
+        titleEn: "Percentage — Complete Concept & PYQ",
+        subject: "गणित",
+        type: "chapter",
+        durationMin: 15,
+        positiveMarks: 1,
+        negativeMarks: -0.33,
+        questions: [
+          {
+            qHi: "यदि किसी संख्या का 25%, 150 है, तो वह संख्या क्या होगी?",
+            qEn: "If 25% of a number is 150, what is the number?",
+            optionsHi: ["450", "500", "600", "750"],
+            optionsEn: ["450", "500", "600", "750"],
+            correctIndex: 2,
+            explanationHi: "संख्या = 150 × (100 / 25) = 600।"
+          },
+          {
+            qHi: "किसी वस्तु की कीमत 20% बढ़ने के बाद 20% घटती है। कुल प्रतिशत परिवर्तन क्या है?",
+            qEn: "A price increases by 20% and then decreases by 20%. What is the net percentage change?",
+            optionsHi: ["0% परिवर्तन", "4% कमी", "4% वृद्धि", "2% कमी"],
+            optionsEn: ["0% change", "4% decrease", "4% increase", "2% decrease"],
+            correctIndex: 1,
+            explanationHi: "शुद्ध परिवर्तन = - (20 × 20) / 100 = -4% (4% कमी)।"
+          },
+          {
+            qHi: "400 का 15%, 600 के कितने प्रतिशत के बराबर है?",
+            qEn: "15% of 400 is equal to what percentage of 600?",
+            optionsHi: ["10%", "12%", "15%", "20%"],
+            optionsEn: ["10%", "12%", "15%", "20%"],
+            correctIndex: 0,
+            explanationHi: "400 का 15% = 60; 600 का 10% = 60।"
+          }
+        ]
+      },
+      {
+        id: "pct-mini-mock",
+        title: "प्रतिशत (Percentage) — मिनी मॉक",
+        titleEn: "Percentage — Mini Mock",
+        subject: "गणित",
+        type: "chapter",
+        durationMin: 5,
+        positiveMarks: 1,
+        negativeMarks: -0.33,
+        questions: [
+          {
+            qHi: "3/5 को प्रतिशत में बदलें।",
+            qEn: "Convert 3/5 into percentage.",
+            optionsHi: ["50%", "60%", "65%", "75%"],
+            optionsEn: ["50%", "60%", "65%", "75%"],
+            correctIndex: 1,
+            explanationHi: "(3/5) × 100 = 60%।"
+          },
+          {
+            qHi: "एक छात्र को 500 में से 410 अंक मिले। उसका प्रतिशत क्या है?",
+            qEn: "A student scored 410 out of 500. What is the percentage?",
+            optionsHi: ["78%", "80%", "82%", "85%"],
+            optionsEn: ["78%", "80%", "82%", "85%"],
+            correctIndex: 2,
+            explanationHi: "(410 / 500) × 100 = 82%।"
+          }
+        ]
+      },
+      {
+        id: "fitter-mini-mock",
+        title: "BSED और फ़िटर ट्रेड — मिनी मॉक",
+        titleEn: "BSED & Fitter Trade — Mini Mock",
+        subject: "BSED / फ़िटर",
+        type: "chapter",
+        durationMin: 5,
+        positiveMarks: 1,
+        negativeMarks: -0.33,
+        questions: [
+          {
+            qHi: "वर्नियर कैलीपर का लीस्ट काउंट (मीट्रिक) सामान्यतः कितना होता है?",
+            qEn: "What is the standard metric least count of a Vernier Caliper?",
+            optionsHi: ["0.1 mm", "0.02 mm", "0.05 mm", "0.001 mm"],
+            optionsEn: ["0.1 mm", "0.02 mm", "0.05 mm", "0.001 mm"],
+            correctIndex: 1,
+            explanationHi: "सामान्य मीट्रिक वर्नियर कैलीपर का लीस्ट काउंट 0.02 mm होता है।"
+          },
+          {
+            qHi: "हैमर का वर्गीकरण किस आधार पर किया जाता है?",
+            qEn: "How is a hammer classified?",
+            optionsHi: ["हैंडल की लंबाई से", "पिन के आकार और भार से", "रंग से", "धातु की चमक से"],
+            optionsEn: ["By handle length", "By pein shape and weight", "By color", "By metal shine"],
+            correctIndex: 1,
+            explanationHi: "हैमर को उसके भार और पिन (Ball, Cross, Straight pein) के आकार से पहचाना जाता है।"
+          }
+        ]
+      },
+      {
+        id: "reasoning-full-mock",
+        title: "रीज़निंग और सामान्य मॉक टेस्ट",
+        titleEn: "Reasoning & General Mock Test",
+        subject: "रीज़निंग",
+        type: "full",
+        durationMin: 10,
+        positiveMarks: 1,
+        negativeMarks: -0.33,
+        questions: [
+          {
+            qHi: "श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?",
+            qEn: "Complete the series: 2, 6, 12, 20, 30, ?",
+            optionsHi: ["36", "40", "42", "48"],
+            optionsEn: ["36", "40", "42", "48"],
+            correctIndex: 2,
+            explanationHi: "अंतर +4, +6, +8, +10, +12 है; 30 + 12 = 42।"
+          },
+          {
+            qHi: "यदि CAT = 24, तो BAT = ?",
+            qEn: "If CAT = 24, then BAT = ?",
+            optionsHi: ["20", "23", "25", "27"],
+            optionsEn: ["20", "23", "25", "27"],
+            correctIndex: 1,
+            explanationHi: "B(2) + A(1) + T(20) = 23।"
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE
+    ===================================================================== */
+    const state = {
+      lang: localStorage.getItem(STORAGE_KEYS.LANG) || "hi",
+      tests: loadTests(),
+      scores: loadScores(),
+      selectedSubject: "सभी विषय",
+      selectedType: null, // null | "full" | "chapter"
+      activeTab: "tests",
+      editingTestId: null,
+      isAdminUnlocked: false,
+      pendingAdminAction: null, // function to run once PIN is verified
+      cbt: {
+        testId: null,
+        qIndex: 0,
+        answers: {},
+        review: {},
+        secondsLeft: 0,
+        timerInterval: null
+      }
+    };
+
+    function loadTests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.TESTS);
+        if (!raw) return structuredClone(DEFAULT_TESTS);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(DEFAULT_TESTS);
+      } catch (err) {
+        return structuredClone(DEFAULT_TESTS);
+      }
+    }
+
+    function saveTestsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(state.tests));
+      } catch (err) {
+        showToast("स्टोरेज में सहेजने में त्रुटि हुई।", "error");
+      }
+    }
+
+    function loadScores() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SCORES);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveScoresToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SCORES, JSON.stringify(state.scores));
+      } catch (err) {
+        showToast("स्कोर सहेजने में त्रुटि हुई।", "error");
+      }
+    }
+
+    function getConfiguredPin() {
+      const saved = localStorage.getItem(STORAGE_KEYS.CUSTOM_PIN);
+      return /^\d{4}$/.test(saved || "") ? saved : DEFAULT_PIN;
+    }
+
+    /* =====================================================================
+       PIN LOCK & ADMIN SESSION LOGIC
+    ===================================================================== */
+    function handlePinButtonClick() {
+      if (state.isAdminUnlocked) {
+        state.isAdminUnlocked = false;
+        state.pendingAdminAction = null;
+        updateAdminUiState();
+        showToast("एडमिन सत्र लॉक कर दिया गया है।", "success");
+      } else {
+        openPinModal(null);
+      }
+    }
+
+    function openPinModal(actionCallback) {
+      state.pendingAdminAction = typeof actionCallback === "function" ? actionCallback : null;
+      const backdrop = document.getElementById("pinModalBackdrop");
+      const input = document.getElementById("pinInputField");
+      const errBanner = document.getElementById("pinErrorBanner");
+
+      errBanner.classList.remove("visible");
+      input.value = "";
+      backdrop.classList.add("open");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModalBackdrop").classList.remove("open");
+      document.getElementById("pinErrorBanner").classList.remove("visible");
+      state.pendingAdminAction = null;
+    }
+
+    function handlePinKeydown(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        verifyAndUnlockPin();
+      } else if (event.key === "Escape") {
+        closePinModal();
+      }
+    }
+
+    function verifyAndUnlockPin() {
+      const input = document.getElementById("pinInputField");
+      const errBanner = document.getElementById("pinErrorBanner");
+      const enteredPin = (input.value || "").trim();
+      const expectedPin = getConfiguredPin();
+
+      if (enteredPin === expectedPin) {
+        state.isAdminUnlocked = true;
+        const callback = state.pendingAdminAction;
+        document.getElementById("pinModalBackdrop").classList.remove("open");
+        errBanner.classList.remove("visible");
+        state.pendingAdminAction = null;
+        updateAdminUiState();
+        showToast("PIN सही है! एडमिन जोड़ने/डिलीट करने की सुविधा अनलॉक हो गई।", "success");
+
+        if (typeof callback === "function") {
+          callback();
+        }
+      } else {
+        errBanner.classList.add("visible");
+        input.value = "";
+        input.focus();
+        showToast("गलत PIN दर्ज किया गया।", "error");
+      }
+    }
+
+    function openChangePinModal() {
+      const backdrop = document.getElementById("changePinBackdrop");
+      const currentGroup = document.getElementById("currentPinGroup");
+      const currentInput = document.getElementById("currentPinInput");
+      const newInput = document.getElementById("newPinInput");
+      const errBanner = document.getElementById("changePinErrorBanner");
+
+      errBanner.classList.remove("visible");
+      errBanner.textContent = "";
+      currentInput.value = "";
+      newInput.value = "";
+
+      // If already unlocked in active session, current PIN entry is optional/skipped
+      currentGroup.style.display = state.isAdminUnlocked ? "none" : "block";
+      backdrop.classList.add("open");
+      setTimeout(() => (state.isAdminUnlocked ? newInput : currentInput).focus(), 60);
+    }
+
+    function closeChangePinModal() {
+      document.getElementById("changePinBackdrop").classList.remove("open");
+      document.getElementById("changePinErrorBanner").classList.remove("visible");
+    }
+
+    function saveCustomPin() {
+      const currentInput = document.getElementById("currentPinInput");
+      const newInput = document.getElementById("newPinInput");
+      const errBanner = document.getElementById("changePinErrorBanner");
+      const expectedPin = getConfiguredPin();
+      const newPin = (newInput.value || "").trim();
+
+      if (!state.isAdminUnlocked) {
+        const currentPin = (currentInput.value || "").trim();
+        if (currentPin !== expectedPin) {
+          errBanner.textContent = "वर्तमान PIN गलत है।";
+          errBanner.classList.add("visible");
+          return;
+        }
+      }
+
+      if (!/^\d{4}$/.test(newPin)) {
+        errBanner.textContent = "कृपया ठीक 4 अंकों का संख्यात्मक PIN डालें (उदा. 2003 या 4580)।";
+        errBanner.classList.add("visible");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_PIN, newPin);
+      state.isAdminUnlocked = true;
+      updateAdminUiState();
+      closeChangePinModal();
+      showToast("नया 4-अंकों का PIN सफलतापूर्वक सहेज लिया गया!", "success");
+    }
+
+    function updateAdminUiState() {
+      const pinBtn = document.getElementById("pinStatusBtn");
+      const lockIcon = document.getElementById("pinLockIcon");
+      const lockLabel = document.getElementById("pinLockLabel");
+      const chip = document.getElementById("adminAccessChip");
+
+      if (state.isAdminUnlocked) {
+        pinBtn.classList.add("unlocked");
+        lockIcon.textContent = "🔓";
+        lockLabel.textContent = "लॉक करें";
+        chip.textContent = "🔓 एडमिन अनलॉक (टेस्ट जोड़ें / डिलीट करें)";
+      } else {
+        pinBtn.classList.remove("unlocked");
+        lockIcon.textContent = "🔒";
+        lockLabel.textContent = "PIN लॉक";
+        chip.textContent = "🔒 दर्शक मोड (केवल टेस्ट देखें / दें)";
+      }
+    }
+
+    /* Protected entry points for adding/creating/editing/deleting tests */
+    function requestCreateTest() {
+      if (state.isAdminUnlocked) {
+        openCreateBuilder(null);
+      } else {
+        openPinModal(() => openCreateBuilder(null));
+      }
+    }
+
+    function requestCreateTab() {
+      if (state.isAdminUnlocked) {
+        openCreateBuilder(null);
+      } else {
+        openPinModal(() => openCreateBuilder(null));
+      }
+    }
+
+    function requestEditTest(testId) {
+      if (state.isAdminUnlocked) {
+        openCreateBuilder(testId);
+      } else {
+        openPinModal(() => openCreateBuilder(testId));
+      }
+    }
+
+    function requestDeleteTest(testId) {
+      if (state.isAdminUnlocked) {
+        deleteTestById(testId);
+      } else {
+        openPinModal(() => deleteTestById(testId));
+      }
+    }
+
+    function deleteTestById(testId) {
+      const target = state.tests.find((t) => t.id === testId);
+      if (!target) return;
+      state.tests = state.tests.filter((t) => t.id !== testId);
+      saveTestsToStorage();
+      renderAll();
+      showToast(`"${target.title}" डिलीट कर दिया गया।`, "success");
+    }
+
+    /* =====================================================================
+       NAVIGATION, FILTERS & RENDERING
+    ===================================================================== */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["tests", "create", "scores", "backup", "runner"].forEach((name) => {
+        const el = document.getElementById("section" + name.charAt(0).toUpperCase() + name.slice(1));
+        if (el) el.classList.toggle("hidden", name !== tabName);
+      });
+
+      document.getElementById("tabBtnTests").classList.toggle("active", tabName === "tests");
+      document.getElementById("tabBtnCreate").classList.toggle("active", tabName === "create");
+      document.getElementById("tabBtnScores").classList.toggle("active", tabName === "scores");
+      document.getElementById("tabBtnBackup").classList.toggle("active", tabName === "backup");
+
+      if (tabName === "scores") renderScoresTable();
+      if (tabName === "backup") fillTextareaWithCurrentBackup();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "hi" ? "en" : "hi";
+      localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+      renderAll();
+      showToast(state.lang === "hi" ? "भाषा: हिन्दी" : "Language: English", "success");
+    }
+
+    function toggleTypeFilter(type) {
+      state.selectedType = state.selectedType === type ? null : type;
+      renderTests();
+    }
+
+    function selectSubject(subject) {
+      state.selectedSubject = subject;
+      renderTests();
+    }
+
+    function renderStats() {
+      const totalTests = state.tests.length;
+      const totalAttempts = state.scores.length;
+
+      let avgPct = 0;
+      let avgAcc = 0;
+      let bestPct = 0;
+
+      if (totalAttempts > 0) {
+        const sumPct = state.scores.reduce((acc, s) => acc + (Number(s.percentage) || 0), 0);
+        const sumAcc = state.scores.reduce((acc, s) => acc + (Number(s.accuracy) || 0), 0);
+        avgPct = Math.round(sumPct / totalAttempts);
+        avgAcc = Math.round(sumAcc / totalAttempts);
+        bestPct = Math.round(Math.max(...state.scores.map((s) => Number(s.percentage) || 0)));
+      }
+
+      document.getElementById("statTotalValue").textContent = String(totalTests);
+      document.getElementById("statAvgValue").textContent = `${avgPct}%`;
+      document.getElementById("statAccValue").textContent = `${avgAcc}%`;
+      document.getElementById("statBestValue").textContent = `${bestPct}%`;
+    }
+
+    function renderTests() {
+      const fullTests = state.tests.filter((t) => t.type === "full");
+      const chapterTests = state.tests.filter((t) => t.type === "chapter");
+      const attemptedCount = state.scores.length;
+
+      document.getElementById("fullTestCount").textContent = `${fullTests.length} टेस्ट`;
+      document.getElementById("chapterTestCount").textContent = `${chapterTests.length} टेस्ट • ${attemptedCount} दिया`;
+      document.getElementById("allCountBadge").textContent = state.lang === "hi" ? "सभी" : "All";
+
+      document.getElementById("typeFullCard").classList.toggle("active-filter", state.selectedType === "full");
+      document.getElementById("typeChapterCard").classList.toggle("active-filter", state.selectedType === "chapter");
+
+      // Subject pills
+      const baseSubjects = ["सभी विषय", "गणित", "BSED / फ़िटर", "रीज़निंग"];
+      const dynamicSubjects = state.tests.map((t) => t.subject).filter(Boolean);
+      const uniqueSubjects = Array.from(new Set([...baseSubjects, ...dynamicSubjects]));
+
+      const pillsContainer = document.getElementById("subjectPills");
+      pillsContainer.innerHTML = "";
+
+      uniqueSubjects.forEach((subj) => {
+        const count = subj === "सभी विषय"
+          ? state.tests.length
+          : state.tests.filter((t) => t.subject === subj).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (state.selectedSubject === subj ? " active" : "");
+        btn.textContent = subj === "सभी विषय" ? `${subj} (${count})` : `${subj} (${count})`;
+        btn.onclick = () => selectSubject(subj);
+        pillsContainer.appendChild(btn);
+      });
+
+      // Filter tests by type, subject, and search query
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = state.tests.filter((test) => {
+        if (state.selectedType && test.type !== state.selectedType) return false;
+        if (state.selectedSubject !== "सभी विषय" && test.subject !== state.selectedSubject) return false;
+        if (query) {
+          const hay = `${test.title || ""} ${test.titleEn || ""} ${test.subject || ""}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("testsGrid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align:center;">
+            कोई टेस्ट नहीं मिला। फ़िल्टर बदलें या "+ जोड़ें" से नया टेस्ट बनाएं।
+          </div>`;
+        return;
+      }
+
+      filtered.forEach((test) => {
+        const attemptsForTest = state.scores.filter((s) => s.testId === test.id);
+        const bestForTest = attemptsForTest.length > 0
+          ? Math.round(Math.max(...attemptsForTest.map((s) => Number(s.percentage) || 0)))
+          : null;
+
+        const qCount = Array.isArray(test.questions) ? test.questions.length : 0;
+        const typeLabel = test.type === "full" ? "फ़ुल टेस्ट" : "चैप्टर";
+        const displayTitle = state.lang === "en" && test.titleEn ? test.titleEn : test.title;
+        const pos = test.positiveMarks ?? 1;
+        const neg = test.negativeMarks ?? -0.33;
+
+        const card = document.createElement("article");
+        card.className = "test-card";
+        card.innerHTML = `
+          <div>
+            <div class="card-tags">
+              <span class="tag">${escapeHtml(typeLabel)}</span>
+              <span class="tag subject">${escapeHtml(test.subject || "सामान्य")}</span>
+            </div>
+            <h3 class="test-title">${escapeHtml(displayTitle)}</h3>
+            <div class="test-sub">
+              ${attemptsForTest.length > 0
+                ? `दिया गया: ${attemptsForTest.length} बार • बेस्ट: ${bestForTest}%`
+                : "अभी तक नहीं दिया गया"}
+            </div>
+            <div class="test-meta-row">
+              <span>📝 ${qCount} प्रश्न</span>
+              <span>⏱️ ${test.durationMin || 10} मि.</span>
+              <span>+${pos} / ${neg}</span>
+            </div>
+          </div>
+
+          <div class="card-footer-actions">
+            <button type="button" class="btn-open-test" onclick="startCbtTest('${escapeJs(test.id)}')">
+              टेस्ट खोलें →
+            </button>
+            <button
+              type="button"
+              class="btn-icon edit"
+              title="संपादित करें"
+              aria-label="Edit test"
+              onclick="requestEditTest('${escapeJs(test.id)}')"
+            >
+              ✏️
+            </button>
+            <button
+              type="button"
+              class="btn-icon delete"
+              title="डिलीट करें"
+              aria-label="Delete test"
+              onclick="requestDeleteTest('${escapeJs(test.id)}')"
+            >
+              🗑️
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      updateAdminUiState();
+      renderStats();
+      renderTests();
+    }
+
+    /* =====================================================================
+       TEST BUILDER (CREATE / EDIT)
+    ===================================================================== */
+    function openCreateBuilder(testId) {
+      state.editingTestId = testId || null;
+      const list = document.getElementById("questionsBuilderList");
+      list.innerHTML = "";
+
+      if (testId) {
+        const existing = state.tests.find((t) => t.id === testId);
+        if (existing) {
+          document.getElementById("builderHeading").textContent = "मॉक टेस्ट संपादित करें";
+          document.getElementById("testTitleInput").value = existing.title || "";
+          document.getElementById("testTitleEnInput").value = existing.titleEn || "";
+          document.getElementById("testSubjectSelect").value = existing.subject || "गणित";
+          document.getElementById("testTypeSelect").value = existing.type || "chapter";
+          document.getElementById("testDurationInput").value = existing.durationMin || 10;
+          document.getElementById("testPositiveInput").value = existing.positiveMarks ?? 1;
+          document.getElementById("testNegativeInput").value = existing.negativeMarks ?? -0.33;
+
+          (existing.questions || []).forEach((q) => addQuestionBlock(q));
+          switchTab("create");
+          return;
+        }
+      }
+
+      document.getElementById("builderHeading").textContent = "नया मॉक टेस्ट बनाएं";
+      resetBuilderForm(false);
+      addQuestionBlock();
+      switchTab("create");
+    }
+
+    function resetBuilderForm(keepOneQuestion = true) {
+      document.getElementById("testTitleInput").value = "";
+      document.getElementById("testTitleEnInput").value = "";
+      document.getElementById("testSubjectSelect").value = "गणित";
+      document.getElementById("testTypeSelect").value = "chapter";
+      document.getElementById("testDurationInput").value = "15";
+      document.getElementById("testPositiveInput").value = "1";
+      document.getElementById("testNegativeInput").value = "-0.33";
+      const list = document.getElementById("questionsBuilderList");
+      list.innerHTML = "";
+      if (keepOneQuestion) addQuestionBlock();
+    }
+
+    function addQuestionBlock(data = null) {
+      const list = document.getElementById("questionsBuilderList");
+      const idx = list.children.length + 1;
+      const opts = Array.isArray(data?.optionsHi) && data.optionsHi.length === 4
+        ? data.optionsHi
+        : ["", "", "", ""];
+      const correct = Number.isInteger(data?.correctIndex) ? data.correctIndex : 0;
+
+      const box = document.createElement("div");
+      box.className = "question-box";
+      box.innerHTML = `
+        <div class="question-box-header">
+          <span>प्रश्न #${idx}</span>
+          <button type="button" class="btn-danger" onclick="this.closest('.question-box').remove()">हटाएं</button>
+        </div>
+        <div class="form-grid cols-2">
+          <div>
+            <label class="field-label">प्रश्न (हिन्दी) *</label>
+            <input type="text" class="q-hi" value="${escapeAttr(data?.qHi || "")}" placeholder="प्रश्न लिखें..." />
+          </div>
+          <div>
+            <label class="field-label">Question (English optional)</label>
+            <input type="text" class="q-en" value="${escapeAttr(data?.qEn || "")}" placeholder="Optional English question..." />
+          </div>
+        </div>
+        <div class="form-grid cols-2">
+          <div><label class="field-label">विकल्प 1</label><input type="text" class="opt-0" value="${escapeAttr(opts[0])}" /></div>
+          <div><label class="field-label">विकल्प 2</label><input type="text" class="opt-1" value="${escapeAttr(opts[1])}" /></div>
+          <div><label class="field-label">विकल्प 3</label><input type="text" class="opt-2" value="${escapeAttr(opts[2])}" /></div>
+          <div><label class="field-label">विकल्प 4</label><input type="text" class="opt-3" value="${escapeAttr(opts[3])}" /></div>
+        </div>
+        <div class="form-grid cols-2">
+          <div>
+            <label class="field-label">सही उत्तर (Correct Option)</label>
+            <select class="q-correct">
+              <option value="0" ${correct === 0 ? "selected" : ""}>विकल्प 1</option>
+              <option value="1" ${correct === 1 ? "selected" : ""}>विकल्प 2</option>
+              <option value="2" ${correct === 2 ? "selected" : ""}>विकल्प 3</option>
+              <option value="3" ${correct === 3 ? "selected" : ""}>विकल्प 4</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">व्याख्या (Explanation optional)</label>
+            <input type="text" class="q-exp" value="${escapeAttr(data?.explanationHi || "")}" placeholder="संक्षिप्त हल / व्याख्या..." />
+          </div>
+        </div>
+      `;
+      list.appendChild(box);
+    }
+
+    function saveNewOrEditedTest() {
+      if (!state.isAdminUnlocked) {
+        openPinModal(() => saveNewOrEditedTest());
+        return;
+      }
+
+      const title = (document.getElementById("testTitleInput").value || "").trim();
+      const titleEn = (document.getElementById("testTitleEnInput").value || "").trim();
+      const subject = document.getElementById("testSubjectSelect").value;
+      const type = document.getElementById("testTypeSelect").value;
+      const durationMin = Math.max(1, Number(document.getElementById("testDurationInput").value) || 10);
+      const positiveMarks = Number(document.getElementById("testPositiveInput").value) || 1;
+      const negativeMarks = Number(document.getElementById("testNegativeInput").value) || 0;
+
+      if (!title) {
+        showToast("कृपया टेस्ट का नाम दर्ज करें।", "error");
+        return;
+      }
+
+      const blocks = Array.from(document.querySelectorAll("#questionsBuilderList .question-box"));
+      const questions = [];
+
+      for (const b of blocks) {
+        const qHi = (b.querySelector(".q-hi").value || "").trim();
+        const qEn = (b.querySelector(".q-en").value || "").trim();
+        const optVals = [0, 1, 2, 3].map((i) => (b.querySelector(`.opt-${i}`).value || "").trim());
+        const correctIndex = Number(b.querySelector(".q-correct").value) || 0;
+        const explanationHi = (b.querySelector(".q-exp").value || "").trim();
+
+        if (qHi && optVals.some((v) => v.length > 0)) {
+          const normalizedOpts = optVals.map((v, i) => v || `विकल्प ${i + 1}`);
+          questions.push({
+            qHi,
+            qEn: qEn || qHi,
+            optionsHi: normalizedOpts,
+            optionsEn: normalizedOpts,
+            correctIndex,
+            explanationHi
+          });
+        }
+      }
+
+      if (questions.length === 0) {
+        showToast("कम से कम 1 पूरा प्रश्न और विकल्प दर्ज करें।", "error");
+        return;
+      }
+
+      if (state.editingTestId) {
+        const idx = state.tests.findIndex((t) => t.id === state.editingTestId);
+        if (idx !== -1) {
+          state.tests[idx] = {
+            ...state.tests[idx],
+            title,
+            titleEn: titleEn || title,
+            subject,
+            type,
+            durationMin,
+            positiveMarks,
+            negativeMarks,
+            questions
+          };
+        }
+        showToast("टेस्ट सफलतापूर्वक अपडेट हो गया।", "success");
+      } else {
+        const newTest = {
+          id: "test-" + Date.now(),
+          title,
+          titleEn: titleEn || title,
+          subject,
+          type,
+          durationMin,
+          positiveMarks,
+          negativeMarks,
+          questions
+        };
+        state.tests.unshift(newTest);
+        showToast("नया मॉक टेस्ट जुड़ गया।", "success");
+      }
+
+      state.editingTestId = null;
+      saveTestsToStorage();
+      renderAll();
+      switchTab("tests");
+    }
+
+    /* =====================================================================
+       CBT EXAM RUNNER & SCORING
+    ===================================================================== */
+    function startCbtTest(testId) {
+      const test = state.tests.find((t) => t.id === testId);
+      if (!test || !Array.isArray(test.questions) || test.questions.length === 0) {
+        showToast("इस टेस्ट में प्रश्न उपलब्ध नहीं हैं।", "error");
+        return;
+      }
+
+      clearInterval(state.cbt.timerInterval);
+      state.cbt = {
+        testId: test.id,
+        qIndex: 0,
+        answers: {},
+        review: {},
+        secondsLeft: (Number(test.durationMin) || 10) * 60,
+        timerInterval: null
+      };
+
+      document.getElementById("runnerResultBox").classList.add("hidden");
+      document.getElementById("runnerResultBox").innerHTML = "";
+      switchTab("runner");
+      renderRunnerQuestion();
+
+      state.cbt.timerInterval = setInterval(() => {
+        state.cbt.secondsLeft -= 1;
+        updateTimerDisplay();
+        if (state.cbt.secondsLeft <= 0) {
+          clearInterval(state.cbt.timerInterval);
+          submitCbtTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, state.cbt.secondsLeft);
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const rem = String(sec % 60).padStart(2, "0");
+      const badge = document.getElementById("runnerTimer");
+      badge.textContent = `${mins}:${rem}`;
+      badge.classList.toggle("low", sec <= 60);
+    }
+
+    function renderRunnerQuestion() {
+      const test = state.tests.find((t) => t.id === state.cbt.testId);
+      if (!test) return;
+
+      const q = test.questions[state.cbt.qIndex];
+      const total = test.questions.length;
+
+      document.getElementById("runnerTestTitle").textContent = test.title;
+      document.getElementById("runnerMetaInfo").textContent =
+        `${test.subject} • ${total} प्रश्न • +${test.positiveMarks ?? 1} / ${test.negativeMarks ?? -0.33}`;
+      updateTimerDisplay();
+
+      document.getElementById("runnerQuestionIndex").textContent =
+        `प्रश्न ${state.cbt.qIndex + 1} / ${total}`;
+      document.getElementById("runnerQuestionText").textContent =
+        state.lang === "en" && q.qEn ? q.qEn : q.qHi;
+
+      const optionsList = document.getElementById("runnerOptionsList");
+      optionsList.innerHTML = "";
+      const opts = state.lang === "en" && Array.isArray(q.optionsEn) ? q.optionsEn : (q.optionsHi || []);
+      const selectedOpt = state.cbt.answers[state.cbt.qIndex];
+
+      opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (selectedOpt === i ? " selected" : "");
+        btn.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> <span>${escapeHtml(optText)}</span>`;
+        btn.onclick = () => {
+          state.cbt.answers[state.cbt.qIndex] = i;
+          renderRunnerQuestion();
+        };
+        optionsList.appendChild(btn);
+      });
+
+      const palette = document.getElementById("runnerPalette");
+      palette.innerHTML = "";
+      test.questions.forEach((_, idx) => {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "palette-btn";
+        if (state.cbt.answers[idx] !== undefined) pBtn.classList.add("answered");
+        if (state.cbt.review[idx]) pBtn.classList.add("review");
+        if (idx === state.cbt.qIndex) pBtn.classList.add("current");
+        pBtn.textContent = String(idx + 1);
+        pBtn.onclick = () => {
+          state.cbt.qIndex = idx;
+          renderRunnerQuestion();
+        };
+        palette.appendChild(pBtn);
+      });
+    }
+
+    function prevQuestion() {
+      if (state.cbt.qIndex > 0) {
+        state.cbt.qIndex -= 1;
+        renderRunnerQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const test = state.tests.find((t) => t.id === state.cbt.testId);
+      if (test && state.cbt.qIndex < test.questions.length - 1) {
+        state.cbt.qIndex += 1;
+        renderRunnerQuestion();
+      }
+    }
+
+    function toggleMarkReview() {
+      const idx = state.cbt.qIndex;
+      state.cbt.review[idx] = !state.cbt.review[idx];
+      renderRunnerQuestion();
+    }
+
+    function clearCurrentAnswer() {
+      delete state.cbt.answers[state.cbt.qIndex];
+      renderRunnerQuestion();
+    }
+
+    function submitCbtTest(autoSubmitted = false) {
+      clearInterval(state.cbt.timerInterval);
+      const test = state.tests.find((t) => t.id === state.cbt.testId);
+      if (!test) return;
+
+      const pos = Number(test.positiveMarks ?? 1);
+      const neg = Number(test.negativeMarks ?? -0.33);
+      let correct = 0;
+      let wrong = 0;
+      let score = 0;
+
+      test.questions.forEach((q, idx) => {
+        const ans = state.cbt.answers[idx];
+        if (ans === undefined) return;
+        if (ans === q.correctIndex) {
+          correct += 1;
+          score += pos;
+        } else {
+          wrong += 1;
+          score += neg;
+        }
+      });
+
+      const attempted = correct + wrong;
+      const maxMarks = Math.max(1, test.questions.length * pos);
+      const percentage = Math.max(0, Math.min(100, Number(((score / maxMarks) * 100).toFixed(1))));
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const roundedScore = Number(score.toFixed(2));
+
+      const record = {
+        id: "sc-" + Date.now(),
+        testId: test.id,
+        testTitle: test.title,
+        subject: test.subject,
+        score: roundedScore,
+        maxMarks,
+        percentage,
+        accuracy,
+        date: new Date().toLocaleDateString("hi-IN")
+      };
+
+      state.scores.unshift(record);
+      saveScoresToStorage();
+      renderStats();
+      renderTests();
+
+      const resultBox = document.getElementById("runnerResultBox");
+      resultBox.classList.remove("hidden");
+      resultBox.innerHTML = `
+        <h3 style="font-size:1.08rem; font-weight:800; color:#34d399; margin-bottom:6px;">
+          ${autoSubmitted ? "समय समाप्त — टेस्ट सबमिट हो गया!" : "टेस्ट परिणाम तैयार!"}
+        </h3>
+        <p style="font-size:0.9rem; color:#e2e8f0; margin-bottom:10px;">
+          अंक: <strong>${roundedScore}</strong> / ${maxMarks} • प्रतिशत: <strong>${percentage}%</strong> • सटीकता: <strong>${accuracy}%</strong> (सही: ${correct}, गलत: ${wrong})
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="switchTab('scores')">स्कोर हिस्ट्री देखें</button>
+          <button type="button" class="btn-secondary" onclick="exitCbtTest()">मॉक टेस्ट सूची पर जाएं</button>
+        </div>
+      `;
+    }
+
+    function exitCbtTest() {
+      clearInterval(state.cbt.timerInterval);
+      switchTab("tests");
+    }
+
+    /* =====================================================================
+       SCORES TABLE
+    ===================================================================== */
+    function renderScoresTable() {
+      const tbody = document.getElementById("scoresTableBody");
+      tbody.innerHTML = "";
+
+      if (state.scores.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">अभी तक कोई टेस्ट नहीं दिया गया है।</td></tr>`;
+        return;
+      }
+
+      state.scores.forEach((s) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(s.date || "")}</td>
+          <td>${escapeHtml(s.testTitle || "")}</td>
+          <td>${escapeHtml(s.subject || "")}</td>
+          <td><strong>${s.score}</strong> / ${s.maxMarks}</td>
+          <td>${s.percentage}%</td>
+          <td>${s.accuracy}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function clearScoreHistory() {
+      state.scores = [];
+      saveScoresToStorage();
+      renderStats();
+      renderScoresTable();
+      showToast("स्कोर हिस्ट्री साफ़ कर दी गई।", "success");
+    }
+
+    /* =====================================================================
+       BACKUP, MERGE & AUTO-SYNC (tests.json)
+    ===================================================================== */
+    function exportBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        tests: state.tests,
+        scores: state.scores
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gaurav-cbt-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("बैकअप फ़ाइल डाउनलोड हो गई।", "success");
+    }
+
+    function fillTextareaWithCurrentBackup() {
+      document.getElementById("jsonBackupTextarea").value = JSON.stringify(
+        { tests: state.tests, scores: state.scores },
+        null,
+        2
+      );
+    }
+
+    function handleImportBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        mergeJsonPayload(String(e.target?.result || ""));
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function mergeJsonFromTextarea() {
+      const raw = document.getElementById("jsonBackupTextarea").value || "";
+      mergeJsonPayload(raw);
+    }
+
+    function mergeJsonPayload(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        const incomingTests = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed?.tests)
+          ? parsed.tests
+          : [];
+        const incomingScores = Array.isArray(parsed?.scores) ? parsed.scores : [];
+
+        let addedTests = 0;
+        incomingTests.forEach((item) => {
+          if (!item || !item.title) return;
+          const idx = state.tests.findIndex((t) => t.id === item.id || t.title === item.title);
+          if (idx === -1) {
+            state.tests.push({
+              ...item,
+              id: item.id || "merged-" + Date.now() + "-" + addedTests
+            });
+            addedTests += 1;
+          }
+        });
+
+        let addedScores = 0;
+        incomingScores.forEach((sc) => {
+          if (sc && sc.id && !state.scores.some((existing) => existing.id === sc.id)) {
+            state.scores.push(sc);
+            addedScores += 1;
+          }
+        });
+
+        saveTestsToStorage();
+        saveScoresToStorage();
+        renderAll();
+        showToast(`मर्ज पूर्ण: ${addedTests} नए टेस्ट और ${addedScores} स्कोर जुड़े।`, "success");
+      } catch (err) {
+        showToast("अमान्य JSON फ़ॉर्मेट। कृपया सही JSON दें।", "error");
+      }
+    }
+
+    async function syncTestsFromServer(showFeedback = false) {
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncStatusText");
+      syncDot.classList.add("syncing");
+      syncText.textContent = "सिंक हो रहा है...";
+
+      try {
+        const resp = await fetch(`${TESTS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Network response not ok");
+        const data = await resp.json();
+        const remoteTests = Array.isArray(data) ? data : Array.isArray(data?.tests) ? data.tests : [];
+
+        if (remoteTests.length > 0) {
+          let added = 0;
+          remoteTests.forEach((rt) => {
+            if (!rt || !rt.title) return;
+            const exists = state.tests.some((lt) => lt.id === rt.id || lt.title === rt.title);
+            if (!exists) {
+              state.tests.push(rt);
+              added += 1;
+            }
+          });
+          if (added > 0) {
+            saveTestsToStorage();
+            renderAll();
+          }
+          localStorage.setItem(STORAGE_KEYS.LAST_SYNC, new Date().toISOString());
+          if (showFeedback) {
+            showToast(added > 0 ? `${added} नए पब्लिक टेस्ट सिंक हुए!` : "सभी पब्लिक टेस्ट पहले से सिंक हैं।", "success");
+          }
+        } else if (showFeedback) {
+          showToast("tests.json सिंक चेक पूरा हुआ।", "success");
+        }
+      } catch (err) {
+        if (showFeedback) {
+          showToast("ऑफ़लाइन मोड: स्थानीय कैश से टेस्ट उपलब्ध हैं।", "success");
+        }
+      } finally {
+        syncDot.classList.remove("syncing");
+        syncText.textContent = "सिंक है";
+      }
+    }
+
+    function updateNetworkStatus() {
+      const dot = document.getElementById("offlineDot");
+      const txt = document.getElementById("offlineStatusText");
+      if (navigator.onLine) {
+        dot.style.background = "var(--success)";
+        txt.textContent = "ऑफ़लाइन तैयार";
+      } else {
+        dot.style.background = "var(--warning)";
+        txt.textContent = "ऑफ़लाइन मोड सक्रिय";
+      }
+    }
+
+    /* =====================================================================
+       UTILITIES & TOASTS
+    ===================================================================== */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast" + (type === "error" ? " error" : type === "success" ? " success" : "");
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function escapeJs(str) {
+      return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    /* Initialize app on load */
+    window.addEventListener("DOMContentLoaded", () => {
+      updateNetworkStatus();
+      window.addEventListener("online", updateNetworkStatus);
+      window.addEventListener("offline", updateNetworkStatus);
+      renderAll();
+      syncTestsFromServer(false);
+    });
+  </script>
+</body>
+</html>
