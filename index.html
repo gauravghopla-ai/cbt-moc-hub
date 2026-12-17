@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Gaurav Kumar — CBT Mock Hub</title>
+<title>GAURAV</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
@@ -123,8 +123,8 @@
   }
   .hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
   .logo-badge {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 12px;
     background: linear-gradient(135deg, #2563eb, #3b82f6);
     display: flex;
@@ -134,7 +134,16 @@
     font-weight: 800;
     color: #fff;
     flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid rgba(147, 197, 253, 0.55);
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  }
+  .logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
   }
   .hero-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
   .hero-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
@@ -758,9 +767,9 @@
 
   <header class="hero">
     <div class="hero-left">
-      <div class="logo-badge">✓</div>
+      <div class="logo-badge"><img src="./icon-192.png" alt="GAURAV"></div>
       <div style="min-width:0">
-        <h1 class="hero-title">Gaurav Kumar — CBT Mock Hub</h1>
+        <h1 class="hero-title">GAURAV</h1>
         <div class="hero-sub" id="heroSub">Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</div>
         <div class="hero-badges">
           <span class="status-pill" id="offlineBadge">● ऑफ़लाइन तैयार</span>
@@ -1040,7 +1049,7 @@
         <span class="chip-tag" id="stSubjectBadge">गणित</span>
       </div>
       <h2 style="margin:2px 0 2px;font-size:19px;line-height:1.3" id="stTitle">टेस्ट शीर्षक</h2>
-      <div class="helper-note" style="color:#93c5fd;font-weight:700">Gaurav Kumar — CBT Mock Hub</div>
+      <div class="helper-note" style="color:#93c5fd;font-weight:700">GAURAV</div>
     </div>
 
     <div class="author-strip">ये टेस्ट गौरव द्वारा बनाया गया है</div>
@@ -1145,7 +1154,7 @@
 <!-- ==================== SCORECARD VIEW ==================== -->
 <div id="scoreView" class="container hidden">
   <div class="score-hero">
-    <div style="font-size:12px;color:#bfdbfe;font-weight:700">Gaurav Kumar — CBT Mock Hub</div>
+    <div style="font-size:12px;color:#bfdbfe;font-weight:700">GAURAV</div>
     <div style="font-size:12px;color:#fde68a;font-weight:800;margin-top:2px">ये टेस्ट गौरव द्वारा बनाया गया है</div>
     <h2 style="margin:6px 0 6px;font-size:19px" id="scTestTitle">स्कोरकार्ड</h2>
     <div class="score-big" id="scMainScore">0 / 50</div>
@@ -3322,7 +3331,7 @@
 
   function buildBackupJson() {
     return JSON.stringify({
-      app: 'Gaurav Kumar CBT Mock Hub',
+      app: 'GAURAV CBT Mock Hub',
       version: 2,
       exportedAt: new Date().toISOString(),
       tests: state.tests,
