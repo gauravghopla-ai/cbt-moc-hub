@@ -162,6 +162,24 @@
     white-space: nowrap;
   }
   .lang-btn:active { transform: scale(0.97); }
+  .hero-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
+  .hero-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  .status-pill { margin-top: 0; }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.38);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .sync-pill.err { background: rgba(217, 119, 6, 0.16); color: #fde68a; border-color: rgba(217, 119, 6, 0.4); }
+  .sync-pill.ok { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+  .chip-sync { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
 
   .stats-grid {
     display: grid;
@@ -744,10 +762,16 @@
       <div style="min-width:0">
         <h1 class="hero-title">Gaurav Kumar — CBT Mock Hub</h1>
         <div class="hero-sub" id="heroSub">Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</div>
-        <span class="status-pill" id="offlineBadge">● ऑफ़लाइन तैयार</span>
+        <div class="hero-badges">
+          <span class="status-pill" id="offlineBadge">● ऑफ़लाइन तैयार</span>
+          <span class="sync-pill hidden" id="syncBadge">☁ सिंक</span>
+        </div>
       </div>
     </div>
-    <button type="button" class="lang-btn" id="hubLangBtn">हिन्दी / EN</button>
+    <div class="hero-actions">
+      <button type="button" class="lang-btn" id="hubSyncBtn" title="GitHub Sync">🔄 सिंक</button>
+      <button type="button" class="lang-btn" id="hubLangBtn">हिन्दी / EN</button>
+    </div>
   </header>
 
   <section class="stats-grid">
@@ -939,6 +963,22 @@
 
   <!-- Tab: Phone <-> Laptop Sync & Backup -->
   <section id="paneBackup" class="hidden">
+    <div class="card" style="margin-bottom:12px;border-color:rgba(56,189,248,0.45);background:linear-gradient(135deg,#131c31 0%,#12253f 100%)">
+      <div style="font-weight:800;font-size:15px;color:#7dd3fc" id="ghSyncTitle">☁ GitHub ऑटो-सिंक (tests.json) — सभी फ़ोनों में टेस्ट भेजें</div>
+      <div class="helper-note" id="ghSyncStatus" style="color:#dbeafe;margin-top:2px">चेक हो रहा है...</div>
+      <div class="helper-note" id="ghSyncDesc" style="margin-top:2px">
+        जब भी आप कोई नया टेस्ट जोड़ें और उसे <b>सभी फ़ोनों</b> में एक साथ दिखाना चाहें:<br>
+        <b>1.</b> नीचे से <b>tests.json डाउनलोड करें</b> दबाएं (इसमें आपके व्यक्तिगत स्कोर नहीं जाते)।<br>
+        <b>2.</b> GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> में यह <code>tests.json</code> डालकर <b>Commit changes</b> करें।<br>
+        <b>3.</b> ~1–2 मिनट बाद सभी फ़ोन इंटरनेट चालू होने पर ऐप खोलते ही (या <b>🔄 सिंक</b> दबाने पर) नए टेस्ट खुद लोड कर लेंगे।
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+        <button type="button" class="btn btn-primary" id="btnSyncNow">🔄 अभी सिंक करें</button>
+        <button type="button" class="btn btn-success" id="btnExportCatalog">⬇ tests.json डाउनलोड करें</button>
+        <button type="button" class="btn btn-purple" id="btnShareCatalog">📤 tests.json शेयर करें</button>
+      </div>
+    </div>
+
     <div class="card" style="margin-bottom:12px">
       <div style="font-weight:800;font-size:15px" id="bkSyncTitle">📱 फ़ोन ↔ 💻 लैपटॉप सिंक (कैसे चलाएं)</div>
       <div class="helper-note" id="bkSyncDesc">
@@ -1464,6 +1504,10 @@
     tests: [],
     history: [],
     removedDefaults: [],
+    lastSyncAt: '',
+    lastSyncNote: '',
+    syncBusy: false,
+    syncState: 'idle',
     draftQs: [],
     selectedTestId: null,
     startMode: 'exam',
@@ -1491,6 +1535,8 @@
         state.lang = parsed.lang === 'en' ? 'en' : 'hi';
         state.lightExam = !!parsed.lightExam;
         state.removedDefaults = Array.isArray(parsed.removedDefaults) ? parsed.removedDefaults : [];
+        state.lastSyncAt = parsed.lastSyncAt ? String(parsed.lastSyncAt) : '';
+        state.lastSyncNote = parsed.lastSyncNote ? String(parsed.lastSyncNote) : '';
         state.history = Array.isArray(parsed.history) ? parsed.history : [];
         state.tests = Array.isArray(parsed.tests) && parsed.tests.length ? parsed.tests : getDefaultTests();
 
@@ -1525,6 +1571,8 @@
       lang: state.lang,
       lightExam: state.lightExam,
       removedDefaults: state.removedDefaults,
+      lastSyncAt: state.lastSyncAt,
+      lastSyncNote: state.lastSyncNote,
       tests: state.tests,
       history: state.history
     };
@@ -1701,6 +1749,10 @@
       duration: isNaN(dur) || dur <= 0 ? Math.max(1, qs.length) : dur,
       pos: isNaN(pos) || pos <= 0 ? 1 : pos,
       neg: isNaN(neg) || neg < 0 ? 0.33 : neg,
+      rev: t.rev && !isNaN(Number(t.rev)) ? Number(t.rev) : 0,
+      fromSync: !!t.fromSync,
+      userEdited: !!t.userEdited,
+      lastRemoteHash: t.lastRemoteHash ? String(t.lastRemoteHash) : '',
       questions: qs
     };
   }
@@ -2098,6 +2150,8 @@
         target.duration = dur;
         target.pos = pos;
         target.neg = neg;
+        target.rev = Math.floor(Date.now() / 1000);
+        target.userEdited = true;
         savedId = target.id;
       }
       toast(isEn() ? 'Test updated!' : 'टेस्ट अपडेट हो गया!');
@@ -2141,7 +2195,7 @@
     if (text[0] === '{' || text[0] === '[') {
       try {
         var parsed = JSON.parse(text);
-        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.tests) && (parsed.app || parsed.history)) {
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.tests) && (parsed.app || parsed.history || parsed.catalog)) {
           if (silentBatch) { mergeBackupData(parsed); return parsed.tests.length; }
           promptBackupMode(parsed);
           return parsed.tests.length;
@@ -2201,7 +2255,7 @@
     var en = isEn();
     $('shTitle').textContent = en ? '📤 Send Test (Phone ↔ Laptop)' : '📤 टेस्ट भेजें (फ़ोन ↔ लैपटॉप)';
     $('shMeta').textContent = (en ? t.title_en : t.title_hi) + ' • ' + t.questions.length + (en ? ' Qs' : ' प्रश्न') + ' • ' + (t.category === 'full' ? (en ? 'Full Test' : 'फुल टेस्ट') : (en ? 'Chapter Test' : 'चैप्टर टेस्ट'));
-    $('shCodeBox').value = JSON.stringify(t, null, 2);
+    $('shCodeBox').value = JSON.stringify(cleanTestForExport(t), null, 2);
     $('shareModal').classList.remove('hidden');
   }
 
@@ -2237,13 +2291,13 @@
 
   $('shDownloadBtn').addEventListener('click', function () {
     if (!currentShareTest) return;
-    downloadJsonFile(JSON.stringify(currentShareTest, null, 2), slugFile(currentShareTest.title_en || currentShareTest.title_hi) + '.json');
+    downloadJsonFile(JSON.stringify(cleanTestForExport(currentShareTest), null, 2), slugFile(currentShareTest.title_en || currentShareTest.title_hi) + '.json');
     toast(isEn() ? 'Test .json downloaded!' : 'टेस्ट .json फ़ाइल डाउनलोड हो गई!');
   });
   $('shNativeShareBtn').addEventListener('click', function () {
     if (!currentShareTest) return;
     shareJsonNative(
-      JSON.stringify(currentShareTest, null, 2),
+      JSON.stringify(cleanTestForExport(currentShareTest), null, 2),
       slugFile(currentShareTest.title_en || currentShareTest.title_hi) + '.json',
       currentShareTest.title_hi || currentShareTest.title_en
     );
@@ -2337,6 +2391,28 @@
     $('bkStorageStatus').textContent = storagePersistent
       ? (en ? '✅ Local Storage Active — tests and scores save automatically in this browser.' : '✅ लोकल स्टोरेज चालू है — आपके नए टेस्ट और स्कोर इस ब्राउज़र में अपने आप सेव हो रहे हैं।')
       : (en ? '⚠ Temporary In-Memory Mode — browser blocked localStorage. Use Layer 2/3 Backup or open in Google Chrome.' : '⚠ अस्थायी मेमोरी मोड — इस व्यूअर ने localStorage ब्लॉक किया है। Google Chrome में खोलें या लेयर 2/3 बैकअप इस्तेमाल करें।');
+
+    if ($('hubSyncBtn')) {
+      $('hubSyncBtn').textContent = state.syncBusy
+        ? (en ? '⏳ Sync...' : '⏳ सिंक...')
+        : (en ? '🔄 Sync' : '🔄 सिंक');
+      $('hubSyncBtn').disabled = !!state.syncBusy;
+    }
+    if ($('ghSyncTitle')) {
+      $('ghSyncTitle').textContent = en
+        ? '☁ GitHub Auto-Sync (tests.json) — Push Tests to All Phones'
+        : '☁ GitHub ऑटो-सिंक (tests.json) — सभी फ़ोनों में टेस्ट भेजें';
+      $('ghSyncDesc').innerHTML = en
+        ? 'To show newly added tests on <b>every phone</b> automatically:<br><b>1.</b> Tap <b>Download tests.json</b> below (your personal scores are NOT included).<br><b>2.</b> Open GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> → upload <code>tests.json</code> → <b>Commit changes</b>.<br><b>3.</b> After ~1–2 min, all phones fetch new tests automatically when opened online (or tap <b>🔄 Sync</b>).'
+        : 'जब भी आप कोई नया टेस्ट जोड़ें और उसे <b>सभी फ़ोनों</b> में एक साथ दिखाना चाहें:<br><b>1.</b> नीचे से <b>tests.json डाउनलोड करें</b> दबाएं (इसमें आपके व्यक्तिगत स्कोर नहीं जाते)।<br><b>2.</b> GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> में यह <code>tests.json</code> डालकर <b>Commit changes</b> करें।<br><b>3.</b> ~1–2 मिनट बाद सभी फ़ोन इंटरनेट चालू होने पर ऐप खोलते ही (या <b>🔄 सिंक</b> दबाने पर) नए टेस्ट खुद लोड कर लेंगे।';
+      $('btnSyncNow').textContent = state.syncBusy
+        ? (en ? '⏳ Syncing...' : '⏳ सिंक हो रहा है...')
+        : (en ? '🔄 Sync Now' : '🔄 अभी सिंक करें');
+      $('btnSyncNow').disabled = !!state.syncBusy;
+      $('btnExportCatalog').textContent = en ? '⬇ Download tests.json' : '⬇ tests.json डाउनलोड करें';
+      $('btnShareCatalog').textContent = en ? '📤 Share tests.json' : '📤 tests.json शेयर करें';
+    }
+    updateSyncBadgeUI();
   }
 
   function renderStats() {
@@ -2474,6 +2550,7 @@
         '<div class="badges-row">' +
           '<span class="chip-tag ' + (isFull ? 'chip-full' : 'chip-chapter') + '">' + (isFull ? (en ? '📋 Full Test' : '📋 फुल टेस्ट') : (en ? '📚 Chapter' : '📚 चैप्टर')) + '</span>' +
           '<span class="chip-tag">' + esc(sub) + '</span>' +
+          (tt.fromSync ? '<span class="chip-tag chip-sync">' + (en ? '☁ Synced' : '☁ सिंक') + '</span>' : '') +
         '</div>' +
         '<div><h3 class="card-title">' + esc(title) + '</h3>' +
           (attempts > 0 ? '<div class="card-sub">' + (en ? ('Attempted: ' + attempts + 'x • Best: ' + bestPct + '%') : ('दिया गया: ' + attempts + ' बार • बेस्ट: ' + bestPct + '%')) + '</div>' : '') +
@@ -2519,7 +2596,8 @@
           en ? 'Cancel' : 'रद्द करें',
           'btn-danger',
           function () {
-            if ((tid === 'rrb_alp_pct_50q' || tid.indexOf('def_') === 0) && state.removedDefaults.indexOf(tid) === -1) {
+            var delObj = findTest(tid);
+            if ((tid === 'rrb_alp_pct_50q' || tid.indexOf('def_') === 0 || (delObj && delObj.fromSync)) && state.removedDefaults.indexOf(tid) === -1) {
               state.removedDefaults.push(tid);
             }
             state.tests = state.tests.filter(function (x) { return x.id !== tid; });
@@ -3318,12 +3396,14 @@
     var en = isEn();
     openModal(
       en ? 'Reset All Data?' : 'सारा डेटा रीसेट करें?',
-      en ? 'All custom tests and score history will be erased. Default 4 tests (3 mini + 50Q Percentage) will load back.' : 'आपके सभी कस्टम टेस्ट और स्कोर इतिहास हट जाएंगे और डिफ़ॉल्ट 4 टेस्ट (3 मिनी + 50Q प्रतिशत टेस्ट) वापस आ जाएंगे।',
+      en ? 'All custom tests and score history will be erased. Default 4 tests will load back and tests.json will re-sync when online.' : 'आपके सभी कस्टम टेस्ट और स्कोर इतिहास हट जाएंगे, डिफ़ॉल्ट 4 टेस्ट वापस आ जाएंगे और ऑनलाइन होने पर tests.json फिर सिंक होगा।',
       en ? 'Reset' : 'रीसेट करें',
       en ? 'Cancel' : 'रद्द करें',
       'btn-danger',
       function () {
         state.removedDefaults = [];
+        state.lastSyncAt = '';
+        state.lastSyncNote = '';
         state.tests = getDefaultTests();
         state.history = [];
         state.folder = 'all';
@@ -3331,6 +3411,7 @@
         saveData();
         renderHub();
         toast(en ? 'Reset complete!' : 'डिफ़ॉल्ट डेटा वापस आ गया!');
+        if (location.protocol === 'https:' || location.protocol === 'http:') syncRemoteTests(false);
       }
     );
   });
@@ -3444,6 +3525,322 @@
     });
   }
 
+  /* ---------- GitHub Auto-Sync Engine (tests.json) ---------- */
+  function cleanTestForExport(t, bumpRev) {
+    var qsClean = [];
+    for (var i = 0; i < t.questions.length; i++) {
+      var q = t.questions[i];
+      qsClean.push({
+        q_hi: String(q.q_hi || ''),
+        q_en: String(q.q_en || q.q_hi || ''),
+        o_hi: (q.o_hi || []).slice(0, 4).map(String),
+        o_en: (q.o_en || q.o_hi || []).slice(0, 4).map(String),
+        a: Number(q.a) || 0,
+        e_hi: String(q.e_hi || ''),
+        e_en: String(q.e_en || q.e_hi || '')
+      });
+    }
+    var out = {
+      id: t.id,
+      builtin: !!t.builtin,
+      category: (t.category === 'full' || t.category === 'chapter') ? t.category : detectCategory(t),
+      subject_hi: String(t.subject_hi || ''),
+      subject_en: String(t.subject_en || ''),
+      title_hi: String(t.title_hi || ''),
+      title_en: String(t.title_en || ''),
+      duration: Number(t.duration) || Math.max(1, qsClean.length),
+      pos: Number(t.pos) || 1,
+      neg: t.neg !== undefined ? Number(t.neg) : 0.33,
+      questions: qsClean
+    };
+    if (bumpRev) {
+      out.rev = Math.max(Number(t.rev) || 0, Math.floor(Date.now() / 1000));
+    } else if (t.rev) {
+      out.rev = Number(t.rev);
+    }
+    return out;
+  }
+
+  function computeTestHash(t) {
+    var parts = [
+      t.category || 'chapter',
+      t.subject_hi || '',
+      t.subject_en || '',
+      t.title_hi || '',
+      t.title_en || '',
+      String(t.duration || 0),
+      String(t.pos || 1),
+      String(t.neg !== undefined ? t.neg : 0.33),
+      JSON.stringify(t.questions || [])
+    ];
+    var s = parts.join('|');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  function buildCatalogJson() {
+    var cleanTests = [];
+    for (var i = 0; i < state.tests.length; i++) {
+      cleanTests.push(cleanTestForExport(state.tests[i], true));
+    }
+    return JSON.stringify({
+      catalog: true,
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      files: [],
+      tests: cleanTests
+    }, null, 2);
+  }
+
+  function updateSyncBadgeUI() {
+    var pill = $('syncBadge');
+    var stBox = $('ghSyncStatus');
+    var en = isEn();
+    var canHttp = (location.protocol === 'https:' || location.protocol === 'http:');
+
+    if (pill) {
+      if (!canHttp) {
+        pill.className = 'sync-pill hidden';
+      } else if (state.syncBusy) {
+        pill.className = 'sync-pill';
+        pill.textContent = en ? '↻ Syncing...' : '↻ सिंक हो रहा है...';
+      } else if (state.syncState === 'err') {
+        pill.className = 'sync-pill err';
+        pill.textContent = en ? '☁ Offline' : '☁ ऑफ़लाइन';
+      } else if (state.lastSyncAt) {
+        pill.className = 'sync-pill ok';
+        pill.textContent = en ? '☁ Synced' : '☁ सिंक है';
+      } else {
+        pill.className = 'sync-pill hidden';
+      }
+    }
+
+    if (stBox) {
+      if (!canHttp) {
+        stBox.textContent = en
+          ? 'ℹ️ Auto-sync works on your live GitHub Pages HTTPS link (disabled when opened as a local file).'
+          : 'ℹ️ ऑटो-सिंक आपके लाइव GitHub Pages लिंक (https://gauravghopla-ai.github.io/cbt-moc-hub/) पर काम करता है। लोकल फ़ाइल में यह बंद रहता है।';
+      } else if (state.syncBusy) {
+        stBox.textContent = en ? '⏳ Checking GitHub tests.json...' : '⏳ GitHub से tests.json जांचा जा रहा है...';
+      } else if (state.lastSyncAt) {
+        var note = state.lastSyncNote ? (' • ' + state.lastSyncNote) : '';
+        stBox.textContent = (en ? '✅ Last Sync: ' : '✅ पिछला सिंक: ') + state.lastSyncAt + note;
+      } else if (state.syncState === 'err') {
+        stBox.textContent = en
+          ? '⚠ Offline or tests.json not uploaded yet. Local tests remain safe.'
+          : '⚠ अभी ऑफ़लाइन हैं या GitHub पर tests.json अभी नहीं मिला। लोकल टेस्ट सुरक्षित हैं।';
+      } else {
+        stBox.textContent = en
+          ? 'Ready to auto-sync from GitHub tests.json when online.'
+          : 'इंटरनेट चालू होने पर GitHub के tests.json से अपने आप सिंक होने के लिए तैयार।';
+      }
+    }
+  }
+
+  function isSafeRelativeOrSameOrigin(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
+    var u = rawUrl.trim();
+    if (!u || /^javascript:/i.test(u) || /^data:/i.test(u)) return false;
+    try {
+      var parsed = new URL(u, window.location.href);
+      return parsed.origin === window.location.origin;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fetchTextNoCache(relUrl) {
+    var sep = relUrl.indexOf('?') === -1 ? '?' : '&';
+    var url = relUrl + sep + 'ts=' + Date.now();
+    return fetch(url, { cache: 'no-store' }).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.text();
+    });
+  }
+
+  function mergeRemoteTests(rawList) {
+    var added = 0, updated = 0, skippedDeleted = 0;
+    var toPrepend = [];
+    var seenRemote = {};
+
+    for (var i = 0; i < rawList.length; i++) {
+      var nt = normalizeTest(rawList[i], state.tests.length + 1 + i);
+      if (!nt) continue;
+      if (seenRemote[nt.id]) continue;
+      seenRemote[nt.id] = true;
+
+      if (state.removedDefaults.indexOf(nt.id) !== -1) {
+        skippedDeleted++;
+        continue;
+      }
+      var rHash = computeTestHash(nt);
+      var local = findTest(nt.id);
+
+      if (!local) {
+        nt.fromSync = true;
+        nt.lastRemoteHash = rHash;
+        nt.userEdited = false;
+        toPrepend.push(nt);
+        added++;
+      } else {
+        var lHash = computeTestHash(local);
+        if (lHash === rHash) {
+          if (!local.lastRemoteHash) local.lastRemoteHash = rHash;
+          continue;
+        }
+        var shouldUpdate = !local.userEdited && (
+          local.fromSync ||
+          (nt.rev && (!local.rev || nt.rev > local.rev)) ||
+          (local.lastRemoteHash && local.lastRemoteHash !== rHash)
+        );
+        if (shouldUpdate) {
+          local.category = nt.category;
+          local.subject_hi = nt.subject_hi;
+          local.subject_en = nt.subject_en;
+          local.title_hi = nt.title_hi;
+          local.title_en = nt.title_en;
+          local.duration = nt.duration;
+          local.pos = nt.pos;
+          local.neg = nt.neg;
+          local.questions = nt.questions;
+          local.rev = nt.rev || local.rev || 0;
+          local.fromSync = true;
+          local.lastRemoteHash = rHash;
+          updated++;
+        }
+      }
+    }
+
+    for (var k = toPrepend.length - 1; k >= 0; k--) {
+      state.tests.unshift(toPrepend[k]);
+    }
+    return { added: added, updated: updated, skippedDeleted: skippedDeleted };
+  }
+
+  function syncRemoteTests(manual) {
+    var en = isEn();
+    if (state.syncBusy) return;
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') {
+      if (manual) toast(en ? 'Auto-sync works on live GitHub Pages link (https://).' : 'ऑटो-सिंक लाइव GitHub Pages लिंक पर काम करता है।');
+      updateSyncBadgeUI();
+      return;
+    }
+    if (typeof fetch !== 'function') return;
+
+    state.syncBusy = true;
+    state.syncState = 'busy';
+    applyLangLabels();
+
+    var allRemote = [];
+    var fileErrors = 0;
+
+    fetchTextNoCache('./tests.json').then(function (txt) {
+      var trimmed = String(txt || '').trim();
+      if (!trimmed) throw new Error('Empty tests.json');
+      var catalog = JSON.parse(trimmed);
+      var extFiles = [];
+
+      if (Array.isArray(catalog)) {
+        allRemote = allRemote.concat(catalog);
+      } else if (catalog && typeof catalog === 'object') {
+        if (Array.isArray(catalog.tests)) allRemote = allRemote.concat(catalog.tests);
+        if (Array.isArray(catalog.files)) extFiles = catalog.files;
+      }
+
+      var fileChain = Promise.resolve();
+      for (var fi = 0; fi < extFiles.length; fi++) {
+        (function (rawName) {
+          if (!isSafeRelativeOrSameOrigin(rawName)) return;
+          var cleanName = String(rawName).trim();
+          var targetPath = /^https?:\/\//i.test(cleanName) ? cleanName : ('./' + cleanName.replace(/^\.?\//, ''));
+          fileChain = fileChain.then(function () {
+            return fetchTextNoCache(targetPath).then(function (body) {
+              if (/\.html?$/i.test(cleanName)) {
+                var parsedHtml = extractTestFromHTML(body, cleanName);
+                if (parsedHtml) allRemote.push(parsedHtml);
+              } else {
+                var parsedJson = JSON.parse(body);
+                if (Array.isArray(parsedJson)) allRemote = allRemote.concat(parsedJson);
+                else if (parsedJson && Array.isArray(parsedJson.tests)) allRemote = allRemote.concat(parsedJson.tests);
+                else if (parsedJson && typeof parsedJson === 'object') allRemote.push(parsedJson);
+              }
+            }).catch(function () {
+              fileErrors++;
+            });
+          });
+        })(extFiles[fi]);
+      }
+
+      return fileChain;
+    }).then(function () {
+      var res = mergeRemoteTests(allRemote);
+      var now = new Date();
+      state.lastSyncAt = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' (' + now.toLocaleDateString('hi-IN') + ')';
+      state.syncState = 'ok';
+      state.syncBusy = false;
+
+      if (res.added > 0 || res.updated > 0) {
+        state.lastSyncNote = en
+          ? ('+' + res.added + ' new' + (res.updated ? (', ' + res.updated + ' updated') : ''))
+          : ('+' + res.added + ' नए' + (res.updated ? (', ' + res.updated + ' अपडेट') : ''));
+        saveData();
+        if (!state.session && !$('hubView').classList.contains('hidden')) {
+          renderHub();
+        } else {
+          updateSyncBadgeUI();
+        }
+        toast(en
+          ? ('Synced! +' + res.added + ' new, ' + res.updated + ' updated.')
+          : ('सिंक पूरा! +' + res.added + ' नए टेस्ट' + (res.updated ? (', ' + res.updated + ' अपडेट') : '') + ' जुड़े।'));
+      } else {
+        state.lastSyncNote = fileErrors > 0
+          ? (en ? ('Up to date (' + fileErrors + ' file missing)') : ('अप टू डेट (' + fileErrors + ' फ़ाइल नहीं मिली)'))
+          : (en ? 'Already up to date' : 'सभी टेस्ट ताज़ा हैं');
+        saveData();
+        applyLangLabels();
+        if (manual) {
+          toast(en
+            ? (fileErrors > 0 ? ('Up to date (' + fileErrors + ' file failed).') : 'Already up to date!')
+            : (fileErrors > 0 ? ('अप टू डेट (' + fileErrors + ' फ़ाइल लोड नहीं हुई)।') : 'सब पहले से अप टू डेट है!'));
+        }
+      }
+    }).catch(function () {
+      state.syncBusy = false;
+      state.syncState = 'err';
+      applyLangLabels();
+      if (manual) {
+        toast(en
+          ? 'Could not reach tests.json (offline or not uploaded on GitHub yet).'
+          : 'tests.json नहीं मिला (इंटरनेट बंद है या अभी GitHub पर अपलोड नहीं हुआ)।');
+      }
+    });
+  }
+
+  $('hubSyncBtn').addEventListener('click', function () { syncRemoteTests(true); });
+  $('btnSyncNow').addEventListener('click', function () { syncRemoteTests(true); });
+  $('btnExportCatalog').addEventListener('click', function () {
+    try {
+      downloadJsonFile(buildCatalogJson(), 'tests.json');
+      toast(isEn()
+        ? 'tests.json downloaded! Upload it to GitHub repo.'
+        : 'tests.json डाउनलोड हो गया! इसे GitHub repo में अपलोड कर दें।');
+    } catch (e) {
+      $('backupText').value = buildCatalogJson();
+      toast(isEn() ? 'Download blocked — copy from Layer 3 box.' : 'डाउनलोड ब्लॉक हुआ — लेयर 3 बॉक्स से कॉपी करें।');
+    }
+  });
+  $('btnShareCatalog').addEventListener('click', function () {
+    shareJsonNative(buildCatalogJson(), 'tests.json', 'CBT Mock Hub tests.json');
+  });
+
+  window.addEventListener('online', function () {
+    syncRemoteTests(false);
+  });
+
   loadData();
   renderHub();
   showView('hubView');
@@ -3451,8 +3848,15 @@
   /* Register Service Worker for Install & Offline launch on HTTPS */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
     });
+  }
+
+  /* Auto-sync new tests from GitHub tests.json (non-blocking) */
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    setTimeout(function () { syncRemoteTests(false); }, 350);
   }
 })();
 </script>
