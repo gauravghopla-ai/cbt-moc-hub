@@ -1,0 +1,3873 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>GAURAV</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1c2842;
+    --border: #2a395a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --green: #16a34a;
+    --green-soft: rgba(22, 163, 74, 0.16);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.16);
+    --purple: #7c3aed;
+    --purple-soft: rgba(124, 58, 237, 0.18);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.16);
+    --radius: 12px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+  body.light-exam #playerView {
+    --ex-bg: #f1f5f9;
+    --ex-card: #ffffff;
+    --ex-border: #cbd5e1;
+    --ex-text: #0f172a;
+    --ex-muted: #475569;
+    --ex-bar: #1e3a8a;
+    --ex-bar-text: #ffffff;
+    --ex-opt-bg: #f8fafc;
+    --ex-opt-sel: #dbeafe;
+    --ex-opt-sel-b: #2563eb;
+  }
+  body:not(.light-exam) #playerView {
+    --ex-bg: #0b1120;
+    --ex-card: #131c31;
+    --ex-border: #2a395a;
+    --ex-text: #f1f5f9;
+    --ex-muted: #94a3b8;
+    --ex-bar: #172554;
+    --ex-bar-text: #f8fafc;
+    --ex-opt-bg: #1c2842;
+    --ex-opt-sel: rgba(59, 130, 246, 0.22);
+    --ex-opt-sel-b: #60a5fa;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+  button { cursor: pointer; border: none; background: none; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  .toast-box {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 9999;
+    box-shadow: var(--shadow);
+    max-width: 92vw;
+    text-align: center;
+  }
+  .warn-banner {
+    background: var(--amber-soft);
+    border: 1px solid rgba(217, 119, 6, 0.55);
+    color: #fde68a;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 12px 12px 36px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #131c31 0%, #172554 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .logo-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid rgba(147, 197, 253, 0.55);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  }
+  .logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+  .hero-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .hero-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(22, 163, 74, 0.18);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-top: 5px;
+  }
+  .lang-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #e2e8f0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lang-btn:active { transform: scale(0.97); }
+  .hero-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
+  .hero-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  .status-pill { margin-top: 0; }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.38);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .sync-pill.err { background: rgba(217, 119, 6, 0.16); color: #fde68a; border-color: rgba(217, 119, 6, 0.4); }
+  .sync-pill.ok { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+  .chip-sync { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .c-blue { color: #60a5fa; }
+  .c-green { color: #4ade80; }
+  .c-amber { color: #fbbf24; }
+  .c-purple { color: #c084fc; }
+
+  .tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 9px 4px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; }
+
+  /* Testbook-style Folder Cards */
+  .folders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .folder-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    min-width: 0;
+  }
+  .folder-card:active { transform: scale(0.98); }
+  .folder-card.active-full {
+    border-color: #a855f7;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(19, 28, 49, 0.95));
+  }
+  .folder-card.active-chapter {
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(19, 28, 49, 0.95));
+  }
+  .folder-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .fi-full { background: var(--purple-soft); border: 1px solid rgba(168, 85, 247, 0.45); }
+  .fi-chap { background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.45); }
+  .folder-meta { min-width: 0; flex: 1; }
+  .folder-name { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folder-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+  @media (max-width: 430px) {
+    .folder-card { padding: 10px 9px; gap: 8px; }
+    .folder-icon { width: 34px; height: 34px; font-size: 17px; border-radius: 9px; }
+    .folder-name { font-size: 12.5px; }
+    .folder-sub { font-size: 10.5px; }
+  }
+
+  .folder-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 140px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .chips-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .flt-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .flt-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-title { font-size: 15px; font-weight: 800; margin: 0; line-height: 1.35; }
+  .card-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+  .meta-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .chip-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    width: fit-content;
+  }
+  .chip-full { background: var(--purple-soft); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.45); }
+  .chip-chapter { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border-color: rgba(14, 165, 233, 0.4); }
+  .card-actions { display: flex; gap: 6px; margin-top: auto; align-items: center; }
+  .btn {
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost-danger { background: var(--red-soft); border: 1px solid rgba(220, 38, 38, 0.4); color: #fca5a5; }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 7px 10px; font-size: 12px; }
+  .btn-icon { padding: 8px 9px; font-size: 13px; min-width: 34px; }
+
+  .subtabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .subtab-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 4px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .subtab-btn.active { background: rgba(59, 130, 246, 0.22); border-color: var(--primary); color: #93c5fd; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+  .input, .textarea, .select {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    color: var(--text);
+    outline: none;
+  }
+  .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+  .textarea { min-height: 145px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+  .cat-radio-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cat-pill-btn {
+    background: #0f172a;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .cat-pill-btn.active-full { border-color: #a855f7; background: var(--purple-soft); color: #e9d5ff; }
+  .cat-pill-btn.active-chapter { border-color: #38bdf8; background: rgba(59, 130, 246, 0.2); color: #bae6fd; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .preset-btn {
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    background: #0f172a;
+    padding: 20px 14px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .q-draft-item {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .hist-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1 / -1;
+  }
+
+  .start-wrap { max-width: 680px; margin: 16px auto; padding: 0 12px 32px; }
+  .author-strip {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    padding: 7px 12px;
+    border-radius: 9px;
+    margin: 8px 0 4px;
+  }
+  .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
+  .mode-card {
+    background: #0f172a;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: left;
+  }
+  .mode-card.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.14); }
+  .mode-title { font-weight: 800; font-size: 13.5px; color: var(--text); }
+  .mode-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+  .info-box { background: #0f172a; border: 1px solid var(--border); border-radius: 9px; padding: 9px; text-align: center; }
+  .info-box b { display: block; font-size: 15px; }
+  .info-box span { font-size: 11px; color: var(--muted); }
+  .legend-mini { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: #cbd5e1; margin: 8px 0; }
+  .dot-box { display: inline-block; width: 15px; height: 15px; border-radius: 4px; vertical-align: middle; margin-right: 4px; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* CBT Exam Player (100dvh Sticky Layout — NO Branding Inside) */
+  #playerView {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ex-bg);
+    color: var(--ex-text);
+    z-index: 50;
+  }
+  .pl-header {
+    background: var(--ex-bar);
+    color: var(--ex-bar-text);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .pl-title { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+  .pl-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .timer-pill {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .timer-pill.low { background: #dc2626; border-color: #fca5a5; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pl-body { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
+  .pl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .pl-qbar {
+    background: var(--ex-card);
+    border-bottom: 1px solid var(--ex-border);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .marks-badge { display: inline-flex; gap: 6px; font-size: 11.5px; }
+  .m-pos { color: #22c55e; font-weight: 800; }
+  .m-neg { color: #ef4444; font-weight: 800; }
+  .pl-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; -webkit-overflow-scrolling: touch; }
+  .q-text {
+    background: var(--ex-card);
+    border: 1px solid var(--ex-border);
+    border-radius: 11px;
+    padding: 14px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+  }
+  .opts-wrap { display: flex; flex-direction: column; gap: 9px; }
+  .opt-card {
+    width: 100%;
+    text-align: left;
+    background: var(--ex-opt-bg);
+    border: 2px solid var(--ex-border);
+    color: var(--ex-text);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-card.selected { background: var(--ex-opt-sel); border-color: var(--ex-opt-sel-b); }
+  .opt-card.selected .opt-key { background: var(--primary); color: #fff; }
+  .opt-card.correct { background: rgba(22, 163, 74, 0.18); border-color: #16a34a; }
+  .opt-card.correct .opt-key { background: #16a34a; color: #fff; }
+  .opt-card.wrong { background: rgba(220, 38, 38, 0.18); border-color: #dc2626; }
+  .opt-card.wrong .opt-key { background: #dc2626; color: #fff; }
+
+  .exp-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #16a34a;
+    background: rgba(22, 163, 74, 0.12);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .exp-box.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.12); }
+  .exp-head { font-weight: 800; margin-bottom: 4px; }
+
+  .pl-footer {
+    background: var(--ex-card);
+    border-top: 1px solid var(--ex-border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 0.85fr 1.1fr 0.85fr 1.4fr;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pf-btn { padding: 10px 5px; border-radius: 8px; font-size: 12px; font-weight: 800; text-align: center; white-space: nowrap; }
+  .pf-prev { background: var(--surface-2); border: 1px solid var(--ex-border); color: var(--ex-text); }
+  body.light-exam .pf-prev { background: #e2e8f0; color: #0f172a; }
+  .pf-rev { background: #7c3aed; color: #fff; }
+  .pf-clr { background: #475569; color: #fff; }
+  .pf-next { background: #2563eb; color: #fff; }
+  .pf-sub { background: #16a34a; color: #fff; }
+
+  .pl-palette {
+    width: 280px;
+    background: var(--ex-card);
+    border-left: 1px solid var(--ex-border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-height: 0;
+  }
+  .pal-backdrop { display: none; }
+  .pal-top { padding: 10px 12px; border-bottom: 1px solid var(--ex-border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+  .pal-close { display: none; font-size: 18px; color: var(--ex-text); padding: 2px 6px; }
+  .pal-legend { padding: 10px 12px; border-bottom: 1px solid var(--ex-border); display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 11px; flex-shrink: 0; }
+  .leg-item { display: flex; align-items: center; gap: 6px; color: var(--ex-muted); font-weight: 600; }
+  .leg-cnt { min-width: 22px; height: 22px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 800; }
+  .st-nv { background: #64748b; }
+  .st-na { background: #dc2626; }
+  .st-ans { background: #16a34a; }
+  .st-mr { background: #7c3aed; }
+  .st-amr { background: #7c3aed; position: relative; }
+  .st-amr::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 1.5px solid #fff; }
+  .pal-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    align-content: start;
+  }
+  .p-num { height: 36px; border-radius: 7px; background: #475569; color: #fff; font-size: 12.5px; font-weight: 800; position: relative; border: 2px solid transparent; }
+  .p-num.na { background: #dc2626; }
+  .p-num.ans { background: #16a34a; }
+  .p-num.mr { background: #7c3aed; }
+  .p-num.amr { background: #7c3aed; }
+  .p-num.amr::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; border: 1.5px solid #fff; }
+  .p-num.current { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45); }
+  .pal-foot { padding: 10px 12px; border-top: 1px solid var(--ex-border); display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+  .mob-only { display: none; }
+  @media (max-width: 859px) {
+    .mob-only { display: inline-flex; align-items: center; }
+    .pl-palette { position: fixed; top: 0; right: 0; bottom: 0; width: min(305px, 85vw); z-index: 80; transform: translateX(100%); transition: transform 0.2s ease; }
+    .pl-palette.open { transform: translateX(0); }
+    .pal-close { display: inline-block; }
+    .pal-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 75; }
+    .pl-title { max-width: 32vw; }
+    .pf-btn { font-size: 11px; padding: 10px 3px; }
+  }
+
+  .score-hero { background: linear-gradient(135deg, #131c31 0%, #1e3a8a 100%); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 14px; }
+  .score-big { font-size: 38px; font-weight: 900; color: #60a5fa; line-height: 1.1; }
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+  .rev-opt { padding: 7px 10px; border-radius: 7px; margin-top: 5px; background: #0f172a; border: 1px solid var(--border); font-size: 13px; }
+  .rev-opt.ok { border-color: #16a34a; background: var(--green-soft); color: #bbf7d0; font-weight: 700; }
+  .rev-opt.bad { border-color: #dc2626; background: var(--red-soft); color: #fecaca; font-weight: 700; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 200;
+    overflow-y: auto;
+  }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    width: 100%;
+    max-width: 470px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .sum-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .sum-cell { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+  .helper-note { font-size: 11.5px; color: var(--muted); line-height: 1.48; }
+  .err-inline { background: #7f1d1d; color: #fecaca; padding: 10px 12px; border-radius: 8px; margin: 10px 12px; font-size: 12px; font-weight: 600; }
+  .info-card-soft { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #dbeafe; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div id="globalErr" class="err-inline hidden"></div>
+
+<!-- ==================== HUB VIEW ==================== -->
+<div id="hubView" class="container">
+  <div id="storageWarn" class="warn-banner hidden"></div>
+
+  <header class="hero">
+    <div class="hero-left">
+      <div class="logo-badge"><img src="./icon-192.png" alt="GAURAV"></div>
+      <div style="min-width:0">
+        <h1 class="hero-title">GAURAV</h1>
+        <div class="hero-sub" id="heroSub">Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</div>
+        <div class="hero-badges">
+          <span class="status-pill" id="offlineBadge">● ऑफ़लाइन तैयार</span>
+          <span class="sync-pill hidden" id="syncBadge">☁ सिंक</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="lang-btn" id="hubSyncBtn" title="GitHub Sync">🔄 सिंक</button>
+      <button type="button" class="lang-btn" id="hubLangBtn">हिन्दी / EN</button>
+    </div>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblTotalTests">कुल टेस्ट</div>
+      <div class="stat-val c-blue" id="stTotalTests">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblAvgScore">औसत स्कोर %</div>
+      <div class="stat-val c-purple" id="stAvgScore">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblAccuracy">सटीकता %</div>
+      <div class="stat-val c-green" id="stAccuracy">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl" id="lblBestScore">सर्वश्रेष्ठ</div>
+      <div class="stat-val c-amber" id="stBestScore">0%</div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="tests" id="tabTests">मॉक टेस्ट</button>
+    <button type="button" class="tab-btn" data-tab="add" id="tabAdd">नया टेस्ट</button>
+    <button type="button" class="tab-btn" data-tab="history" id="tabHistory">स्कोर</button>
+    <button type="button" class="tab-btn" data-tab="backup" id="tabBackup">बैकअप</button>
+  </nav>
+
+  <!-- Tab: Tests (Testbook-style Folders) -->
+  <section id="paneTests">
+    <div class="folders-grid">
+      <button type="button" class="folder-card" id="fldFullBtn">
+        <div class="folder-icon fi-full">📋</div>
+        <div class="folder-meta">
+          <div class="folder-name" id="fldFullName">फुल टेस्ट</div>
+          <div class="folder-sub" id="fldFullSub">0 टेस्ट</div>
+        </div>
+      </button>
+      <button type="button" class="folder-card" id="fldChapBtn">
+        <div class="folder-icon fi-chap">📚</div>
+        <div class="folder-meta">
+          <div class="folder-name" id="fldChapName">चैप्टर टेस्ट</div>
+          <div class="folder-sub" id="fldChapSub">0 टेस्ट</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="folder-toolbar">
+      <button type="button" class="flt-chip active" id="fldAllBtn">सभी</button>
+      <input type="search" class="search-input" id="testSearch" placeholder="टेस्ट खोजें...">
+      <button type="button" class="btn btn-primary btn-sm" id="quickAddTestBtn">+ जोड़ें</button>
+    </div>
+
+    <div class="chips-scroll hidden" id="subjectChipsBar"></div>
+    <div class="tests-grid" id="testsList"></div>
+  </section>
+
+  <!-- Tab: Add Test -->
+  <section id="paneAdd" class="hidden">
+    <div class="card">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-addtab="file" id="subFile">.html / .json फ़ाइल</button>
+        <button type="button" class="subtab-btn" data-addtab="paste" id="subPaste">कोड पेस्ट</button>
+        <button type="button" class="subtab-btn" data-addtab="manual" id="subManual">मैनुअल फ़ॉर्म</button>
+      </div>
+
+      <div id="addFilePane">
+        <div class="drop-zone">
+          <div style="font-size:26px;margin-bottom:4px">📂</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px" id="lblFilePick">अपनी .html या .json मॉक टेस्ट फ़ाइल चुनें</div>
+          <p class="helper-note" style="margin:0 0 12px" id="fileHelp">50, 75, 100 या 130+ प्रश्नों वाली पूरी HTML मॉक टेस्ट फ़ाइल (या JSON / बैकअप फ़ाइल) सीधे इम्पोर्ट करें। फ़ाइल चुनने के बाद आप फोल्डर (फुल टेस्ट / चैप्टर टेस्ट) चुन सकेंगे।</p>
+          <label class="btn btn-primary" style="cursor:pointer">
+            <span id="lblChooseFiles">फ़ाइल चुनें (.html / .json)</span>
+            <input type="file" id="testFileInput" accept=".html,.htm,.json,application/json,text/html,.txt" multiple class="hidden">
+          </label>
+        </div>
+        <div class="info-card-soft" id="fileHintBox">
+          <b>💡 फ़ोन से लैपटॉप पर टेस्ट कैसे भेजें:</b><br>
+          किसी भी टेस्ट कार्ड पर <b>📤 शेयर</b> बटन दबाकर .json फ़ाइल या कोड WhatsApp / Drive से भेजें, और दूसरे डिवाइस पर यहीं <b>फ़ाइल चुनें</b> या <b>कोड पेस्ट</b> से जोड़ दें — पुराने टेस्ट और स्कोर सुरक्षित रहेंगे!
+        </div>
+      </div>
+
+      <div id="addPastePane" class="hidden">
+        <div class="field">
+          <label id="lblJsonInput">पूरा .html मॉक टेस्ट कोड या .json कोड यहाँ पेस्ट करें:</label>
+          <textarea class="textarea" id="jsonInput" placeholder='{"title_hi":"मेरा मॉक टेस्ट","category":"full","duration":60,"pos":1,"neg":0.33,"questions":[...]}  या पूरा HTML कोड पेस्ट करें...'></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn btn-primary" id="btnAddJson">जांचें और जोड़ें</button>
+          <button type="button" class="btn btn-outline" id="btnLoadSample">सैंपल भरें</button>
+          <button type="button" class="btn btn-outline" id="btnClearJson">साफ़ करें</button>
+        </div>
+        <p class="helper-note" style="margin-top:8px" id="jsonHelp">
+          सपोर्टेड: पूरी <code>.html</code> टेस्ट फ़ाइल (जैसे <code>RAW_QUESTIONS</code>), सिंगल JSON टेस्ट, टेस्ट array, या दूसरे डिवाइस से कॉपी किया हुआ शेयर कोड। प्रश्नों की कोई सीमा नहीं है।
+        </p>
+      </div>
+
+      <div id="addManualPane" class="hidden">
+        <div class="field">
+          <label id="lblMFolder">किस फोल्डर में सेव करना है?</label>
+          <div class="cat-radio-row">
+            <button type="button" class="cat-pill-btn" data-mcat="full" id="mCatFullBtn">📋 फुल टेस्ट (Full Test)</button>
+            <button type="button" class="cat-pill-btn active-chapter" data-mcat="chapter" id="mCatChapBtn">📚 चैप्टर टेस्ट (Chapter)</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lblMTitleHi">टेस्ट का नाम (हिन्दी)</label>
+            <input class="input" id="mTitleHi" placeholder="जैसे: ALP CBT-2 Full Mock-1">
+          </div>
+          <div class="field">
+            <label id="lblMTitleEn">Test Title (English)</label>
+            <input class="input" id="mTitleEn" placeholder="e.g. ALP CBT-2 Full Mock-1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lblMSubject">विषय (Subject)</label>
+            <input class="input" id="mSubject" placeholder="जैसे: गणित / BSED / मिक्स">
+          </div>
+          <div class="field">
+            <label id="lblMTime">समय (मिनट)</label>
+            <input type="number" class="input" id="mDuration" value="10" min="1" max="300">
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-preset="1">Math/Reas (1×)</button>
+              <button type="button" class="preset-btn" data-preset="0.667">BSED (2/3×)</button>
+              <button type="button" class="preset-btn" data-preset="0.9">Mix (-10%)</button>
+              <button type="button" class="preset-btn" data-preset="fixed60">60m</button>
+              <button type="button" class="preset-btn" data-preset="fixed90">90m</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lblMPos">सही अंक (+)</label>
+            <input type="number" class="input" id="mPos" value="1" step="0.25" min="0.25">
+          </div>
+          <div class="field">
+            <label id="lblMNeg">गलत पर कटौती (-)</label>
+            <input type="number" class="input" id="mNeg" value="0.33" step="0.01" min="0">
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-weight:800" id="lblAddQHead">नया प्रश्न जोड़ें (कोई सीमा नहीं)</span>
+          <span class="chip-tag" id="draftCntBadge">0 प्रश्न</span>
+        </div>
+        <div class="field">
+          <label id="lblMQHi">प्रश्न (हिन्दी / मुख्य)</label>
+          <input class="input" id="mQHi" placeholder="प्रश्न लिखें...">
+        </div>
+        <div class="field">
+          <label id="lblMQEn">Question (English - वैकल्पिक)</label>
+          <input class="input" id="mQEn" placeholder="Optional English question...">
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Option A</label><input class="input" id="mOpt0" placeholder="विकल्प A"></div>
+          <div class="field"><label>Option B</label><input class="input" id="mOpt1" placeholder="विकल्प B"></div>
+          <div class="field"><label>Option C</label><input class="input" id="mOpt2" placeholder="विकल्प C"></div>
+          <div class="field"><label>Option D</label><input class="input" id="mOpt3" placeholder="विकल्प D"></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label id="lblMAns">सही उत्तर</label>
+            <select class="select" id="mAns">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lblMExp">व्याख्या / शॉर्टकट (वैकल्पिक)</label>
+            <input class="input" id="mExp" placeholder="जैसे: Ratio Method से...">
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-block" id="btnAddDraftQ">+ प्रश्न लिस्ट में जोड़ें</button>
+        <div id="draftQList" style="margin-top:12px"></div>
+        <button type="button" class="btn btn-success btn-block" id="btnSaveManualTest" style="margin-top:10px">पूरा टेस्ट सेव करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab: Score History -->
+  <section id="paneHistory" class="hidden">
+    <div id="historyList"></div>
+  </section>
+
+  <!-- Tab: Phone <-> Laptop Sync & Backup -->
+  <section id="paneBackup" class="hidden">
+    <div class="card" style="margin-bottom:12px;border-color:rgba(56,189,248,0.45);background:linear-gradient(135deg,#131c31 0%,#12253f 100%)">
+      <div style="font-weight:800;font-size:15px;color:#7dd3fc" id="ghSyncTitle">☁ GitHub ऑटो-सिंक (tests.json) — सभी फ़ोनों में टेस्ट भेजें</div>
+      <div class="helper-note" id="ghSyncStatus" style="color:#dbeafe;margin-top:2px">चेक हो रहा है...</div>
+      <div class="helper-note" id="ghSyncDesc" style="margin-top:2px">
+        जब भी आप कोई नया टेस्ट जोड़ें और उसे <b>सभी फ़ोनों</b> में एक साथ दिखाना चाहें:<br>
+        <b>1.</b> नीचे से <b>tests.json डाउनलोड करें</b> दबाएं (इसमें आपके व्यक्तिगत स्कोर नहीं जाते)।<br>
+        <b>2.</b> GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> में यह <code>tests.json</code> डालकर <b>Commit changes</b> करें।<br>
+        <b>3.</b> ~1–2 मिनट बाद सभी फ़ोन इंटरनेट चालू होने पर ऐप खोलते ही (या <b>🔄 सिंक</b> दबाने पर) नए टेस्ट खुद लोड कर लेंगे।
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+        <button type="button" class="btn btn-primary" id="btnSyncNow">🔄 अभी सिंक करें</button>
+        <button type="button" class="btn btn-success" id="btnExportCatalog">⬇ tests.json डाउनलोड करें</button>
+        <button type="button" class="btn btn-purple" id="btnShareCatalog">📤 tests.json शेयर करें</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-weight:800;font-size:15px" id="bkSyncTitle">📱 फ़ोन ↔ 💻 लैपटॉप सिंक (कैसे चलाएं)</div>
+      <div class="helper-note" id="bkSyncDesc">
+        ऑफ़लाइन HTML फ़ाइल का डेटा हर डिवाइस के अपने ब्राउज़र में अलग रहता है। इसलिए फ़ोन पर बनाया गया नया टेस्ट लैपटॉप पर चलाने के 2 सबसे आसान तरीके हैं:<br>
+        <b>1. सिर्फ़ 1 टेस्ट भेजना:</b> उस टेस्ट कार्ड के <b>📤</b> बटन पर टैप करके WhatsApp/Drive से .json फ़ाइल या कोड भेजें → दूसरे डिवाइस पर <b>नया टेस्ट</b> में जोड़ लें।<br>
+        <b>2. पूरा Hub सिंक करना:</b> नीचे से <b>बैकअप डाउनलोड/शेयर</b> करें → दूसरे डिवाइस पर फ़ाइल चुनें और <b>मर्ज करें (Merge)</b> चुनें ताकि दोनों डिवाइस के टेस्ट और स्कोर जुड़ जाएं।
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-weight:800;font-size:15px" id="bkL1Title">लेयर 1: ऑटो-सेव स्टोरेज स्थिति</div>
+      <div id="bkStorageStatus" class="helper-note"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-weight:800;font-size:15px" id="bkL2Title">लेयर 2: फ़ाइल बैकअप डाउनलोड / शेयर / रीस्टोर (.json)</div>
+      <p class="helper-note" style="margin:0" id="bkL2Desc">ब्राउज़र डेटा क्लियर करने या डिवाइस बदलने से पहले पूरा डेटा (सभी फुल/चैप्टर टेस्ट + स्कोर इतिहास) सुरक्षित रखें।</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn btn-primary" id="btnExportFile">बैकअप डाउनलोड (.json)</button>
+        <button type="button" class="btn btn-purple" id="btnShareBackup">📤 शेयर करें (फ़ोन)</button>
+        <label class="btn btn-outline" style="cursor:pointer;margin:0">
+          <span id="lblImportBackup">फ़ाइल से रीस्टोर / मर्ज</span>
+          <input type="file" id="backupFileInput" accept=".json,application/json,.txt" class="hidden">
+        </label>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-weight:800;font-size:15px" id="bkL3Title">लेयर 3: कॉपी / पेस्ट बैकअप (फ़ोन के लिए आसान)</div>
+      <p class="helper-note" style="margin:0" id="bkL3Desc">पूरा डेटा कोड के रूप में कॉपी करके WhatsApp/Notes में भेजें, और दूसरे डिवाइस पर पेस्ट करके <b>मर्ज</b> या <b>रीप्लेस</b> करें।</p>
+      <textarea class="textarea" id="backupText" placeholder="बैकअप कोड यहाँ दिखेगा या पेस्ट करें..."></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn btn-outline" id="btnGenBackupText">कोड तैयार करें</button>
+        <button type="button" class="btn btn-outline" id="btnCopyBackupText">कॉपी करें</button>
+        <button type="button" class="btn btn-success" id="btnMergeBackupText">मर्ज करें</button>
+        <button type="button" class="btn btn-outline" id="btnRestoreBackupText">रीप्लेस करें</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;font-size:15px;color:#fca5a5" id="bkResetTitle">डिफ़ॉल्ट सेटअप पर वापस जाएं</div>
+      <p class="helper-note" style="margin:0" id="bkResetDesc">यह आपके कस्टम टेस्ट और स्कोर इतिहास हटाकर शुरुआत के 4 डिफ़ॉल्ट टेस्ट (3 मिनी + 50Q प्रतिशत टेस्ट) लोड कर देगा।</p>
+      <button type="button" class="btn btn-ghost-danger" id="btnResetAll" style="width:fit-content">सारा डेटा रीसेट करें</button>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="startView" class="start-wrap hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <button type="button" class="btn btn-outline btn-sm" id="btnBackFromStart">← वापस</button>
+      <button type="button" class="lang-btn" id="startLangBtn">हिन्दी / EN</button>
+    </div>
+
+    <div style="margin-top:6px">
+      <div class="badges-row" style="margin-bottom:5px">
+        <span class="chip-tag" id="stFolderBadge">चैप्टर टेस्ट</span>
+        <span class="chip-tag" id="stSubjectBadge">गणित</span>
+      </div>
+      <h2 style="margin:2px 0 2px;font-size:19px;line-height:1.3" id="stTitle">टेस्ट शीर्षक</h2>
+      <div class="helper-note" style="color:#93c5fd;font-weight:700">GAURAV</div>
+    </div>
+
+    <div class="author-strip">ये टेस्ट गौरव द्वारा बनाया गया है</div>
+
+    <div class="info-grid">
+      <div class="info-box"><b id="stInfoQ">50</b><span id="lblStQ">कुल प्रश्न</span></div>
+      <div class="info-box"><b id="stInfoTime">45 मि.</b><span id="lblStT">समय सीमा</span></div>
+      <div class="info-box"><b id="stInfoMark">+1 / -0.33</b><span id="lblStM">मार्किंग</span></div>
+    </div>
+
+    <div style="font-weight:700;font-size:12.5px;margin-top:4px" id="lblChooseMode">मोड चुनें:</div>
+    <div class="mode-grid">
+      <button type="button" class="mode-card active" data-mode="exam" id="modeExamBtn">
+        <div class="mode-title" id="lblModeExam">परीक्षा मोड (Exam)</div>
+        <div class="mode-desc" id="lblModeExamDesc">उत्तर और व्याख्या सबमिट करने के बाद दिखेंगे।</div>
+      </button>
+      <button type="button" class="mode-card" data-mode="practice" id="modePracBtn">
+        <div class="mode-title" id="lblModePrac">अभ्यास मोड (Practice)</div>
+        <div class="mode-desc" id="lblModePracDesc">तुरंत सही/गलत और व्याख्या दिखेगी।</div>
+      </button>
+    </div>
+
+    <label class="toggle-row" style="cursor:pointer">
+      <span style="font-weight:700;font-size:13px" id="lblShuffleQ">प्रश्नों का क्रम बदलें (Shuffle Questions)</span>
+      <input type="checkbox" id="chkShuffleQ" checked style="width:18px;height:18px">
+    </label>
+    <label class="toggle-row" style="cursor:pointer">
+      <span style="font-weight:700;font-size:13px" id="lblShuffleOpt">विकल्पों का क्रम बदलें (Shuffle A/B/C/D)</span>
+      <input type="checkbox" id="chkShuffleOpt" checked style="width:18px;height:18px">
+    </label>
+
+    <div class="legend-mini">
+      <span><i class="dot-box" style="background:#64748b"></i><span id="slNv">देखा नहीं</span></span>
+      <span><i class="dot-box" style="background:#dc2626"></i><span id="slNa">उत्तर नहीं</span></span>
+      <span><i class="dot-box" style="background:#16a34a"></i><span id="slAns">उत्तरित</span></span>
+      <span><i class="dot-box" style="background:#7c3aed"></i><span id="slMr">रिव्यू</span></span>
+    </div>
+
+    <button type="button" class="btn btn-success btn-block" id="btnBeginTest" style="padding:12px;font-size:15px">टेस्ट शुरू करें →</button>
+  </div>
+</div>
+
+<!-- ==================== EXAM PLAYER (NO BRANDING) ==================== -->
+<div id="playerView" class="hidden">
+  <header class="pl-header">
+    <div class="pl-title" id="plTestTitle">Mock Test</div>
+    <div class="pl-controls">
+      <span class="timer-pill" id="plTimer">05:00</span>
+      <button type="button" class="hdr-btn" id="plPauseBtn">⏸</button>
+      <button type="button" class="hdr-btn" id="plLangBtn">EN/हि</button>
+      <button type="button" class="hdr-btn" id="plThemeBtn">☀</button>
+      <button type="button" class="hdr-btn mob-only" id="plPalBtn">⊞ <span id="plPalBadge">0/0</span></button>
+    </div>
+  </header>
+
+  <div class="pl-body">
+    <main class="pl-main">
+      <div class="pl-qbar">
+        <span id="plQNum">प्रश्न 1 / 50</span>
+        <span class="marks-badge">
+          <span class="m-pos" id="plMarkPos">+1</span>
+          <span class="m-neg" id="plMarkNeg">-0.33</span>
+        </span>
+      </div>
+
+      <div class="pl-scroll" id="plQScroll">
+        <div class="q-text" id="plQText"></div>
+        <div class="opts-wrap" id="plOptions"></div>
+        <div class="exp-box hidden" id="plPracticeExp"></div>
+      </div>
+
+      <footer class="pl-footer">
+        <button type="button" class="pf-btn pf-prev" id="plPrevBtn">पिछला</button>
+        <button type="button" class="pf-btn pf-rev" id="plRevBtn">रिव्यू &amp; अगला</button>
+        <button type="button" class="pf-btn pf-clr" id="plClrBtn">हटाएं</button>
+        <button type="button" class="pf-btn pf-next" id="plNextBtn">सेव &amp; अगला</button>
+      </footer>
+    </main>
+
+    <div class="pal-backdrop" id="plBackdrop"></div>
+    <aside class="pl-palette" id="plPalettePane">
+      <div class="pal-top">
+        <span id="lblPalTitle">प्रश्न पैलेट</span>
+        <button type="button" class="pal-close" id="plPalClose">✕</button>
+      </div>
+      <div class="pal-legend">
+        <div class="leg-item"><span class="leg-cnt st-nv" id="lgNv">0</span><span id="lgNvTxt">देखा नहीं</span></div>
+        <div class="leg-item"><span class="leg-cnt st-na" id="lgNa">0</span><span id="lgNaTxt">उत्तर नहीं</span></div>
+        <div class="leg-item"><span class="leg-cnt st-ans" id="lgAns">0</span><span id="lgAnsTxt">उत्तरित</span></div>
+        <div class="leg-item"><span class="leg-cnt st-mr" id="lgMr">0</span><span id="lgMrTxt">रिव्यू</span></div>
+        <div class="leg-item" style="grid-column:span 2"><span class="leg-cnt st-amr" id="lgAmr">0</span><span id="lgAmrTxt">उत्तरित और रिव्यू</span></div>
+      </div>
+      <div class="pal-grid" id="plPalGrid"></div>
+      <div class="pal-foot">
+        <button type="button" class="btn btn-success btn-block" id="plSubmitBtn">टेस्ट सबमिट करें</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="plExitBtn">बाहर निकलें (Exit)</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== SCORECARD VIEW ==================== -->
+<div id="scoreView" class="container hidden">
+  <div class="score-hero">
+    <div style="font-size:12px;color:#bfdbfe;font-weight:700">GAURAV</div>
+    <div style="font-size:12px;color:#fde68a;font-weight:800;margin-top:2px">ये टेस्ट गौरव द्वारा बनाया गया है</div>
+    <h2 style="margin:6px 0 6px;font-size:19px" id="scTestTitle">स्कोरकार्ड</h2>
+    <div class="score-big" id="scMainScore">0 / 50</div>
+    <div style="font-size:13px;color:#e2e8f0;margin-top:4px" id="scSubLine">0% • समय: 00:00</div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn-primary btn-sm" id="scLangBtn">हिन्दी / EN</button>
+      <button type="button" class="btn btn-success btn-sm" id="scRetryBtn">पुनः प्रयास</button>
+      <button type="button" class="btn btn-outline btn-sm" id="scHistBtn">स्कोर इतिहास</button>
+      <button type="button" class="btn btn-outline btn-sm" id="scHomeBtn">होम पर जाएं</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-lbl" id="scLblAcc">सटीकता</div><div class="stat-val c-blue" id="scAcc">0%</div></div>
+    <div class="stat-card"><div class="stat-lbl" id="scLblCor">सही</div><div class="stat-val c-green" id="scCor">0</div></div>
+    <div class="stat-card"><div class="stat-lbl" id="scLblWrg">गलत</div><div class="stat-val" style="color:#f87171" id="scWrg">0</div></div>
+    <div class="stat-card"><div class="stat-lbl" id="scLblSkp">छोड़े गए</div><div class="stat-val c-amber" id="scSkp">0</div></div>
+  </div>
+
+  <div class="filter-bar" id="scFilterBar">
+    <button type="button" class="btn btn-primary btn-sm" data-flt="all" id="fltAll">सभी</button>
+    <button type="button" class="btn btn-outline btn-sm" data-flt="correct" id="fltCor">सही</button>
+    <button type="button" class="btn btn-outline btn-sm" data-flt="wrong" id="fltWrg">गलत</button>
+    <button type="button" class="btn btn-outline btn-sm" data-flt="skipped" id="fltSkp">छोड़े गए</button>
+  </div>
+
+  <div id="scReviewList"></div>
+</div>
+
+<!-- ==================== GENERIC MODAL ==================== -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 id="modalTitle">पुष्टि करें</h3>
+    <div id="modalBody" style="font-size:13.5px;color:#cbd5e1"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="modalCancel">रद्द करें</button>
+      <button type="button" class="btn btn-primary" id="modalOk">ठीक है</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IMPORT / EDIT TEST MODAL ==================== -->
+<div id="testMetaModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 id="tmHeading">टेस्ट जोड़ें / फोल्डर चुनें</h3>
+    <div id="tmBadgeRow" style="margin-bottom:10px"></div>
+
+    <div class="field">
+      <label id="tmLblFolder">फोल्डर चुनें (Folder):</label>
+      <div class="cat-radio-row">
+        <button type="button" class="cat-pill-btn" id="tmFullBtn">📋 फुल टेस्ट (Full Test)</button>
+        <button type="button" class="cat-pill-btn active-chapter" id="tmChapBtn">📚 चैप्टर टेस्ट (Chapter)</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="tmLblTitleHi">टेस्ट का नाम (हिन्दी)</label>
+      <input class="input" id="tmTitleHi">
+    </div>
+    <div class="field">
+      <label id="tmLblTitleEn">Test Title (English)</label>
+      <input class="input" id="tmTitleEn">
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label id="tmLblSub">विषय (Subject)</label>
+        <input class="input" id="tmSub" placeholder="गणित / BSED / मिक्स">
+      </div>
+      <div class="field">
+        <label id="tmLblDur">समय (मिनट)</label>
+        <input type="number" class="input" id="tmDur" min="1" max="300">
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-tmp="1">1× Q</button>
+          <button type="button" class="preset-btn" data-tmp="0.667">2/3× Q</button>
+          <button type="button" class="preset-btn" data-tmp="0.9">-10% Q</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>+ सही अंक</label><input type="number" class="input" id="tmPos" step="0.25" min="0.25"></div>
+      <div class="field"><label>- गलत कटौती</label><input type="number" class="input" id="tmNeg" step="0.01" min="0"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="tmCancelBtn">रद्द करें</button>
+      <button type="button" class="btn btn-primary" id="tmSaveBtn">सेव करें</button>
+      <button type="button" class="btn btn-success" id="tmSaveOpenBtn">सेव करके खोलें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SHARE / EXPORT SINGLE TEST MODAL ==================== -->
+<div id="shareModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 id="shTitle">📤 टेस्ट भेजें (फ़ोन ↔ लैपटॉप)</h3>
+    <div id="shMeta" class="helper-note" style="margin-bottom:10px"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+      <button type="button" class="btn btn-primary btn-block" id="shDownloadBtn">⬇ .json फ़ाइल डाउनलोड करें</button>
+      <button type="button" class="btn btn-purple btn-block" id="shNativeShareBtn">📤 WhatsApp / फ़ोन में शेयर करें</button>
+      <button type="button" class="btn btn-outline btn-block" id="shCopyBtn">📋 पूरा टेस्ट कोड कॉपी करें</button>
+    </div>
+    <textarea class="textarea" id="shCodeBox" style="min-height:110px" readonly></textarea>
+    <p class="helper-note" style="margin:6px 0 0">दूसरे डिवाइस पर <b>नया टेस्ट → .html / .json फ़ाइल</b> या <b>कोड पेस्ट</b> में डालकर जोड़ लें।</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="shCloseBtn">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastEl" class="toast-box hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'gaurav_cbt_hub_v1';
+  var OPT_LETTERS = ['A', 'B', 'C', 'D'];
+  var DEFAULT_PCT_50Q = {"id":"rrb_alp_pct_50q","builtin":false,"subject_hi":"गणित","subject_en":"Math","title_hi":"प्रतिशत (Percentage) — Complete Concept & PYQ (50 प्रश्न)","title_en":"Percentage — Complete Concept & PYQ Test (50 Qs)","duration":45,"pos":1,"neg":0.33,"questions":[{"q_hi":"3400 के 75% के 30% के 40% के 20% का मान क्या होगा?","q_en":"What is the value of 20% of 40% of 30% of 75% of 3400?","o_hi":["58.4","64.5","54.2","61.2"],"o_en":["58.4","64.5","54.2","61.2"],"a":3,"e_hi":"3400 × (3/4) × (3/10) × (2/5) × (1/5) = (17 × 18)/5 = 306/5 = 61.2।","e_en":"3400 × (3/4) × (3/10) × (2/5) × (1/5) = (17 × 18)/5 = 306/5 = 61.2।"},{"q_hi":"65 का 65%, 45 के 2/5 से कितना अधिक है?","q_en":"65% of 65 is how much more than 2/5 of 45?","o_hi":["22.75","25.50","23.25","24.25"],"o_en":["22.75","25.50","23.25","24.25"],"a":3,"e_hi":"65 × 65% = 4225/100 = 42.25 (अंत में 5 वाली संख्या का वर्ग: 6×7=42, अंत में 25)। 45 × (2/5) = 18। अंतर = 42.25 - 18 = 24.25।","e_en":"65 × 65% = 4225/100 = 42.25 (अंत में 5 वाली संख्या का वर्ग: 6×7=42, अंत में 25)। 45 × (2/5) = 18। अंतर = 42.25 - 18 = 24.25।"},{"q_hi":"यदि K का 35%, 25 के 1200% से 20 कम है, तो K का मान क्या होगा?","q_en":"If 35% of K is 20 less than 1200% of 25, then find the value of K.","o_hi":["850","800","750","900"],"o_en":["850","800","750","900"],"a":1,"e_hi":"K × (7/20) = 25 × 12 - 20 = 300 - 20 = 280 ⇒ K = 40 × 20 = 800।","e_en":"K × (7/20) = 25 × 12 - 20 = 300 - 20 = 280 ⇒ K = 40 × 20 = 800।"},{"q_hi":"144% का वर्गमूल क्या है?","q_en":"What is the square root of 144%?","o_hi":["12%","14.4%","120%","1.2%"],"o_en":["12%","14.4%","120%","1.2%"],"a":2,"e_hi":"√(144%) = √(144/100) = 12/10 = 1.2। प्रतिशत में बदलने पर 1.2 × 100 = 120% (ध्यान दें: विकल्प % में होने पर 120% सही होता है)।","e_en":"√(144%) = √(144/100) = 12/10 = 1.2। प्रतिशत में बदलने पर 1.2 × 100 = 120% (ध्यान दें: विकल्प % में होने पर 120% सही होता है)।"},{"q_hi":"किसी संख्या के 50% का 2% उस संख्या का कितना प्रतिशत होगा?","q_en":"2% of 50% of a number is what percentage of that number?","o_hi":["2%","10%","1%","0.5%"],"o_en":["2%","10%","1%","0.5%"],"a":2,"e_hi":"50% का 2% = 2% × (50/100) = 2% × (1/2) = 1%।","e_en":"50% का 2% = 2% × (50/100) = 2% × (1/2) = 1%।"},{"q_hi":"किसी संख्या के 96% का 1%, उस संख्या का कितना प्रतिशत है?","q_en":"1% of 96% of a number is what percentage of that number?","o_hi":["0.096%","9.6%","96%","0.96%"],"o_en":["0.096%","9.6%","96%","0.96%"],"a":3,"e_hi":"96% × 1% = 96% × (1/100) = 0.96% (एक % चिन्ह हटाने के लिए 100 से भाग देते हैं)।","e_en":"96% × 1% = 96% × (1/100) = 0.96% (एक % चिन्ह हटाने के लिए 100 से भाग देते हैं)।"},{"q_hi":"यदि a का 5% = b है, तो 20 का b% किसके बराबर होगा?","q_en":"If 5% of a = b, then b% of 20 is equal to:","o_hi":["a का 2%","a का 20%","a का 5%","a का 1%"],"o_en":["2% of a","20% of a","5% of a","1% of a"],"a":3,"e_hi":"20 का b% = b का 20% = b × (1/5)। चूँकि a का 5% = b है, दोनों तरफ 1/5 से गुणा करने पर: a का 1% = b × (1/5)।","e_en":"20 का b% = b का 20% = b × (1/5)। चूँकि a का 5% = b है, दोनों तरफ 1/5 से गुणा करने पर: a का 1% = b × (1/5)।"},{"q_hi":"यदि a का x%, b के y% के समान है, तो b का z% होगा:","q_en":"If x% of a is the same as y% of b, then z% of b will be:","o_hi":["a का (xy/z)%","a का (z/xy)%","a का (zx/y)%","a का (yz/x)%"],"o_en":["(xy/z)% of a","(z/xy)% of a","(zx/y)% of a","(yz/x)% of a"],"a":2,"e_hi":"a का x% = b का y% ⇒ a का (x/y)% = b%। दोनों तरफ z से गुणा करने पर: b का z% = a का (zx/y)%।","e_en":"a का x% = b का y% ⇒ a का (x/y)% = b%। दोनों तरफ z से गुणा करने पर: b का z% = a का (zx/y)%।"},{"q_hi":"यदि (x - y) का 85% = (x + y) का 25% है, तो y, x का कितना प्रतिशत है?","q_en":"If 85% of (x - y) = 25% of (x + y), then y is what percentage of x?","o_hi":["54(6/11)%","45(5/11)%","52(4/11)%","56(6/11)%"],"o_en":["54(6/11)%","45(5/11)%","52(4/11)%","56(6/11)%"],"a":0,"e_hi":"(x-y)×17 = (x+y)×5 ⇒ 17x - 17y = 5x + 5y ⇒ 12x = 22y ⇒ y/x = 6/11। चूँकि 1/11 = 9(1/11)%, इसलिए 6/11 = 54(6/11)%।","e_en":"(x-y)×17 = (x+y)×5 ⇒ 17x - 17y = 5x + 5y ⇒ 12x = 22y ⇒ y/x = 6/11। चूँकि 1/11 = 9(1/11)%, इसलिए 6/11 = 54(6/11)%।"},{"q_hi":"A और B दो संख्याएँ इस प्रकार हैं कि A के 8% और B के 5% का योग, A के 12% और B के 10% के योग का 3/5 भाग है। A और B का अनुपात कितना है?","q_en":"Two numbers A and B are such that the sum of 8% of A and 5% of B is 3/5 of the sum of 12% of A and 10% of B. Find the ratio of A to B.","o_hi":["4 : 5","3 : 4","5 : 4","5 : 3"],"o_en":["4 : 5","3 : 4","5 : 4","5 : 3"],"a":2,"e_hi":"8A + 5B = (12A + 10B) × (3/5) ⇒ 40A + 25B = 36A + 30B ⇒ 4A = 5B ⇒ A : B = 5 : 4।","e_en":"8A + 5B = (12A + 10B) × (3/5) ⇒ 40A + 25B = 36A + 30B ⇒ 4A = 5B ⇒ A : B = 5 : 4।"},{"q_hi":"किसी कस्बे की जनसंख्या 60,000 से बढ़कर 61,050 हो जाती है। वृद्धि प्रतिशत कितना है?","q_en":"The population of a town increases from 60,000 to 61,050. What is the percentage increase?","o_hi":["1.50%","2.25%","1.75%","1.25%"],"o_en":["1.50%","2.25%","1.75%","1.25%"],"a":2,"e_hi":"वृद्धि = 61050 - 60000 = 1050। वृद्धि % = (1050 / 60000) × 100 = 21/12 = 1.75%।","e_en":"वृद्धि = 61050 - 60000 = 1050। वृद्धि % = (1050 / 60000) × 100 = 21/12 = 1.75%।"},{"q_hi":"ऋत्विक का मासिक खर्च ₹12,800 से घटकर ₹11,712 हो गया। उसके व्यय में प्रतिशत कमी ज्ञात कीजिए।","q_en":"Ritwik's monthly expenditure decreased from ₹12,800 to ₹11,712. Find the percentage decrease in his expenditure.","o_hi":["8.5%","7.5%","8.0%","9.2%"],"o_en":["8.5%","7.5%","8.0%","9.2%"],"a":0,"e_hi":"कमी = 12800 - 11712 = 1088। कमी % = (1088 / 12800) × 100 = 1088/128 = 17/2 = 8.5%।","e_en":"कमी = 12800 - 11712 = 1088। कमी % = (1088 / 12800) × 100 = 1088/128 = 17/2 = 8.5%।"},{"q_hi":"किसी मकान की वर्तमान लागत ₹1,23,016 है। एक वर्ष बाद, इसकी लागत बढ़कर ₹1,40,203 हो जाएगी। मकान की लागत में लगभग प्रतिशत वृद्धि कितनी है?","q_en":"The present cost of a house is ₹1,23,016. After one year, its cost will increase to ₹1,40,203. Find the approximate percentage increase in cost.","o_hi":["8%","14%","17%","10%"],"o_en":["8%","14%","17%","10%"],"a":1,"e_hi":"विकल्पों में पर्याप्त अंतर है, अतः Approximation से: 123000 : 140000 ⇒ वृद्धि = 17/123 × 100 ≈ 13.82% ≈ 14%।","e_en":"विकल्पों में पर्याप्त अंतर है, अतः Approximation से: 123000 : 140000 ⇒ वृद्धि = 17/123 × 100 ≈ 13.82% ≈ 14%।"},{"q_hi":"किसी भूखंड क्षेत्र की वर्तमान कीमत ₹1,12,079 है। एक वर्ष बाद, इसकी कीमत बढ़कर ₹1,89,297 हो गई। भूखंड की कीमत में प्रतिशत वृद्धि (निकटतम) ज्ञात करें।","q_en":"The present value of a plot is ₹1,12,079. After one year, its value rose to ₹1,89,297. Find the nearest percentage increase in the value of the plot.","o_hi":["57%","69%","67%","73%"],"o_en":["57%","69%","67%","73%"],"a":1,"e_hi":"Approximation से: 112000 : 189000 ⇒ वृद्धि = 77/112 × 100 = (11/16) × 100 = 68.75% ≈ 69%।","e_en":"Approximation से: 112000 : 189000 ⇒ वृद्धि = 77/112 × 100 = (11/16) × 100 = 68.75% ≈ 69%।"},{"q_hi":"अमारा की मासिक आय ₹80,200 है। यदि उसकी आय 11% कम हो जाती है, तो उसकी नई मासिक आय (₹ में) ज्ञात कीजिए।","q_en":"Amara's monthly income is ₹80,200. If her income decreases by 11%, find her new monthly income (in ₹).","o_hi":["₹71,250","₹71,500","₹71,820","₹71,378"],"o_en":["₹71,250","₹71,500","₹71,820","₹71,378"],"a":3,"e_hi":"Multiplying Factor से: 80200 × 89% = 802 × 89 = ₹71,378 (इकाई अंक 2 × 9 = 8 से सीधे पहचान सकते हैं)।","e_en":"Multiplying Factor से: 80200 × 89% = 802 × 89 = ₹71,378 (इकाई अंक 2 × 9 = 8 से सीधे पहचान सकते हैं)।"},{"q_hi":"किसी व्यक्ति की मासिक आय ₹7,540 है। यदि उसकी आय में 20% की वृद्धि हो जाती है, तो उसकी नई मासिक आय कितनी होगी?","q_en":"The monthly income of a person is ₹7,540. If his income increases by 20%, what will be his new monthly income?","o_hi":["₹9,048","₹9,148","₹8,948","₹9,024"],"o_en":["₹9,048","₹9,148","₹8,948","₹9,024"],"a":0,"e_hi":"7540 × 120% = 754 × 12 = (750 + 4) × 12 = 9000 + 48 = ₹9,048।","e_en":"7540 × 120% = 754 × 12 = (750 + 4) × 12 = 9000 + 48 = ₹9,048।"},{"q_hi":"यदि किसी संख्या को 18.75% बढ़ाया जाता है, तो प्रारंभिक मान (I) और अंतिम मान (F) का अनुपात क्या होगा?","q_en":"If a number is increased by 18.75%, what will be the ratio of the Initial value (I) to the Final value (F)?","o_hi":["16 : 17","20 : 23","16 : 19","19 : 16"],"o_en":["16 : 17","20 : 23","16 : 19","19 : 16"],"a":2,"e_hi":"चूँकि 1/16 = 6.25%, इसलिए 18.75% = 3 × 6.25% = +3/16। अतः Initial (I) : Final (F) = 16 : 19।","e_en":"चूँकि 1/16 = 6.25%, इसलिए 18.75% = 3 × 6.25% = +3/16। अतः Initial (I) : Final (F) = 16 : 19।"},{"q_hi":"जब किसी संख्या में 32% की वृद्धि की जाती है, तो वह 5280 हो जाती है। वह संख्या क्या है?","q_en":"When a number is increased by 32%, it becomes 5280. What is the number?","o_hi":["3800","4200","4000","4500"],"o_en":["3800","4200","4000","4500"],"a":2,"e_hi":"32% = +8/25 ⇒ I : F = 25 : 33। यहाँ 33 इकाई = 5280 ⇒ 1 इकाई = 160 ⇒ मूल संख्या (25 इकाई) = 25 × 160 = 4000।","e_en":"32% = +8/25 ⇒ I : F = 25 : 33। यहाँ 33 इकाई = 5280 ⇒ 1 इकाई = 160 ⇒ मूल संख्या (25 इकाई) = 25 × 160 = 4000।"},{"q_hi":"किसी संख्या को 22.22% घटाने पर वह संख्या 4963 हो जाती है। वह मूल संख्या क्या है?","q_en":"On decreasing a number by 22.22%, it becomes 4963. Find the original number.","o_hi":["6471","6191","6281","6381"],"o_en":["6471","6191","6281","6381"],"a":3,"e_hi":"22.22% = 2/9 ⇒ I : F = 9 : 7। यहाँ 7 इकाई = 4963 ⇒ 1 इकाई = 709 ⇒ 9 इकाई = 9 × 709 = 6381।","e_en":"22.22% = 2/9 ⇒ I : F = 9 : 7। यहाँ 7 इकाई = 4963 ⇒ 1 इकाई = 709 ⇒ 9 इकाई = 9 × 709 = 6381।"},{"q_hi":"एक संख्या को 50% बढ़ाने पर 3720 प्राप्त होता है। संख्या ज्ञात कीजिए।","q_en":"Increasing a number by 50% gives 3720. Find the number.","o_hi":["2440","2640","2520","2480"],"o_en":["2440","2640","2520","2480"],"a":3,"e_hi":"50% = +1/2 ⇒ I : F = 2 : 3। 3 इकाई = 3720 (×1240) ⇒ 2 इकाई = 2 × 1240 = 2480।","e_en":"50% = +1/2 ⇒ I : F = 2 : 3। 3 इकाई = 3720 (×1240) ⇒ 2 इकाई = 2 × 1240 = 2480।"},{"q_hi":"एक संख्या में 40% की वृद्धि करने पर 3570 प्राप्त होता है। वह संख्या क्या है?","q_en":"Increasing a number by 40% gives 3570. Find the number.","o_hi":["2450","2650","2500","2550"],"o_en":["2450","2650","2500","2550"],"a":3,"e_hi":"40% = +4/10 ⇒ I : F = 10 : 14। 14 इकाई = 3570 (×255) ⇒ 10 इकाई = 10 × 255 = 2550।","e_en":"40% = +4/10 ⇒ I : F = 10 : 14। 14 इकाई = 3570 (×255) ⇒ 10 इकाई = 10 × 255 = 2550।"},{"q_hi":"एक संख्या में 60% की वृद्धि करने पर 3570 प्राप्त होता है। वह संख्या क्या है?","q_en":"Increasing a number by 60% gives 3570. Find the number.","o_hi":["2231.25","6693.75","1115.625","4462.50"],"o_en":["2231.25","6693.75","1115.625","4462.50"],"a":0,"e_hi":"60% वृद्धि के बाद संख्या 3570 है, तो मूल संख्या 3570 से कम होगी। 160% = 3570 ⇒ 100% = 3570 / 1.6 = 2231.25।","e_en":"60% वृद्धि के बाद संख्या 3570 है, तो मूल संख्या 3570 से कम होगी। 160% = 3570 ⇒ 100% = 3570 / 1.6 = 2231.25।"},{"q_hi":"एक संख्या को 57(1/2)% बढ़ाने पर वह 378 हो जाती है। वह संख्या क्या है?","q_en":"On increasing a number by 57(1/2)%, it becomes 378. What is the number?","o_hi":["240","200","400","100"],"o_en":["240","200","400","100"],"a":0,"e_hi":"57(1/2)% = 115/200 = +23/40 ⇒ I : F = 40 : 63। 63 × 6 = 378 ⇒ 40 × 6 = 240।","e_en":"57(1/2)% = 115/200 = +23/40 ⇒ I : F = 40 : 63। 63 × 6 = 378 ⇒ 40 × 6 = 240।"},{"q_hi":"गुरसिमर के वेतन में 15% की वृद्धि हुई। यदि उसका नया वेतन ₹84,180 है, तो वेतन वृद्धि से पूर्व उसका वेतन क्या था?","q_en":"Gursimar's salary increased by 15%. If his new salary is ₹84,180, what was his salary before the hike?","o_hi":["₹73,200","₹74,100","₹71,500","₹72,800"],"o_en":["₹73,200","₹74,100","₹71,500","₹72,800"],"a":0,"e_hi":"15% = +3/20 ⇒ I : F = 20 : 23। 23 × 3660 = 84180 ⇒ पूर्व वेतन = 20 × 3660 = ₹73,200।","e_en":"15% = +3/20 ⇒ I : F = 20 : 23। 23 × 3660 = 84180 ⇒ पूर्व वेतन = 20 × 3660 = ₹73,200।"},{"q_hi":"एक बल्ब निर्माता कंपनी ने पाया कि उसके कुल उत्पाद का 11% भाग खराब निकल गया। यदि सही उत्पादों की संख्या 4984 है, तो खराब उत्पादों की संख्या ज्ञात कीजिए।","q_en":"A bulb manufacturing company found that 11% of its total output was defective. If the number of non-defective products is 4984, find the number of defective products.","o_hi":["616","560","627","594"],"o_en":["616","560","627","594"],"a":0,"e_hi":"सही उत्पाद = 100% - 11% = 89%। 89% → 4984 (×56) ⇒ खराब उत्पाद (11%) = 11 × 56 = 616 (11 का गुणज)।","e_en":"सही उत्पाद = 100% - 11% = 89%। 89% → 4984 (×56) ⇒ खराब उत्पाद (11%) = 11 × 56 = 616 (11 का गुणज)।"},{"q_hi":"नियत तिथि से पूर्व गृह कर का भुगतान करने वाले को बिल की राशि पर 12% की छूट मिलती है। एक व्यक्ति को नियत तिथि से पूर्व भुगतान करने पर ₹2,100 की छूट मिली। भुगतान की गई गृह कर की राशि (₹ में) क्या है?","q_en":"A person paying house tax before the due date gets a 12% discount on the bill amount. By paying before the due date, a person got a discount of ₹2,100. Find the amount of house tax paid (in ₹).","o_hi":["₹17,500","₹15,400","₹16,500","₹14,300"],"o_en":["₹17,500","₹15,400","₹16,500","₹14,300"],"a":1,"e_hi":"छूट 12% → ₹2100। भुगतान की गई राशि = 88% = (2100 / 12) × 88 = 700 × 22 = ₹15,400 (11 का गुणज)।","e_en":"छूट 12% → ₹2100। भुगतान की गई राशि = 88% = (2100 / 12) × 88 = 700 × 22 = ₹15,400 (11 का गुणज)।"},{"q_hi":"एक खाली भंडारण टैंक में 57 लीटर पेट्रोल डालने के बाद भी यह 1% खाली रह गया था। भंडारण टैंक को पूरा भरने के लिए उसमें कितना पेट्रोल डालना होगा? [L में दो दशमलव तक]","q_en":"Even after pouring 57 litres of petrol into an empty storage tank, it remained 1% empty. How much petrol must be poured to fill the storage tank completely? [Up to two decimal places in L]","o_hi":["57.58 L","58.00 L","58.58 L","56.58 L"],"o_en":["57.58 L","58.00 L","58.58 L","56.58 L"],"a":0,"e_hi":"99% भरा = 57 L ⇒ कुल क्षमता (100%) = (57 / 99) × 100 = 57.5757... ≈ 57.58 L।","e_en":"99% भरा = 57 L ⇒ कुल क्षमता (100%) = (57 / 99) × 100 = 57.5757... ≈ 57.58 L।"},{"q_hi":"जब किसी संख्या को 216 से बढ़ाया जाता है, तो यह स्वयं की 140% हो जाती है। वह संख्या क्या है?","q_en":"When a number is increased by 216, it becomes 140% of itself. What is the number?","o_hi":["480","520","600","540"],"o_en":["480","520","600","540"],"a":3,"e_hi":"% में अंतर = मान में अंतर: 140% - 100% = 40% → 216 ⇒ 10% = 54 ⇒ 100% = 540।","e_en":"% में अंतर = मान में अंतर: 140% - 100% = 40% → 216 ⇒ 10% = 54 ⇒ 100% = 540।"},{"q_hi":"यदि किसी संख्या का 25%, 72 में जोड़ा जाए, तो परिणाम वही संख्या है। समान संख्या का 70% कितना है?","q_en":"If 25% of a number is added to 72, the result is the number itself. What is 70% of the same number?","o_hi":["64.8","68.5","70.4","67.2"],"o_en":["64.8","68.5","70.4","67.2"],"a":3,"e_hi":"100% - 25% = 75% → 72 ⇒ 70% = (72 / 75) × 70 = (24 × 14) / 5 = 67.2।","e_en":"100% - 25% = 75% → 72 ⇒ 70% = (72 / 75) × 70 = (24 × 14) / 5 = 67.2।"},{"q_hi":"एक संख्या में 17% की वृद्धि से प्राप्त संख्या तथा उसी संख्या में 18% की कमी से प्राप्त संख्या के बीच 28 का अंतर है। संख्या ज्ञात कीजिए।","q_en":"The difference between a number obtained by increasing a number by 17% and that obtained by decreasing the same number by 18% is 28. Find the number.","o_hi":["75","90","80","85"],"o_en":["75","90","80","85"],"a":2,"e_hi":"अंतर = 17% - (-18%) = 35%। यहाँ 35% = 28 ⇒ 5% = 4 ⇒ 100% = 80।","e_en":"अंतर = 17% - (-18%) = 35%। यहाँ 35% = 28 ⇒ 5% = 4 ⇒ 100% = 80।"},{"q_hi":"दो धनात्मक संख्याओं का अंतर 1020 है। यदि बड़ी संख्या का 7.6%, छोटी संख्या का 12.4% है, तो दोनों संख्याओं का योगफल किसके बराबर है?","q_en":"The difference between two positive numbers is 1020. If 7.6% of the larger number is 12.4% of the smaller number, then the sum of both numbers is equal to:","o_hi":["4350","4250","4150","3950"],"o_en":["4350","4250","4150","3950"],"a":1,"e_hi":"A × 7.6% = B × 12.4% ⇒ A/B = 31/19। अंतर 12R = 1020 ⇒ 1R = 85। योग 50R = 50 × 85 = 4250।","e_en":"A × 7.6% = B × 12.4% ⇒ A/B = 31/19। अंतर 12R = 1020 ⇒ 1R = 85। योग 50R = 50 × 85 = 4250।"},{"q_hi":"दो संख्याओं का योग 5635 है। यदि बड़ी संख्या में 7% की कमी हुई है और छोटी संख्या में 24% की वृद्धि हुई है, तो प्राप्त संख्या बराबर है। बड़ी संख्या ज्ञात कीजिए।","q_en":"The sum of two numbers is 5635. If the larger number is decreased by 7% and the smaller number is increased by 24%, the resulting numbers are equal. Find the larger number.","o_hi":["3340","3220","2415","3180"],"o_en":["3340","3220","2415","3180"],"a":1,"e_hi":"A × 93% = B × 124% ⇒ A/B = 4/3। कुल योग 7R = 5635 ⇒ 1R = 805 ⇒ बड़ी संख्या 4R = 4 × 805 = 3220।","e_en":"A × 93% = B × 124% ⇒ A/B = 4/3। कुल योग 7R = 5635 ⇒ 1R = 805 ⇒ बड़ी संख्या 4R = 4 × 805 = 3220।"},{"q_hi":"A की आय B की तुलना में 25% अधिक है और C की आय A और B की आय के योग से 65% कम है। C की आय A की आय से कितने प्रतिशत कम है?","q_en":"A's income is 25% more than B's, and C's income is 65% less than the sum of incomes of A and B. By what percentage is C's income less than A's income?","o_hi":["40%","35%","37%","32%"],"o_en":["40%","35%","37%","32%"],"a":2,"e_hi":"A=125, B=100 ⇒ A+B=225। C = 225 × 35% ⇒ अनुपात A : B : C = 100 : 80 : 63। C, A से 37% कम है।","e_en":"A=125, B=100 ⇒ A+B=225। C = 225 × 35% ⇒ अनुपात A : B : C = 100 : 80 : 63। C, A से 37% कम है।"},{"q_hi":"A की आय, B की आय से 30% कम है और B की आय C की आय से 137.5% अधिक है। यदि A की आय B की आय से ₹28,500 कम है, तो C की आय क्या है?","q_en":"A's income is 30% less than B's income, and B's income is 137.5% more than C's income. If A's income is ₹28,500 less than B's income, then C's income is:","o_hi":["₹42,000","₹40,000","₹38,000","₹45,000"],"o_en":["₹42,000","₹40,000","₹38,000","₹45,000"],"a":1,"e_hi":"30% = 3/10 ⇒ A:B = 7:10; 137.5% = 11/8 ⇒ B:C = 19:8। संयुक्त A:B:C = 133:190:80। अंतर 57R = 28500 ⇒ 1R = 500 ⇒ C = 80 × 500 = ₹40,000।","e_en":"30% = 3/10 ⇒ A:B = 7:10; 137.5% = 11/8 ⇒ B:C = 19:8। संयुक्त A:B:C = 133:190:80। अंतर 57R = 28500 ⇒ 1R = 500 ⇒ C = 80 × 500 = ₹40,000।"},{"q_hi":"यदि 250 का (x + 20)%, 220 के x% से 25% अधिक है, तो (x + 50) का 10%, x के 15% से कितने प्रतिशत कम होगा?","q_en":"If (x + 20)% of 250 is 25% more than x% of 220, then 10% of (x + 50) will be what percentage less than 15% of x?","o_hi":["20%","15%","16(2/3)%","12(1/2)%"],"o_en":["20%","15%","16(2/3)%","12(1/2)%"],"a":2,"e_hi":"250(x+20) = 220x × (5/4) ⇒ 10x + 200 = 11x ⇒ x = 200। अब 250 का 10% = 25 और 200 का 15% = 30। कमी % = (5/30) × 100 = 16(2/3)%।","e_en":"250(x+20) = 220x × (5/4) ⇒ 10x + 200 = 11x ⇒ x = 200। अब 250 का 10% = 25 और 200 का 15% = 30। कमी % = (5/30) × 100 = 16(2/3)%।"},{"q_hi":"एक संख्या में x% की वृद्धि हुई है। मूल संख्या पर वापस जाने के लिए इसे कितना कम करना पड़ेगा?","q_en":"A number is increased by x%. To get back to the original number, it must be reduced by:","o_hi":["(10x / (100 + x))%","(x / (100 + x))%","x%","(100x / (100 + x))%"],"o_en":["(10x / (100 + x))%","(x / (100 + x))%","x%","(100x / (100 + x))%"],"a":3,"e_hi":"100 से बढ़कर (100 + x) होने पर कमी = [x / (100 + x)] × 100 = (100x / (100 + x))%।","e_en":"100 से बढ़कर (100 + x) होने पर कमी = [x / (100 + x)] × 100 = (100x / (100 + x))%।"},{"q_hi":"किसी संख्या को 3/2 से गुणा करने के बजाय गलती से 7/5 से गुणा किया जाता है। इस गलती के कारण परिणाम में प्रतिशत परिवर्तन ज्ञात करें।","q_en":"Instead of multiplying a number by 3/2, it is mistakenly multiplied by 7/5. Find the percentage change in the result due to this mistake.","o_hi":["6(2/3)% वृद्धि","7(1/7)% कमी","6(2/3)% कमी","5% कमी"],"o_en":["6(2/3)% increase","7(1/7)% decrease","6(2/3)% decrease","5% decrease"],"a":2,"e_hi":"हर (2, 5) का LCM = 10 मानें: सही मान = 10×(3/2) = 15, गलत मान = 10×(7/5) = 14। कमी = (1/15) × 100 = 6(2/3)% कमी।","e_en":"हर (2, 5) का LCM = 10 मानें: सही मान = 10×(3/2) = 15, गलत मान = 10×(7/5) = 14। कमी = (1/15) × 100 = 6(2/3)% कमी।"},{"q_hi":"राम की आय श्याम से 20% अधिक है, तो श्याम की आय, राम से कितने प्रतिशत कम है?","q_en":"Ram's income is 20% more than Shyam's. By what percentage is Shyam's income less than Ram's?","o_hi":["25%","16(2/3)%","15%","20%"],"o_en":["25%","16(2/3)%","15%","20%"],"a":1,"e_hi":"Trick: +20% = +1/5 ⇒ वापस आने के लिए -1/6 = 16(2/3)% (या 16.66%) कमी।","e_en":"Trick: +20% = +1/5 ⇒ वापस आने के लिए -1/6 = 16(2/3)% (या 16.66%) कमी।"},{"q_hi":"अमित की आय, राज की आय से 30% अधिक है। राज की आय, अमित की आय से कितने प्रतिशत कम है?","q_en":"Amit's income is 30% more than Raj's income. By what percentage is Raj's income less than Amit's income?","o_hi":["23.07%","25.50%","21.42%","30.00%"],"o_en":["23.07%","25.50%","21.42%","30.00%"],"a":0,"e_hi":"+30% = +3/10 ⇒ -3/13 × 100 = 300/13 = 23.07%।","e_en":"+30% = +3/10 ⇒ -3/13 × 100 = 300/13 = 23.07%।"},{"q_hi":"यदि A का वेतन B से 16% अधिक है, तो B का वेतन A से कितने प्रतिशत कम है?","q_en":"If A's salary is 16% more than B's, then B's salary is how much percent less than A's?","o_hi":["12.50%","16.00%","14.28%","13.79%"],"o_en":["12.50%","16.00%","14.28%","13.79%"],"a":3,"e_hi":"+16% = +4/25 ⇒ -4/29 × 100 = 400/29 = 13.79%।","e_en":"+16% = +4/25 ⇒ -4/29 × 100 = 400/29 = 13.79%।"},{"q_hi":"यदि A की ऊँचाई B की ऊँचाई से 8% अधिक है, तो B की ऊँचाई A की ऊँचाई से कितने प्रतिशत कम है?","q_en":"If A's height is 8% more than B's height, then B's height is what percent less than A's height?","o_hi":["8%","7(11/27)%","7(9/13)%","6(2/3)%"],"o_en":["8%","7(11/27)%","7(9/13)%","6(2/3)%"],"a":1,"e_hi":"+8% = +2/25 ⇒ -2/27 × 100 = 200/27 = 7(11/27)%।","e_en":"+8% = +2/25 ⇒ -2/27 × 100 = 200/27 = 7(11/27)%।"},{"q_hi":"यदि A की आय, B की आय से 60% कम है, तो B की आय, A की आय से कितने प्रतिशत अधिक है?","q_en":"If A's income is 60% less than B's income, then B's income is what percentage more than A's income?","o_hi":["150%","60%","75%","120%"],"o_en":["150%","60%","75%","120%"],"a":0,"e_hi":"-60% = -3/5 ⇒ +3/2 × 100 = 150%।","e_en":"-60% = -3/5 ⇒ +3/2 × 100 = 150%।"},{"q_hi":"यदि चावल की कीमत 40% बढ़ जाती है और कोई व्यक्ति अपना खर्च नहीं बढ़ाना चाहता, तो उसे उपभोग में कितने प्रतिशत की कमी करनी होगी?","q_en":"If the price of rice increases by 40% and a person does not want to increase his expenditure, by what percentage must he reduce consumption?","o_hi":["28.57%","25.00%","40.00%","33.33%"],"o_en":["28.57%","25.00%","40.00%","33.33%"],"a":0,"e_hi":"E = P × C (खर्च समान): कीमत +40% (+2/5) ⇒ खपत में कमी = -2/7 × 100 ≈ 28.57%।","e_en":"E = P × C (खर्च समान): कीमत +40% (+2/5) ⇒ खपत में कमी = -2/7 × 100 ≈ 28.57%।"},{"q_hi":"चीनी की कीमत में 22.5% की वृद्धि होती है। अनीता चीनी पर अपने व्यय को पहले जितना ही रखना चाहती है। उसे चीनी की खपत कितने प्रतिशत कम करनी चाहिए (दो दशमलव स्थान तक)?","q_en":"The price of sugar increases by 22.5%. Anita wants to keep her expenditure on sugar the same as before. By what percentage should she reduce her consumption of sugar (correct to two decimal places)?","o_hi":["22.50%","18.37%","17.65%","19.25%"],"o_en":["22.50%","18.37%","17.65%","19.25%"],"a":1,"e_hi":"22.5% = +9/40 ⇒ खर्च समान रखने के लिए खपत में कमी = -9/49 × 100 ≈ 18.37%।","e_en":"22.5% = +9/40 ⇒ खर्च समान रखने के लिए खपत में कमी = -9/49 × 100 ≈ 18.37%।"},{"q_hi":"LPG सिलेंडर की कीमत ₹656 से बढ़कर ₹820 हो गई है। खपत का कितना प्रतिशत कम किया जाना चाहिए ताकि LPG सिलेंडर पर खर्च की जाने वाली राशि समान रहे?","q_en":"The price of an LPG cylinder has increased from ₹656 to ₹820. What percentage of consumption should be reduced so that the amount spent on LPG cylinders remains the same?","o_hi":["18%","20%","25%","16.66%"],"o_en":["18%","20%","25%","16.66%"],"a":1,"e_hi":"कीमत अनुपात = 656 : 820 = 4 : 5 ⇒ खपत अनुपात = 5 : 4। कमी = (1/5) × 100 = 20%।","e_en":"कीमत अनुपात = 656 : 820 = 4 : 5 ⇒ खपत अनुपात = 5 : 4। कमी = (1/5) × 100 = 20%।"},{"q_hi":"चावल की कीमत में 35% की गिरावट आती है। ज्ञात करें, उतने ही रुपये में चावल की कितनी अतिरिक्त मात्रा खरीदी जा सकती है जो पहले 104 kg चावल खरीदने के लिए पर्याप्त थी?","q_en":"The price of rice falls by 35%. Find how much extra quantity of rice can be bought for the same money that was earlier sufficient to buy 104 kg of rice.","o_hi":["56 kg","48 kg","52 kg","64 kg"],"o_en":["56 kg","48 kg","52 kg","64 kg"],"a":0,"e_hi":"-35% = -7/20 ⇒ कीमत 20 : 13 ⇒ खपत 13 : 20। 13 इकाई = 104 kg (×8) ⇒ अतिरिक्त मात्रा 7 इकाई = 7 × 8 = 56 kg।","e_en":"-35% = -7/20 ⇒ कीमत 20 : 13 ⇒ खपत 13 : 20। 13 इकाई = 104 kg (×8) ⇒ अतिरिक्त मात्रा 7 इकाई = 7 × 8 = 56 kg।"},{"q_hi":"एक ठेकेदार भुगतान की राशि में परिवर्तन किए बिना अपने श्रमिकों के लिए एक सप्ताह के कार्य के समय को 48 घंटे से घटाकर 36 घंटे कर देता है। प्रति घंटा भुगतान की राशि में वृद्धि % क्या है?","q_en":"Without changing the total payout, a contractor reduces the weekly working hours of his workers from 48 hours to 36 hours. What is the percentage increase in the hourly payment rate?","o_hi":["20%","33(1/3)%","25%","30%"],"o_en":["20%","33(1/3)%","25%","30%"],"a":1,"e_hi":"कुल भुगतान = घंटे × प्रति घंटा दर। घंटे 48 : 36 = 4 : 3 ⇒ दर 3 : 4। वृद्धि = (1/3) × 100 = 33(1/3)%।","e_en":"कुल भुगतान = घंटे × प्रति घंटा दर। घंटे 48 : 36 = 4 : 3 ⇒ दर 3 : 4। वृद्धि = (1/3) × 100 = 33(1/3)%।"},{"q_hi":"जनशक्ति में कमी के कारण, एक कारखाने में उत्पादन 12% कम हो जाता है। मूल उत्पादन को बहाल करने के लिए कार्य घंटों को कितने प्रतिशत बढ़ाया जाना चाहिए? [दो स्थान तक]","q_en":"Due to a shortage of manpower, production in a factory decreases by 12%. By what percentage should working hours be increased to restore the original production? [Up to two decimal places]","o_hi":["12.00%","13.64%","14.28%","11.50%"],"o_en":["12.00%","13.64%","14.28%","11.50%"],"a":1,"e_hi":"उत्पादन = जनशक्ति × कार्य घंटे। -12% = -3/25 ⇒ कार्य घंटे बढ़ाने होंगे = +3/22 × 100 ≈ 13.64%।","e_en":"उत्पादन = जनशक्ति × कार्य घंटे। -12% = -3/25 ⇒ कार्य घंटे बढ़ाने होंगे = +3/22 × 100 ≈ 13.64%।"},{"q_hi":"जब पानी जमकर बर्फ बन जाता है, तो उसका आयतन 10% बढ़ जाता है। यदि वह बर्फ पिघल जाए, तो आयतन कितने प्रतिशत कम हो जाएगा?","q_en":"When water freezes into ice, its volume increases by 10%. If that ice melts back into water, by what percentage will its volume decrease?","o_hi":["10%","9(1/9)%","9(1/11)%","11(1/9)%"],"o_en":["10%","9(1/9)%","9(1/11)%","11(1/9)%"],"a":2,"e_hi":"पानी : बर्फ = 10 : 11। बर्फ से पानी बनने पर कमी = (1/11) × 100 = 9(1/11)%।","e_en":"पानी : बर्फ = 10 : 11। बर्फ से पानी बनने पर कमी = (1/11) × 100 = 9(1/11)%।"},{"q_hi":"पहले ₹1,800 में ₹50/kg की दर से 36 kg चीनी खरीदी जाती थी। यदि कीमत बढ़कर ₹60/kg हो जाए और खर्च ₹1,800 ही रहे, तो नई खपत कितनी होगी?","q_en":"Earlier 36 kg of sugar was bought for ₹1,800 at ₹50/kg. If the price increases to ₹60/kg while expenditure remains ₹1,800, what is the new consumption?","o_hi":["30 kg","25 kg","32 kg","28 kg"],"o_en":["30 kg","25 kg","32 kg","28 kg"],"a":0,"e_hi":"Exp = Price × Consumption: कीमत 50 : 60 = 5 : 6 ⇒ खपत 6 : 5। 6 इकाई = 36 kg ⇒ 5 इकाई = 30 kg।","e_en":"Exp = Price × Consumption: कीमत 50 : 60 = 5 : 6 ⇒ खपत 6 : 5। 6 इकाई = 36 kg ⇒ 5 इकाई = 30 kg।"}],"category":"chapter"};
+
+  window.onerror = function (msg, url, line) {
+    var el = document.getElementById('globalErr');
+    if (el) {
+      el.textContent = 'Error: ' + msg + (line ? ' (line ' + line + ')' : '');
+      el.classList.remove('hidden');
+    }
+    return false;
+  };
+
+  /* ---------- Safe Storage with Quota Recovery ---------- */
+  var memStore = {};
+  var storagePersistent = false;
+  try {
+    var tKey = '__cbt_probe__';
+    window.localStorage.setItem(tKey, '1');
+    var tVal = window.localStorage.getItem(tKey);
+    window.localStorage.removeItem(tKey);
+    if (tVal === '1') storagePersistent = true;
+  } catch (e) {
+    storagePersistent = false;
+  }
+
+  var safeStorage = {
+    get: function (k) {
+      if (storagePersistent) {
+        try { return window.localStorage.getItem(k); } catch (e) { storagePersistent = false; }
+      }
+      return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+    },
+    set: function (k, v) {
+      memStore[k] = v;
+      if (storagePersistent) {
+        try { window.localStorage.setItem(k, v); return true; }
+        catch (e) {
+          if (e && (e.name === 'QuotaExceededError' || e.code === 22)) return 'QUOTA';
+          storagePersistent = false;
+        }
+      }
+      return false;
+    }
+  };
+
+  /* ---------- Default Built-in Tests (50Q Percentage + 3 Mini) ---------- */
+  function getDefaultTests() {
+    return [
+      JSON.parse(JSON.stringify(DEFAULT_PCT_50Q)),
+      {
+        id: 'def_math_pct',
+        builtin: true,
+        category: 'chapter',
+        subject_hi: 'गणित',
+        subject_en: 'Math',
+        title_hi: 'प्रतिशत (Percentage) — मिनी मॉक',
+        title_en: 'Percentage — Mini Mock',
+        duration: 5,
+        pos: 1,
+        neg: 0.33,
+        questions: [
+          {
+            q_hi: 'यदि A की आय B की आय से 25% अधिक है, तो B की आय A से कितने प्रतिशत कम है?',
+            q_en: "If A's income is 25% more than B's, by what percent is B's income less than A's?",
+            o_hi: ['25%', '20%', '16.67%', '30%'],
+            o_en: ['25%', '20%', '16.67%', '30%'],
+            a: 1,
+            e_hi: 'रेशियो मेथड: 25% = 1/4 ⇒ B:A = 4:5। कमी = (1/5) × 100 = 20%।',
+            e_en: 'Ratio Method: 25% = 1/4 ⇒ B:A = 4:5. Less = (1/5) × 100 = 20%.'
+          },
+          {
+            q_hi: 'चीनी के दाम में 20% की वृद्धि हो जाती है। खर्च समान रखने के लिए खपत में कितने प्रतिशत की कमी करनी होगी?',
+            q_en: 'The price of sugar increases by 20%. By what percent should consumption be reduced so expenditure remains unchanged?',
+            o_hi: ['20%', '15%', '16⅔%', '25%'],
+            o_en: ['20%', '15%', '16⅔%', '25%'],
+            a: 2,
+            e_hi: 'रेशियो मेथड: 20% = 1/5 ⇒ मूल्य 5 → 6, तो खपत 6 → 5। कमी = (1/6) × 100 = 16⅔%।',
+            e_en: 'Ratio Method: 20% = 1/5 ⇒ Price 5 → 6, Consumption 6 → 5. Reduction = 1/6 = 16⅔%.'
+          },
+          {
+            q_hi: 'एक संख्या में पहले 10% की वृद्धि और फिर 10% की कमी की जाती है। संख्या में शुद्ध प्रतिशत परिवर्तन क्या होगा?',
+            q_en: 'A number is first increased by 10% and then decreased by 10%. What is the net percentage change?',
+            o_hi: ['0% (कोई बदलाव नहीं)', '1% की कमी', '1% की वृद्धि', '2% की कमी'],
+            o_en: ['0% (No change)', '1% decrease', '1% increase', '2% decrease'],
+            a: 1,
+            e_hi: 'सक्सेसिव %: +10 − 10 + (10 × −10)/100 = −1% ⇒ 1% की कमी।',
+            e_en: 'Successive %: +10 − 10 + (10 × −10)/100 = −1% ⇒ 1% decrease.'
+          },
+          {
+            q_hi: 'एक परीक्षा में एक छात्र को 32% अंक मिले और वह 16 अंकों से फेल हो गया। दूसरे छात्र को 40% अंक मिले जो पासिंग अंक से 24 अधिक थे। कुल पूर्णांक कितने हैं?',
+            q_en: 'In an exam, a student scored 32% and failed by 16 marks. Another scored 40%, getting 24 marks more than passing. Find total marks.',
+            o_hi: ['400', '450', '500', '600'],
+            o_en: ['400', '450', '500', '600'],
+            a: 2,
+            e_hi: 'अंतर: (40% − 32%) = 8% = 16 + 24 = 40 अंक ⇒ 1% = 5 ⇒ 100% = 500।',
+            e_en: 'Difference: (40% − 32%) = 8% = 16 + 24 = 40 marks ⇒ 1% = 5 ⇒ 100% = 500.'
+          },
+          {
+            q_hi: 'एक शहर की जनसंख्या 10,000 है। पहले वर्ष में यह 10% और दूसरे वर्ष में 20% बढ़ती है। 2 वर्ष बाद जनसंख्या क्या होगी?',
+            q_en: 'The population of a town is 10,000. It increases by 10% in the 1st year and 20% in the 2nd year. Find population after 2 years.',
+            o_hi: ['13,000', '13,200', '13,500', '12,800'],
+            o_en: ['13,000', '13,200', '13,500', '12,800'],
+            a: 1,
+            e_hi: '10,000 × (11/10) × (12/10) = 100 × 132 = 13,200।',
+            e_en: '10,000 × (11/10) × (12/10) = 100 × 132 = 13,200.'
+          }
+        ]
+      },
+      {
+        id: 'def_bsed_fitter',
+        builtin: true,
+        category: 'chapter',
+        subject_hi: 'BSED / फ़िटर',
+        subject_en: 'BSED / Fitter',
+        title_hi: 'BSED और फ़िटर ट्रेड — मिनी मॉक',
+        title_en: 'BSED & Fitter Trade — Mini Mock',
+        duration: 5,
+        pos: 1,
+        neg: 0.33,
+        questions: [
+          {
+            q_hi: 'मानक मीट्रिक वर्नियर कैलिपर (Vernier Caliper) का अल्पतमांक (Least Count) कितना होता है?',
+            q_en: 'What is the Least Count of a standard metric Vernier Caliper?',
+            o_hi: ['0.01 mm', '0.02 mm', '0.1 mm', '0.05 mm'],
+            o_en: ['0.01 mm', '0.02 mm', '0.1 mm', '0.05 mm'],
+            a: 1,
+            e_hi: 'वर्नियर कैलिपर (49 MSD = 50 VSD) का अल्पतमांक 0.02 mm होता है, जबकि माइक्रोमीटर का 0.01 mm होता है।',
+            e_en: 'A standard metric Vernier Caliper (49 MSD = 50 VSD) has LC = 0.02 mm; Micrometer has 0.01 mm.'
+          },
+          {
+            q_hi: 'माइल्ड स्टील की ड्रिलिंग के लिए सामान्य कार्य वाले ट्विस्ट ड्रिल का पॉइंट कोण कितना होता है?',
+            q_en: 'What is the included point angle of a general-purpose twist drill for mild steel?',
+            o_hi: ['90°', '118°', '135°', '60°'],
+            o_en: ['90°', '118°', '135°', '60°'],
+            a: 1,
+            e_hi: 'माइल्ड स्टील / सामान्य कार्य के लिए ट्विस्ट ड्रिल का पॉइंट कोण 118° रखा जाता है।',
+            e_en: 'For mild steel and general-purpose work, the twist drill point angle is 118°.'
+          },
+          {
+            q_hi: 'BIS/ISO मानक के अनुसार A4 ड्राइंग शीट का ट्रिम्ड साइज़ (mm में) क्या होता है?',
+            q_en: 'According to BIS/ISO standards, what is the trimmed size (in mm) of an A4 drawing sheet?',
+            o_hi: ['210 × 297 mm', '297 × 420 mm', '148 × 210 mm', '420 × 594 mm'],
+            o_en: ['210 × 297 mm', '297 × 420 mm', '148 × 210 mm', '420 × 594 mm'],
+            a: 0,
+            e_hi: 'A4 = 210 × 297 mm (A3 = 297 × 420 mm, A5 = 148 × 210 mm, A2 = 420 × 594 mm)।',
+            e_en: 'A4 = 210 × 297 mm (A3 = 297 × 420 mm, A5 = 148 × 210 mm, A2 = 420 × 594 mm).'
+          },
+          {
+            q_hi: 'प्रथम श्रेणी के उत्तोलक (Class-1 Lever) में आलंब (Fulcrum) कहाँ स्थित होता है?',
+            q_en: 'In a Class-1 lever, where is the fulcrum located?',
+            o_hi: ['एक किनारे पर', 'भार (Load) और प्रयास (Effort) के बीच', 'आलंब और प्रयास के बीच भार', 'आलंब और भार के बीच प्रयास'],
+            o_en: ['At one end', 'Between load and effort', 'Load between fulcrum and effort', 'Effort between fulcrum and load'],
+            a: 1,
+            e_hi: 'प्रथम श्रेणी के उत्तोलक (जैसे कैंची, प्लास, तराजू) में आलंब बीच में होता है।',
+            e_en: 'In Class-1 levers (e.g., scissors, pliers), the fulcrum sits between load and effort.'
+          },
+          {
+            q_hi: 'कार्य (Work) और ऊर्जा (Energy) का SI मात्रक क्या है?',
+            q_en: 'What is the SI unit of Work and Energy?',
+            o_hi: ['वाट (Watt)', 'न्यूटन (Newton)', 'जूल (Joule)', 'पास्कल (Pascal)'],
+            o_en: ['Watt', 'Newton', 'Joule', 'Pascal'],
+            a: 2,
+            e_hi: 'कार्य और ऊर्जा का SI मात्रक जूल (1 J = 1 N·m) होता है। शक्ति का वाट और बल का न्यूटन है।',
+            e_en: 'The SI unit of both work and energy is Joule (1 J = 1 N·m). Power is Watt; Force is Newton.'
+          }
+        ]
+      },
+      {
+        id: 'def_reason_analogy',
+        builtin: true,
+        category: 'chapter',
+        subject_hi: 'रीज़निंग',
+        subject_en: 'Reasoning',
+        title_hi: 'सादृश्यता (Analogy Type-1) — मिनी मॉक',
+        title_en: 'Analogy (Type-1) — Mini Mock',
+        duration: 4,
+        pos: 1,
+        neg: 0.33,
+        questions: [
+          {
+            q_hi: 'घड़ी : समय :: थर्मामीटर : ?',
+            q_en: 'Clock : Time :: Thermometer : ?',
+            o_hi: ['ऊष्मा', 'तापमान', 'विकिरण', 'ऊर्जा'],
+            o_en: ['Heat', 'Temperature', 'Radiation', 'Energy'],
+            a: 1,
+            e_hi: 'जैसे घड़ी समय मापती है, वैसे ही थर्मामीटर तापमान मापता है।',
+            e_en: 'Just as a clock measures time, a thermometer measures temperature.'
+          },
+          {
+            q_hi: '6 : 36 :: 8 : ?',
+            q_en: '6 : 36 :: 8 : ?',
+            o_hi: ['56', '64', '48', '72'],
+            o_en: ['56', '64', '48', '72'],
+            a: 1,
+            e_hi: 'यहाँ वर्ग का नियम है: 6² = 36, इसलिए 8² = 64।',
+            e_en: 'Square pattern: 6² = 36, therefore 8² = 64.'
+          },
+          {
+            q_hi: 'पुस्तक : लेखक :: चित्र : ?',
+            q_en: 'Book : Author :: Painting : ?',
+            o_hi: ['फ़्रेम', 'ब्रश', 'चित्रकार', 'संग्रहालय'],
+            o_en: ['Frame', 'Brush', 'Painter', 'Museum'],
+            a: 2,
+            e_hi: 'पुस्तक लेखक द्वारा बनाई जाती है, उसी प्रकार चित्र चित्रकार द्वारा बनाया जाता है।',
+            e_en: 'A book is created by an author; a painting is created by a painter.'
+          },
+          {
+            q_hi: 'डॉक्टर : अस्पताल :: शिक्षक : ?',
+            q_en: 'Doctor : Hospital :: Teacher : ?',
+            o_hi: ['छात्र', 'पुस्तक', 'विद्यालय', 'कलम'],
+            o_en: ['Student', 'Book', 'School', 'Pen'],
+            a: 2,
+            e_hi: 'कार्यस्थल का संबंध: डॉक्टर का कार्यस्थल अस्पताल और शिक्षक का विद्यालय है।',
+            e_en: 'Workplace relation: a doctor works at a hospital; a teacher works at a school.'
+          },
+          {
+            q_hi: 'ACE : BDF :: GIK : ?',
+            q_en: 'ACE : BDF :: GIK : ?',
+            o_hi: ['HJM', 'HJL', 'IJL', 'HKL'],
+            o_en: ['HJM', 'HJL', 'IJL', 'HKL'],
+            a: 1,
+            e_hi: 'हर अक्षर में +1 करें: A→B, C→D, E→F। उसी प्रकार G→H, I→J, K→L ⇒ HJL।',
+            e_en: 'Shift each letter by +1: A→B, C→D, E→F. Similarly G→H, I→J, K→L ⇒ HJL.'
+          }
+        ]
+      }
+    ];
+  }
+
+  /* ---------- State ---------- */
+  var state = {
+    lang: 'hi',
+    tab: 'tests',
+    folder: 'all',
+    subjectFilter: 'all',
+    searchQ: '',
+    addTab: 'file',
+    manualCat: 'chapter',
+    lightExam: false,
+    tests: [],
+    history: [],
+    removedDefaults: [],
+    lastSyncAt: '',
+    lastSyncNote: '',
+    syncBusy: false,
+    syncState: 'idle',
+    draftQs: [],
+    selectedTestId: null,
+    startMode: 'exam',
+    session: null,
+    lastResult: null,
+    reviewFilter: 'all',
+    timerHandle: null
+  };
+
+  function detectCategory(t) {
+    if (t && (t.category === 'full' || t.category === 'chapter')) return t.category;
+    var title = String((t && (t.title_en || t.title_hi || t.title)) || '').toLowerCase();
+    var qLen = (t && Array.isArray(t.questions)) ? t.questions.length : 0;
+    if (title.indexOf('full test') !== -1 || title.indexOf('full mock') !== -1 || title.indexOf('फुल टेस्ट') !== -1 || title.indexOf('फुल मॉक') !== -1 || (title.indexOf('cbt-1') !== -1 && qLen >= 50) || (title.indexOf('cbt-2') !== -1 && qLen >= 70) || qLen >= 75) {
+      return 'full';
+    }
+    return 'chapter';
+  }
+
+  function loadData() {
+    var raw = safeStorage.get(STORAGE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        state.lang = parsed.lang === 'en' ? 'en' : 'hi';
+        state.lightExam = !!parsed.lightExam;
+        state.removedDefaults = Array.isArray(parsed.removedDefaults) ? parsed.removedDefaults : [];
+        state.lastSyncAt = parsed.lastSyncAt ? String(parsed.lastSyncAt) : '';
+        state.lastSyncNote = parsed.lastSyncNote ? String(parsed.lastSyncNote) : '';
+        state.history = Array.isArray(parsed.history) ? parsed.history : [];
+        state.tests = Array.isArray(parsed.tests) && parsed.tests.length ? parsed.tests : getDefaultTests();
+
+        var changed = false;
+        var hasPct50 = false;
+        for (var i = 0; i < state.tests.length; i++) {
+          if (!state.tests[i].category) {
+            state.tests[i].category = detectCategory(state.tests[i]);
+            changed = true;
+          }
+          if (state.tests[i].id === 'rrb_alp_pct_50q') hasPct50 = true;
+        }
+        if (!hasPct50 && state.removedDefaults.indexOf('rrb_alp_pct_50q') === -1) {
+          state.tests.unshift(JSON.parse(JSON.stringify(DEFAULT_PCT_50Q)));
+          changed = true;
+        }
+        if (changed) saveData();
+        return;
+      } catch (e) {}
+    }
+    state.tests = getDefaultTests();
+    state.history = [];
+    state.removedDefaults = [];
+    saveData();
+  }
+
+  function saveData() {
+    for (var i = 20; i < state.history.length; i++) {
+      if (state.history[i].snapshot) delete state.history[i].snapshot;
+    }
+    var payload = {
+      lang: state.lang,
+      lightExam: state.lightExam,
+      removedDefaults: state.removedDefaults,
+      lastSyncAt: state.lastSyncAt,
+      lastSyncNote: state.lastSyncNote,
+      tests: state.tests,
+      history: state.history
+    };
+    var res = safeStorage.set(STORAGE_KEY, JSON.stringify(payload));
+    if (res === 'QUOTA') {
+      for (var j = state.history.length - 1; j >= 0; j--) {
+        if (state.history[j].snapshot) {
+          delete state.history[j].snapshot;
+          res = safeStorage.set(STORAGE_KEY, JSON.stringify(payload));
+          if (res === true) break;
+        }
+      }
+      if (res === 'QUOTA') {
+        toast(isEn() ? 'Storage nearly full! Export a Backup in Backup tab.' : 'स्टोरेज भरने वाला है! कृपया बैकअप डाउनलोड कर लें।');
+      }
+    }
+  }
+
+  /* ---------- Helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function isEn() { return state.lang === 'en'; }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function decodeHtmlEntities(s) {
+    return String(s == null ? '' : s)
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&#(\d+);/g, function (_, code) { return String.fromCharCode(Number(code)); });
+  }
+  function fmtNum(n) { return (Math.round(n * 100) / 100).toString(); }
+  function fmtTime(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function slugFile(name) {
+    return String(name || 'mock_test').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_').slice(0, 48) || 'mock_test';
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toastEl');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2700);
+  }
+
+  /* ---------- Modals ---------- */
+  var modalCallback = null;
+  var modalCancelCb = null;
+  function openModal(title, bodyHtml, okText, cancelText, okClass, onOk, onCancel) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHtml;
+    $('modalOk').textContent = okText || (isEn() ? 'OK' : 'ठीक है');
+    $('modalOk').className = 'btn ' + (okClass || 'btn-primary');
+    $('modalCancel').textContent = cancelText || (isEn() ? 'Cancel' : 'रद्द करें');
+    $('modalCancel').classList.toggle('hidden', cancelText === false);
+    modalCallback = onOk || null;
+    modalCancelCb = onCancel || null;
+    $('modalBg').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('modalBg').classList.add('hidden');
+    modalCallback = null;
+    modalCancelCb = null;
+  }
+  $('modalCancel').addEventListener('click', function () {
+    var ccb = modalCancelCb;
+    closeModal();
+    if (ccb) ccb();
+  });
+  $('modalOk').addEventListener('click', function () {
+    var cb = modalCallback;
+    closeModal();
+    if (cb) cb();
+  });
+
+  function showView(viewId) {
+    var views = ['hubView', 'startView', 'playerView', 'scoreView'];
+    for (var i = 0; i < views.length; i++) {
+      $(views[i]).classList.toggle('hidden', views[i] !== viewId);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Normalizer ---------- */
+  function parseAnsIndex(raw) {
+    if (typeof raw === 'string') {
+      var up = raw.trim().toUpperCase();
+      if (up === 'A') return 0;
+      if (up === 'B') return 1;
+      if (up === 'C') return 2;
+      if (up === 'D') return 3;
+      var num = Number(up);
+      if (!isNaN(num)) return Math.floor(num);
+      return 0;
+    }
+    var n = Number(raw);
+    return isNaN(n) ? 0 : Math.floor(n);
+  }
+
+  function normalizeQuestion(q) {
+    if (!q || typeof q !== 'object') return null;
+    var qHi = q.q_hi || q.qh || q.question_hi || q.q || q.question || q.q_en || '';
+    var qEn = q.q_en || q.qe || q.question_en || q.q || q.question || qHi;
+    var optsRawHi = Array.isArray(q.o_hi) ? q.o_hi
+      : (Array.isArray(q.oh) ? q.oh
+      : (Array.isArray(q.options_hi) ? q.options_hi
+      : (Array.isArray(q.o) ? q.o
+      : (Array.isArray(q.options) ? q.options
+      : (Array.isArray(q.o_en) ? q.o_en : [])))));
+    var optsRawEn = Array.isArray(q.o_en) ? q.o_en
+      : (Array.isArray(q.o) ? q.o
+      : (Array.isArray(q.options) ? q.options : optsRawHi));
+    if (!qHi || optsRawHi.length < 2) return null;
+    var oHi = optsRawHi.slice(0, 4).map(String);
+    var oEn = optsRawEn.slice(0, 4).map(String);
+    while (oHi.length < 4) oHi.push('-');
+    while (oEn.length < 4) oEn.push(oHi[oEn.length]);
+    var rawAns = q.a !== undefined ? q.a : (q.ans !== undefined ? q.ans : (q.answer !== undefined ? q.answer : q.correct));
+    var ans = parseAnsIndex(rawAns);
+    if (ans < 0 || ans > 3) ans = 0;
+    var expHi = String(q.e_hi || q.eh || q.exp_hi || q.e || q.exp || q.explanation || q.solution || '');
+    var expEn = String(q.e_en || q.exp_en || q.e || q.exp || q.explanation || q.solution || expHi);
+    return {
+      q_hi: String(qHi),
+      q_en: String(qEn),
+      o_hi: oHi,
+      o_en: oEn,
+      a: ans,
+      e_hi: expHi,
+      e_en: expEn
+    };
+  }
+
+  function normalizeTest(t, idx) {
+    if (!t || typeof t !== 'object') return null;
+    var qsRaw = Array.isArray(t.questions) ? t.questions : (Array.isArray(t.qs) ? t.qs : (Array.isArray(t.items) ? t.items : []));
+    var qs = [];
+    for (var i = 0; i < qsRaw.length; i++) {
+      var nq = normalizeQuestion(qsRaw[i]);
+      if (nq) qs.push(nq);
+    }
+    if (!qs.length) return null;
+    var titleHi = String(t.title_hi || t.title || t.name || ('नया मॉक टेस्ट ' + (idx || '')));
+    var titleEn = String(t.title_en || t.title || t.name || titleHi);
+    var dur = Number(t.duration !== undefined ? t.duration : (t.time !== undefined ? t.time : qs.length));
+    var pos = Number(t.pos !== undefined ? t.pos : 1);
+    var neg = Number(t.neg !== undefined ? t.neg : 0.33);
+    var subHi = String(t.subject_hi || t.subject || '');
+    var subEn = String(t.subject_en || t.subject || '');
+    var cat = (t.category === 'full' || t.category === 'chapter') ? t.category : detectCategory({ title_hi: titleHi, title_en: titleEn, questions: qs });
+    if (!subHi) subHi = cat === 'full' ? 'फुल मॉक' : 'कस्टम';
+    if (!subEn) subEn = cat === 'full' ? 'Full Mock' : subHi;
+    return {
+      id: t.id ? String(t.id) : ('usr_' + Date.now() + '_' + Math.floor(Math.random() * 100000)),
+      builtin: !!t.builtin,
+      category: cat,
+      subject_hi: subHi,
+      subject_en: subEn,
+      title_hi: titleHi,
+      title_en: titleEn,
+      duration: isNaN(dur) || dur <= 0 ? Math.max(1, qs.length) : dur,
+      pos: isNaN(pos) || pos <= 0 ? 1 : pos,
+      neg: isNaN(neg) || neg < 0 ? 0.33 : neg,
+      rev: t.rev && !isNaN(Number(t.rev)) ? Number(t.rev) : 0,
+      fromSync: !!t.fromSync,
+      userEdited: !!t.userEdited,
+      lastRemoteHash: t.lastRemoteHash ? String(t.lastRemoteHash) : '',
+      questions: qs
+    };
+  }
+
+  /* ---------- Safe JS Object Literal -> JSON Converter ---------- */
+  function extractBalancedArray(src, openIdx) {
+    var depth = 0;
+    var inStr = null;
+    for (var i = openIdx; i < src.length; i++) {
+      var ch = src[i];
+      var nxt = src[i + 1] || '';
+      if (inStr) {
+        if (ch === '\\') { i++; continue; }
+        if (ch === inStr) inStr = null;
+        continue;
+      }
+      if (ch === '/' && nxt === '/') {
+        while (i < src.length && src[i] !== '\n') i++;
+        continue;
+      }
+      if (ch === '/' && nxt === '*') {
+        var endC = src.indexOf('*/', i + 2);
+        if (endC === -1) return null;
+        i = endC + 1;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') {
+        inStr = ch;
+        continue;
+      }
+      if (ch === '[') depth++;
+      else if (ch === ']') {
+        depth--;
+        if (depth === 0) return src.slice(openIdx, i + 1);
+      }
+    }
+    return null;
+  }
+
+  function jsLiteralToJson(s) {
+    var out = '';
+    var i = 0;
+    var n = s.length;
+    var lastSig = '';
+    while (i < n) {
+      var ch = s[i];
+      var nxt = s[i + 1] || '';
+
+      if (ch === '/' && nxt === '/') {
+        while (i < n && s[i] !== '\n') i++;
+        continue;
+      }
+      if (ch === '/' && nxt === '*') {
+        var ec = s.indexOf('*/', i + 2);
+        if (ec === -1) break;
+        i = ec + 2;
+        continue;
+      }
+      if (ch === '"') {
+        out += '"';
+        i++;
+        while (i < n) {
+          var dc = s[i];
+          if (dc === '\\' && i + 1 < n) { out += dc + s[i + 1]; i += 2; continue; }
+          if (dc === '"') { out += '"'; i++; break; }
+          if (dc === '\n') { out += '\\n'; i++; continue; }
+          if (dc === '\r') { i++; continue; }
+          if (dc === '\t') { out += '\\t'; i++; continue; }
+          out += dc;
+          i++;
+        }
+        lastSig = '"';
+        continue;
+      }
+      if (ch === "'" || ch === '`') {
+        var quote = ch;
+        out += '"';
+        i++;
+        while (i < n) {
+          var sc = s[i];
+          if (sc === '\\' && i + 1 < n) {
+            var escNext = s[i + 1];
+            if (escNext === "'") out += "'";
+            else if (escNext === '`') out += '`';
+            else if (escNext === '"') out += '\\"';
+            else out += '\\' + escNext;
+            i += 2;
+            continue;
+          }
+          if (sc === quote) { out += '"'; i++; break; }
+          if (sc === '"') { out += '\\"'; i++; continue; }
+          if (sc === '\n') { out += '\\n'; i++; continue; }
+          if (sc === '\r') { i++; continue; }
+          if (sc === '\t') { out += '\\t'; i++; continue; }
+          out += sc;
+          i++;
+        }
+        lastSig = '"';
+        continue;
+      }
+      if ((lastSig === '{' || lastSig === ',') && /[A-Za-z_$]/.test(ch)) {
+        var j = i;
+        while (j < n && /[A-Za-z0-9_$]/.test(s[j])) j++;
+        var k = j;
+        while (k < n && /\s/.test(s[k])) k++;
+        if (s[k] === ':') {
+          out += '"' + s.slice(i, j) + '":';
+          lastSig = ':';
+          i = k + 1;
+          continue;
+        }
+      }
+      out += ch;
+      if (!/\s/.test(ch)) lastSig = ch;
+      i++;
+    }
+
+    var cleaned = '';
+    var inD = false;
+    for (var p = 0; p < out.length; p++) {
+      var c = out[p];
+      if (inD) {
+        cleaned += c;
+        if (c === '\\' && p + 1 < out.length) { cleaned += out[p + 1]; p++; continue; }
+        if (c === '"') inD = false;
+        continue;
+      }
+      if (c === '"') { inD = true; cleaned += c; continue; }
+      if (c === ',') {
+        var q = p + 1;
+        while (q < out.length && /\s/.test(out[q])) q++;
+        if (out[q] === ']' || out[q] === '}') continue;
+      }
+      cleaned += c;
+    }
+    return cleaned;
+  }
+
+  function tryParseArrayCandidate(rawSlice) {
+    try {
+      var arr = JSON.parse(rawSlice);
+      if (Array.isArray(arr) && arr.length) return arr;
+    } catch (e1) {}
+    try {
+      var arr2 = JSON.parse(jsLiteralToJson(rawSlice));
+      if (Array.isArray(arr2) && arr2.length) return arr2;
+    } catch (e2) {}
+    return null;
+  }
+
+  function extractTestFromHTML(htmlStr, fileName) {
+    var title = '';
+    var mH1 = htmlStr.match(/<h1[^>]*class=["'][^"']*title[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i)
+      || htmlStr.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)
+      || htmlStr.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (mH1 && mH1[1]) {
+      title = decodeHtmlEntities(mH1[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    }
+    if (!title && fileName) {
+      title = fileName.replace(/\.(html?|txt|json)$/i, '').replace(/[_-]+/g, ' ').trim();
+    }
+    if (!title) title = 'Imported CBT Mock Test';
+
+    var dur = 0;
+    var mSecMul = htmlStr.match(/TOTAL_SECONDS\s*=\s*([0-9]+)\s*\*\s*60/i);
+    var mSec = htmlStr.match(/TOTAL_SECONDS\s*=\s*([0-9]{2,6})/i);
+    var mDurVar = htmlStr.match(/(?:DURATION|TIME_MIN|DURATION_MIN|durationMinutes|totalMinutes)\s*[:=]\s*([0-9]+(?:\.[0-9]+)?)/i);
+    var mDurBadge = htmlStr.match(/(\d{1,3})\s*(?:Min|min|minutes|मिनट)\b/);
+    if (mSecMul) dur = Number(mSecMul[1]);
+    else if (mSec) dur = Math.max(1, Math.round(Number(mSec[1]) / 60));
+    else if (mDurVar) dur = Math.max(1, Math.round(Number(mDurVar[1])));
+    else if (mDurBadge) dur = Math.max(1, Number(mDurBadge[1]));
+
+    var pos = 1, neg = 0.33;
+    if (/\-\s*0\.25\b|1\s*\/\s*4\b/.test(htmlStr) && !/\-\s*0\.33\b|1\s*\/\s*3\b/.test(htmlStr)) neg = 0.25;
+    if (/\-\s*0\.33\b|1\s*\/\s*3\b/.test(htmlStr)) neg = 0.33;
+
+    var scriptRe = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+    var sm;
+    var bestArr = null;
+    while ((sm = scriptRe.exec(htmlStr)) !== null) {
+      var body = sm[1] || '';
+      if (body.length < 40) continue;
+
+      var namedRe = /(?:RAW_QUESTIONS|QUESTIONS|questions|QUIZ_DATA|quizData|TEST_DATA|testData|MOCK_DATA|mockData|Q_LIST|qList|Q_BANK|qBank|ITEMS|items)\s*=\s*\[/g;
+      var nm;
+      while ((nm = namedRe.exec(body)) !== null) {
+        var openIdx = body.indexOf('[', nm.index);
+        if (openIdx === -1) continue;
+        var slice = extractBalancedArray(body, openIdx);
+        if (!slice) continue;
+        var parsed = tryParseArrayCandidate(slice);
+        if (parsed && parsed.length) {
+          var valid = 0;
+          for (var i = 0; i < parsed.length; i++) if (normalizeQuestion(parsed[i])) valid++;
+          if (valid > 0 && (!bestArr || valid > bestArr.valid)) {
+            bestArr = { parsed: parsed, valid: valid };
+          }
+        }
+      }
+
+      if (!bestArr) {
+        var anyRe = /=\s*\[\s*\{/g;
+        var am;
+        while ((am = anyRe.exec(body)) !== null) {
+          var oIdx = body.indexOf('[', am.index);
+          if (oIdx === -1) continue;
+          var sl = extractBalancedArray(body, oIdx);
+          if (!sl || sl.length < 40) continue;
+          if (!/\b(qh|q_hi|question|o_hi|oh|options)\b|\bq\s*:|\bo\s*:/.test(sl)) continue;
+          var p2 = tryParseArrayCandidate(sl);
+          if (p2 && p2.length) {
+            var v2 = 0;
+            for (var k = 0; k < p2.length; k++) if (normalizeQuestion(p2[k])) v2++;
+            if (v2 > 0 && (!bestArr || v2 > bestArr.valid)) {
+              bestArr = { parsed: p2, valid: v2 };
+            }
+          }
+        }
+      }
+    }
+
+    if (!bestArr) return null;
+    var qs = [];
+    for (var q = 0; q < bestArr.parsed.length; q++) {
+      var nq = normalizeQuestion(bestArr.parsed[q]);
+      if (nq) qs.push(nq);
+    }
+    if (!qs.length) return null;
+
+    var lowT = title.toLowerCase();
+    var subHi = 'कस्टम', subEn = 'Custom';
+    if (/percent|प्रतिशत|math|गणित|profit|ratio|interest|time|work|algebra|geometry/.test(lowT)) { subHi = 'गणित'; subEn = 'Math'; }
+    else if (/reason|रीज़निंग|analogy|सादृश्यता|series|coding|blood/.test(lowT)) { subHi = 'रीज़निंग'; subEn = 'Reasoning'; }
+    else if (/bsed|fitter|फ़िटर|welder|वेल्डर|trade|science|विज्ञान|drawing/.test(lowT)) { subHi = 'BSED / ट्रेड'; subEn = 'BSED / Trade'; }
+    else if (/history|इतिहास|polity|geo|gk|gs/.test(lowT)) { subHi = 'GK / GS'; subEn = 'GK / GS'; }
+
+    if (!dur) dur = Math.max(1, qs.length);
+    return normalizeTest({
+      title_hi: title,
+      title_en: title,
+      subject_hi: subHi,
+      subject_en: subEn,
+      duration: dur,
+      pos: pos,
+      neg: neg,
+      questions: qs
+    });
+  }
+
+  /* ---------- Merge / Replace Backup Logic ---------- */
+  function mergeBackupData(obj) {
+    var addedT = 0, addedH = 0;
+    var existingIds = {};
+    for (var i = 0; i < state.tests.length; i++) existingIds[state.tests[i].id] = true;
+
+    for (var j = 0; j < obj.tests.length; j++) {
+      var nt = normalizeTest(obj.tests[j], state.tests.length + 1);
+      if (!nt) continue;
+      if (!existingIds[nt.id]) {
+        state.tests.unshift(nt);
+        existingIds[nt.id] = true;
+        addedT++;
+      } else {
+        var foundSame = findTest(nt.id);
+        if (foundSame && foundSame.questions.length !== nt.questions.length) {
+          nt.id = nt.id + '_imp_' + Math.floor(Math.random() * 999);
+          state.tests.unshift(nt);
+          addedT++;
+        }
+      }
+    }
+
+    if (Array.isArray(obj.history)) {
+      var hIds = {};
+      for (var k = 0; k < state.history.length; k++) hIds[state.history[k].id] = true;
+      for (var m = 0; m < obj.history.length; m++) {
+        var h = obj.history[m];
+        if (h && h.id && !hIds[h.id]) {
+          state.history.push(h);
+          hIds[h.id] = true;
+          addedH++;
+        }
+      }
+      state.history.sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
+      if (state.history.length > 60) state.history = state.history.slice(0, 60);
+    }
+
+    saveData();
+    renderHub();
+    toast(isEn()
+      ? ('Merged: +' + addedT + ' test(s), +' + addedH + ' score(s)!')
+      : ('मर्ज हो गया: +' + addedT + ' टेस्ट, +' + addedH + ' स्कोर जुड़े!'));
+  }
+
+  function replaceBackupData(obj) {
+    var cleanTests = [];
+    for (var i = 0; i < obj.tests.length; i++) {
+      var nt = normalizeTest(obj.tests[i], i + 1);
+      if (nt) cleanTests.push(nt);
+    }
+    if (!cleanTests.length) {
+      toast(isEn() ? 'No valid tests inside backup.' : 'बैकअप में कोई टेस्ट नहीं मिला।');
+      return;
+    }
+    state.tests = cleanTests;
+    state.history = Array.isArray(obj.history) ? obj.history : [];
+    saveData();
+    renderHub();
+    toast(isEn() ? 'Backup replaced successfully!' : 'पूरा बैकअप रीस्टोर हो गया!');
+  }
+
+  function promptBackupMode(obj) {
+    var en = isEn();
+    var body = '<p style="margin:0 0 8px">' +
+      (en ? ('Found <b>' + obj.tests.length + ' test(s)</b> and <b>' + (Array.isArray(obj.history) ? obj.history.length : 0) + ' score(s)</b>.')
+          : ('बैकअप में <b>' + obj.tests.length + ' टेस्ट</b> और <b>' + (Array.isArray(obj.history) ? obj.history.length : 0) + ' स्कोर</b> मिले।')) +
+      '</p><p class="helper-note" style="margin:0">' +
+      (en ? '<b>Merge</b> keeps existing data on this device and adds new ones. <b>Replace</b> overwrites all data.'
+          : '<b>मर्ज करें</b> (फ़ोन↔लैपटॉप के लिए बेस्ट): पुराने टेस्ट व स्कोर बचे रहेंगे और नए जुड़ जाएंगे।') +
+      '</p>';
+    openModal(
+      en ? 'Restore Backup' : 'बैकअप रीस्टोर करें',
+      body,
+      en ? 'Merge (Safe)' : 'मर्ज करें (Merge)',
+      en ? 'Replace All' : 'पूरा बदलें (Replace)',
+      'btn-success',
+      function () { mergeBackupData(obj); },
+      function () { replaceBackupData(obj); }
+    );
+  }
+
+  /* ---------- Test Meta / Import Confirmation Modal ---------- */
+  var tmState = { mode: 'import', testObj: null, editId: null, cat: 'chapter' };
+  function syncTmCatUI() {
+    $('tmFullBtn').className = 'cat-pill-btn' + (tmState.cat === 'full' ? ' active-full' : '');
+    $('tmChapBtn').className = 'cat-pill-btn' + (tmState.cat === 'chapter' ? ' active-chapter' : '');
+  }
+  $('tmFullBtn').addEventListener('click', function () { tmState.cat = 'full'; syncTmCatUI(); });
+  $('tmChapBtn').addEventListener('click', function () { tmState.cat = 'chapter'; syncTmCatUI(); });
+
+  var tmPresets = document.querySelectorAll('[data-tmp]');
+  for (var tp = 0; tp < tmPresets.length; tp++) {
+    tmPresets[tp].addEventListener('click', function () {
+      var qCount = tmState.testObj ? tmState.testObj.questions.length : 0;
+      if (tmState.mode === 'edit' && tmState.editId) {
+        var existing = findTest(tmState.editId);
+        if (existing) qCount = existing.questions.length;
+      }
+      if (!qCount) return;
+      $('tmDur').value = Math.max(1, Math.round(qCount * Number(this.getAttribute('data-tmp'))));
+    });
+  }
+
+  function openTestMetaModal(mode, testObj) {
+    var en = isEn();
+    tmState.mode = mode;
+    tmState.testObj = testObj;
+    tmState.editId = mode === 'edit' ? testObj.id : null;
+    tmState.cat = testObj.category === 'full' ? 'full' : 'chapter';
+    syncTmCatUI();
+
+    $('tmHeading').textContent = mode === 'edit'
+      ? (en ? 'Edit Test / Move Folder' : 'टेस्ट संपादित करें / फोल्डर बदलें')
+      : (en ? 'Confirm Import & Choose Folder' : 'इम्पोर्ट पुष्टि करें और फोल्डर चुनें');
+    $('tmBadgeRow').innerHTML = '<span class="chip-tag">📝 ' + testObj.questions.length + (en ? ' questions ready' : ' प्रश्न मिले (तैयार)') + '</span>';
+    $('tmTitleHi').value = testObj.title_hi || '';
+    $('tmTitleEn').value = testObj.title_en || '';
+    $('tmSub').value = en ? (testObj.subject_en || testObj.subject_hi || '') : (testObj.subject_hi || testObj.subject_en || '');
+    $('tmDur').value = testObj.duration || Math.max(1, testObj.questions.length);
+    $('tmPos').value = testObj.pos || 1;
+    $('tmNeg').value = testObj.neg !== undefined ? testObj.neg : 0.33;
+    $('tmSaveOpenBtn').classList.toggle('hidden', mode === 'edit');
+    $('testMetaModal').classList.remove('hidden');
+  }
+
+  function commitTestMetaModal(openAfter) {
+    var tHi = $('tmTitleHi').value.trim() || $('tmTitleEn').value.trim() || 'Mock Test';
+    var tEn = $('tmTitleEn').value.trim() || tHi;
+    var sub = $('tmSub').value.trim() || (tmState.cat === 'full' ? 'फुल मॉक' : 'कस्टम');
+    var dur = Math.max(1, Number($('tmDur').value) || 10);
+    var pos = Math.max(0.25, Number($('tmPos').value) || 1);
+    var neg = Math.max(0, Number($('tmNeg').value));
+    if (isNaN(neg)) neg = 0.33;
+
+    var savedId = null;
+    if (tmState.mode === 'edit' && tmState.editId) {
+      var target = findTest(tmState.editId);
+      if (target) {
+        target.category = tmState.cat;
+        target.title_hi = tHi;
+        target.title_en = tEn;
+        target.subject_hi = sub;
+        target.subject_en = sub;
+        target.duration = dur;
+        target.pos = pos;
+        target.neg = neg;
+        target.rev = Math.floor(Date.now() / 1000);
+        target.userEdited = true;
+        savedId = target.id;
+      }
+      toast(isEn() ? 'Test updated!' : 'टेस्ट अपडेट हो गया!');
+    } else if (tmState.testObj) {
+      var nt = tmState.testObj;
+      nt.category = tmState.cat;
+      nt.title_hi = tHi;
+      nt.title_en = tEn;
+      nt.subject_hi = sub;
+      nt.subject_en = sub;
+      nt.duration = dur;
+      nt.pos = pos;
+      nt.neg = neg;
+      if (findTest(nt.id)) nt.id = 'usr_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      state.tests.unshift(nt);
+      savedId = nt.id;
+      toast(isEn()
+        ? ('Added to ' + (tmState.cat === 'full' ? 'Full Tests' : 'Chapter Tests') + '!')
+        : ((tmState.cat === 'full' ? 'फुल टेस्ट' : 'चैप्टर टेस्ट') + ' फोल्डर में जुड़ गया!'));
+    }
+
+    $('testMetaModal').classList.add('hidden');
+    saveData();
+    state.tab = 'tests';
+    state.folder = tmState.cat;
+    state.subjectFilter = 'all';
+    renderHub();
+    if (openAfter && savedId) openStartScreen(savedId);
+  }
+
+  $('tmCancelBtn').addEventListener('click', function () { $('testMetaModal').classList.add('hidden'); });
+  $('tmSaveBtn').addEventListener('click', function () { commitTestMetaModal(false); });
+  $('tmSaveOpenBtn').addEventListener('click', function () { commitTestMetaModal(true); });
+
+  /* ---------- Universal Import Handler ---------- */
+  function processImportedContent(rawText, fileName, silentBatch) {
+    var en = isEn();
+    var text = String(rawText || '').trim();
+    if (!text) return 0;
+
+    if (text[0] === '{' || text[0] === '[') {
+      try {
+        var parsed = JSON.parse(text);
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.tests) && (parsed.app || parsed.history || parsed.catalog)) {
+          if (silentBatch) { mergeBackupData(parsed); return parsed.tests.length; }
+          promptBackupMode(parsed);
+          return parsed.tests.length;
+        }
+        var arr = Array.isArray(parsed) ? parsed : [parsed];
+        var validTests = [];
+        for (var i = 0; i < arr.length; i++) {
+          var nt = normalizeTest(arr[i], state.tests.length + 1 + i);
+          if (nt) validTests.push(nt);
+        }
+        if (validTests.length === 1 && !silentBatch) {
+          openTestMetaModal('import', validTests[0]);
+          return 1;
+        }
+        if (validTests.length > 0) {
+          for (var j = validTests.length - 1; j >= 0; j--) {
+            if (findTest(validTests[j].id)) validTests[j].id = 'usr_' + Date.now() + '_' + j + '_' + Math.floor(Math.random() * 999);
+            state.tests.unshift(validTests[j]);
+          }
+          saveData();
+          if (!silentBatch) {
+            state.tab = 'tests';
+            renderHub();
+            toast(en ? (validTests.length + ' test(s) imported!') : (validTests.length + ' टेस्ट जुड़ गए!'));
+          }
+          return validTests.length;
+        }
+      } catch (eJson) {}
+    }
+
+    if (/<html|<script|RAW_QUESTIONS|QUESTIONS\s*=/i.test(text)) {
+      var extracted = extractTestFromHTML(text, fileName);
+      if (extracted) {
+        if (silentBatch) {
+          if (findTest(extracted.id)) extracted.id = 'usr_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+          state.tests.unshift(extracted);
+          saveData();
+          return 1;
+        }
+        openTestMetaModal('import', extracted);
+        return 1;
+      }
+      if (!silentBatch) toast(en ? 'No question array found in HTML!' : 'इस HTML फ़ाइल में प्रश्नों का डेटा नहीं मिला!');
+      return 0;
+    }
+
+    if (!silentBatch) toast(en ? 'Invalid JSON or HTML test format!' : 'फ़ॉर्मैट सही नहीं है! सही .html या .json टेस्ट डालें।');
+    return 0;
+  }
+
+  /* ---------- Single Test Share / Export ---------- */
+  var currentShareTest = null;
+  function openShareModal(testId) {
+    var t = findTest(testId);
+    if (!t) return;
+    currentShareTest = t;
+    var en = isEn();
+    $('shTitle').textContent = en ? '📤 Send Test (Phone ↔ Laptop)' : '📤 टेस्ट भेजें (फ़ोन ↔ लैपटॉप)';
+    $('shMeta').textContent = (en ? t.title_en : t.title_hi) + ' • ' + t.questions.length + (en ? ' Qs' : ' प्रश्न') + ' • ' + (t.category === 'full' ? (en ? 'Full Test' : 'फुल टेस्ट') : (en ? 'Chapter Test' : 'चैप्टर टेस्ट'));
+    $('shCodeBox').value = JSON.stringify(cleanTestForExport(t), null, 2);
+    $('shareModal').classList.remove('hidden');
+  }
+
+  function downloadJsonFile(content, fileName) {
+    var blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function shareJsonNative(content, fileName, title) {
+    try {
+      var file = new File([content], fileName, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: title }).then(function () {
+          toast(isEn() ? 'Shared!' : 'शेयर हो गया!');
+        }, function () {});
+        return;
+      }
+    } catch (e) {}
+    try {
+      downloadJsonFile(content, fileName);
+      toast(isEn() ? 'Downloaded .json — send via WhatsApp/Drive!' : 'फ़ाइल डाउनलोड हुई — WhatsApp / Drive से भेज दें!');
+    } catch (e2) {
+      toast(isEn() ? 'Use Copy Code button below.' : 'नीचे कॉपी बटन से कोड कॉपी कर लें।');
+    }
+  }
+
+  $('shDownloadBtn').addEventListener('click', function () {
+    if (!currentShareTest) return;
+    downloadJsonFile(JSON.stringify(cleanTestForExport(currentShareTest), null, 2), slugFile(currentShareTest.title_en || currentShareTest.title_hi) + '.json');
+    toast(isEn() ? 'Test .json downloaded!' : 'टेस्ट .json फ़ाइल डाउनलोड हो गई!');
+  });
+  $('shNativeShareBtn').addEventListener('click', function () {
+    if (!currentShareTest) return;
+    shareJsonNative(
+      JSON.stringify(cleanTestForExport(currentShareTest), null, 2),
+      slugFile(currentShareTest.title_en || currentShareTest.title_hi) + '.json',
+      currentShareTest.title_hi || currentShareTest.title_en
+    );
+  });
+  $('shCopyBtn').addEventListener('click', function () {
+    copyTextSmart($('shCodeBox').value, $('shCodeBox'));
+  });
+  $('shCloseBtn').addEventListener('click', function () { $('shareModal').classList.add('hidden'); });
+
+  function copyTextSmart(text, fallbackTextarea) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(isEn() ? 'Copied to clipboard!' : 'क्लिपबोर्ड पर कॉपी हो गया!');
+      }, function () {
+        if (fallbackTextarea) { fallbackTextarea.focus(); fallbackTextarea.select(); }
+        try { document.execCommand('copy'); toast(isEn() ? 'Copied!' : 'कॉपी हो गया!'); }
+        catch (e) { toast(isEn() ? 'Select text & copy manually.' : 'टेक्स्ट चुनकर कॉपी करें।'); }
+      });
+    } else {
+      if (fallbackTextarea) { fallbackTextarea.focus(); fallbackTextarea.select(); }
+      try { document.execCommand('copy'); toast(isEn() ? 'Copied!' : 'कॉपी हो गया!'); }
+      catch (e) { toast(isEn() ? 'Select text & copy manually.' : 'टेक्स्ट चुनकर कॉपी करें।'); }
+    }
+  }
+
+  /* ---------- Render Hub & Folders ---------- */
+  function applyLangLabels() {
+    var en = isEn();
+    $('heroSub').textContent = en ? 'Testbook-style Offline CBT Mock Tests' : 'Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट';
+    $('offlineBadge').textContent = en ? '● Offline Ready' : '● ऑफ़लाइन तैयार';
+    $('hubLangBtn').textContent = en ? 'English / हिन्दी' : 'हिन्दी / EN';
+    $('startLangBtn').textContent = en ? 'English / हिन्दी' : 'हिन्दी / EN';
+    $('scLangBtn').textContent = en ? 'English / हिन्दी' : 'हिन्दी / EN';
+
+    $('lblTotalTests').textContent = en ? 'Total Tests' : 'कुल टेस्ट';
+    $('lblAvgScore').textContent = en ? 'Avg Score %' : 'औसत स्कोर %';
+    $('lblAccuracy').textContent = en ? 'Accuracy %' : 'सटीकता %';
+    $('lblBestScore').textContent = en ? 'Best Score' : 'सर्वश्रेष्ठ';
+
+    $('tabTests').textContent = en ? 'Tests' : 'मॉक टेस्ट';
+    $('tabAdd').textContent = en ? 'Add Test' : 'नया टेस्ट';
+    $('tabHistory').textContent = en ? 'Scores' : 'स्कोर';
+    $('tabBackup').textContent = en ? 'Backup' : 'बैकअप';
+
+    $('fldFullName').textContent = en ? 'Full Tests' : 'फुल टेस्ट';
+    $('fldChapName').textContent = en ? 'Chapter Tests' : 'चैप्टर टेस्ट';
+    $('fldAllBtn').textContent = en ? 'All Tests' : 'सभी';
+    $('testSearch').placeholder = en ? 'Search tests...' : 'टेस्ट खोजें...';
+    $('quickAddTestBtn').textContent = en ? '+ Add' : '+ जोड़ें';
+
+    $('subFile').textContent = en ? '.html / .json File' : '.html / .json फ़ाइल';
+    $('subPaste').textContent = en ? 'Paste Code' : 'कोड पेस्ट';
+    $('subManual').textContent = en ? 'Manual Form' : 'मैनुअल फ़ॉर्म';
+
+    $('lblFilePick').textContent = en ? 'Select your .html or .json mock test file' : 'अपनी .html या .json मॉक टेस्ट फ़ाइल चुनें';
+    $('lblChooseFiles').textContent = en ? 'Choose File (.html / .json)' : 'फ़ाइल चुनें (.html / .json)';
+    $('lblJsonInput').textContent = en ? 'Paste full .html test code or .json code:' : 'पूरा .html मॉक टेस्ट कोड या .json कोड यहाँ पेस्ट करें:';
+    $('btnAddJson').textContent = en ? 'Check & Add Test' : 'जांचें और जोड़ें';
+    $('btnLoadSample').textContent = en ? 'Load Sample' : 'सैंपल भरें';
+    $('btnClearJson').textContent = en ? 'Clear' : 'साफ़ करें';
+
+    $('lblMFolder').textContent = en ? 'Save to Folder:' : 'किस फोल्डर में सेव करना है?';
+    $('mCatFullBtn').textContent = en ? '📋 Full Test' : '📋 फुल टेस्ट (Full Test)';
+    $('mCatChapBtn').textContent = en ? '📚 Chapter Test' : '📚 चैप्टर टेस्ट (Chapter)';
+    $('lblAddQHead').textContent = en ? 'Add Question (No Limit)' : 'नया प्रश्न जोड़ें (कोई सीमा नहीं)';
+    $('btnAddDraftQ').textContent = en ? '+ Add Question to List' : '+ प्रश्न लिस्ट में जोड़ें';
+    $('btnSaveManualTest').textContent = en ? 'Save Complete Test' : 'पूरा टेस्ट सेव करें';
+
+    $('btnBackFromStart').textContent = en ? '← Back' : '← वापस';
+    $('lblStQ').textContent = en ? 'Questions' : 'कुल प्रश्न';
+    $('lblStT').textContent = en ? 'Duration' : 'समय सीमा';
+    $('lblStM').textContent = en ? 'Marking' : 'मार्किंग';
+    $('lblChooseMode').textContent = en ? 'Choose Mode:' : 'मोड चुनें:';
+    $('lblModeExam').textContent = en ? 'Exam Mode' : 'परीक्षा मोड (Exam)';
+    $('lblModeExamDesc').textContent = en ? 'Answers & explanations show after submit.' : 'उत्तर और व्याख्या सबमिट करने के बाद दिखेंगे।';
+    $('lblModePrac').textContent = en ? 'Practice Mode' : 'अभ्यास मोड (Practice)';
+    $('lblModePracDesc').textContent = en ? 'Instant right/wrong & explanation.' : 'तुरंत सही/गलत और व्याख्या दिखेगी।';
+    $('lblShuffleQ').textContent = en ? 'Shuffle Question Order' : 'प्रश्नों का क्रम बदलें (Shuffle Questions)';
+    $('lblShuffleOpt').textContent = en ? 'Shuffle Options (A/B/C/D)' : 'विकल्पों का क्रम बदलें (Shuffle A/B/C/D)';
+    $('slNv').textContent = en ? 'Not Visited' : 'देखा नहीं';
+    $('slNa').textContent = en ? 'Not Answered' : 'उत्तर नहीं';
+    $('slAns').textContent = en ? 'Answered' : 'उत्तरित';
+    $('slMr').textContent = en ? 'Marked Review' : 'रिव्यू';
+    $('btnBeginTest').textContent = en ? 'Start Test →' : 'टेस्ट शुरू करें →';
+
+    $('storageWarn').classList.toggle('hidden', storagePersistent);
+    $('storageWarn').textContent = en
+      ? '⚠ Temporary Mode (Storage blocked in Preview/WebView): Open this .html file in Google Chrome to save new tests & scores permanently.'
+      : '⚠ अस्थायी मोड (प्रीव्यू/WebView में स्टोरेज बंद है): सभी टेस्ट अभी चलेंगे, पर स्थायी सेव के लिए इसे Google Chrome में खोलें।';
+
+    $('bkStorageStatus').textContent = storagePersistent
+      ? (en ? '✅ Local Storage Active — tests and scores save automatically in this browser.' : '✅ लोकल स्टोरेज चालू है — आपके नए टेस्ट और स्कोर इस ब्राउज़र में अपने आप सेव हो रहे हैं।')
+      : (en ? '⚠ Temporary In-Memory Mode — browser blocked localStorage. Use Layer 2/3 Backup or open in Google Chrome.' : '⚠ अस्थायी मेमोरी मोड — इस व्यूअर ने localStorage ब्लॉक किया है। Google Chrome में खोलें या लेयर 2/3 बैकअप इस्तेमाल करें।');
+
+    if ($('hubSyncBtn')) {
+      $('hubSyncBtn').textContent = state.syncBusy
+        ? (en ? '⏳ Sync...' : '⏳ सिंक...')
+        : (en ? '🔄 Sync' : '🔄 सिंक');
+      $('hubSyncBtn').disabled = !!state.syncBusy;
+    }
+    if ($('ghSyncTitle')) {
+      $('ghSyncTitle').textContent = en
+        ? '☁ GitHub Auto-Sync (tests.json) — Push Tests to All Phones'
+        : '☁ GitHub ऑटो-सिंक (tests.json) — सभी फ़ोनों में टेस्ट भेजें';
+      $('ghSyncDesc').innerHTML = en
+        ? 'To show newly added tests on <b>every phone</b> automatically:<br><b>1.</b> Tap <b>Download tests.json</b> below (your personal scores are NOT included).<br><b>2.</b> Open GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> → upload <code>tests.json</code> → <b>Commit changes</b>.<br><b>3.</b> After ~1–2 min, all phones fetch new tests automatically when opened online (or tap <b>🔄 Sync</b>).'
+        : 'जब भी आप कोई नया टेस्ट जोड़ें और उसे <b>सभी फ़ोनों</b> में एक साथ दिखाना चाहें:<br><b>1.</b> नीचे से <b>tests.json डाउनलोड करें</b> दबाएं (इसमें आपके व्यक्तिगत स्कोर नहीं जाते)।<br><b>2.</b> GitHub repo (<code>gauravghopla-ai/cbt-moc-hub</code>) → <b>Add file → Upload files</b> में यह <code>tests.json</code> डालकर <b>Commit changes</b> करें।<br><b>3.</b> ~1–2 मिनट बाद सभी फ़ोन इंटरनेट चालू होने पर ऐप खोलते ही (या <b>🔄 सिंक</b> दबाने पर) नए टेस्ट खुद लोड कर लेंगे।';
+      $('btnSyncNow').textContent = state.syncBusy
+        ? (en ? '⏳ Syncing...' : '⏳ सिंक हो रहा है...')
+        : (en ? '🔄 Sync Now' : '🔄 अभी सिंक करें');
+      $('btnSyncNow').disabled = !!state.syncBusy;
+      $('btnExportCatalog').textContent = en ? '⬇ Download tests.json' : '⬇ tests.json डाउनलोड करें';
+      $('btnShareCatalog').textContent = en ? '📤 Share tests.json' : '📤 tests.json शेयर करें';
+    }
+    updateSyncBadgeUI();
+  }
+
+  function renderStats() {
+    $('stTotalTests').textContent = state.tests.length;
+    if (!state.history.length) {
+      $('stAvgScore').textContent = '0%';
+      $('stAccuracy').textContent = '0%';
+      $('stBestScore').textContent = '0%';
+      return;
+    }
+    var sumPct = 0, bestPct = 0, totCor = 0, totAtt = 0;
+    for (var i = 0; i < state.history.length; i++) {
+      var h = state.history[i];
+      var pct = h.maxScore > 0 ? Math.max(0, (h.score / h.maxScore) * 100) : 0;
+      sumPct += pct;
+      if (pct > bestPct) bestPct = pct;
+      totCor += h.correct || 0;
+      totAtt += (h.correct || 0) + (h.wrong || 0);
+    }
+    $('stAvgScore').textContent = Math.round(sumPct / state.history.length) + '%';
+    $('stAccuracy').textContent = (totAtt > 0 ? Math.round((totCor / totAtt) * 100) : 0) + '%';
+    $('stBestScore').textContent = Math.round(bestPct) + '%';
+  }
+
+  function renderFolderBar() {
+    var en = isEn();
+    var fullCnt = 0, chapCnt = 0, fullAtt = 0, chapAtt = 0;
+    var attemptedMap = {};
+    for (var k = 0; k < state.history.length; k++) attemptedMap[state.history[k].testId] = true;
+
+    for (var i = 0; i < state.tests.length; i++) {
+      var t = state.tests[i];
+      if (t.category === 'full') { fullCnt++; if (attemptedMap[t.id]) fullAtt++; }
+      else { chapCnt++; if (attemptedMap[t.id]) chapAtt++; }
+    }
+    $('fldFullSub').textContent = fullCnt + (en ? ' tests' : ' टेस्ट') + (fullAtt ? (' • ' + fullAtt + (en ? ' done' : ' दिया')) : '');
+    $('fldChapSub').textContent = chapCnt + (en ? ' tests' : ' टेस्ट') + (chapAtt ? (' • ' + chapAtt + (en ? ' done' : ' दिया')) : '');
+
+    $('fldFullBtn').className = 'folder-card' + (state.folder === 'full' ? ' active-full' : '');
+    $('fldChapBtn').className = 'folder-card' + (state.folder === 'chapter' ? ' active-chapter' : '');
+    $('fldAllBtn').className = 'flt-chip' + (state.folder === 'all' ? ' active' : '');
+
+    var bar = $('subjectChipsBar');
+    if (state.folder === 'full') {
+      bar.classList.add('hidden');
+      state.subjectFilter = 'all';
+      return;
+    }
+    var subjMap = {};
+    for (var j = 0; j < state.tests.length; j++) {
+      var tt = state.tests[j];
+      if (state.folder === 'chapter' && tt.category !== 'chapter') continue;
+      var sName = en ? (tt.subject_en || tt.subject_hi) : (tt.subject_hi || tt.subject_en);
+      if (sName) subjMap[sName] = (subjMap[sName] || 0) + 1;
+    }
+    var keys = Object.keys(subjMap);
+    if (keys.length <= 1) {
+      bar.classList.add('hidden');
+      state.subjectFilter = 'all';
+      return;
+    }
+    bar.classList.remove('hidden');
+    var html = '<button type="button" class="flt-chip ' + (state.subjectFilter === 'all' ? 'active' : '') + '" data-subj="all">' + (en ? 'All Subjects' : 'सभी विषय') + '</button>';
+    for (var s = 0; s < keys.length; s++) {
+      html += '<button type="button" class="flt-chip ' + (state.subjectFilter === keys[s] ? 'active' : '') + '" data-subj="' + esc(keys[s]) + '">' + esc(keys[s]) + ' (' + subjMap[keys[s]] + ')</button>';
+    }
+    bar.innerHTML = html;
+    var chips = bar.querySelectorAll('[data-subj]');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener('click', function () {
+        state.subjectFilter = this.getAttribute('data-subj');
+        renderFolderBar();
+        renderTests();
+      });
+    }
+  }
+
+  function renderTests() {
+    var wrap = $('testsList');
+    var en = isEn();
+    var qText = state.searchQ.trim().toLowerCase();
+
+    var filtered = [];
+    for (var i = 0; i < state.tests.length; i++) {
+      var t = state.tests[i];
+      if (state.folder !== 'all' && t.category !== state.folder) continue;
+      var sName = en ? (t.subject_en || t.subject_hi) : (t.subject_hi || t.subject_en);
+      if (state.subjectFilter !== 'all' && sName !== state.subjectFilter) continue;
+      if (qText) {
+        var hay = (t.title_hi + ' ' + t.title_en + ' ' + t.subject_hi + ' ' + t.subject_en).toLowerCase();
+        if (hay.indexOf(qText) === -1) continue;
+      }
+      filtered.push(t);
+    }
+
+    if (!filtered.length) {
+      if (state.folder === 'full') {
+        wrap.innerHTML = '<div class="empty-state">' +
+          '<div style="font-size:28px;margin-bottom:6px">📋</div>' +
+          '<div style="font-weight:800;font-size:15px;color:#f1f5f9;margin-bottom:4px">' + (en ? 'Full Tests folder is empty' : 'फुल टेस्ट फोल्डर अभी खाली है') + '</div>' +
+          '<p class="helper-note" style="max-width:440px;margin:0 auto 12px">' + (en ? 'Add 50, 75, 100 or 130+ question Full Mock Tests directly from your .html / .json files or manual form — no 5-question limit!' : 'यहाँ आप 50, 75, 100 या 130+ प्रश्नों वाले Full Mock Test सीधे अपनी .html / .json फ़ाइल या मैनुअल फ़ॉर्म से जोड़ सकते हैं (5 प्रश्न की कोई सीमा नहीं है)।') + '</p>' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">' +
+            '<button type="button" class="btn btn-purple btn-sm" id="empAddFullFile">📄 .html / .json फुल टेस्ट जोड़ें</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="empAddFullManual">✍️ मैनुअल फुल टेस्ट बनाएं</button>' +
+          '</div>' +
+        '</div>';
+        $('empAddFullFile').addEventListener('click', function () {
+          state.addTab = 'file'; switchAddSubtab('file'); switchTab('add');
+        });
+        $('empAddFullManual').addEventListener('click', function () {
+          state.manualCat = 'full'; syncManualCatUI(); state.addTab = 'manual'; switchAddSubtab('manual'); switchTab('add');
+        });
+      } else {
+        wrap.innerHTML = '<div class="empty-state">' + (en ? 'No matching tests found.' : 'कोई मिलता-जुलता टेस्ट नहीं मिला।') + '</div>';
+      }
+      return;
+    }
+
+    var html = '';
+    for (var f = 0; f < filtered.length; f++) {
+      var tt = filtered[f];
+      var title = en ? (tt.title_en || tt.title_hi) : (tt.title_hi || tt.title_en);
+      var sub = en ? (tt.subject_en || tt.subject_hi) : (tt.subject_hi || tt.subject_en);
+      var isFull = tt.category === 'full';
+      var attempts = 0, bestPct = -1;
+      for (var k = 0; k < state.history.length; k++) {
+        var h = state.history[k];
+        if (h.testId === tt.id) {
+          attempts++;
+          var p = h.maxScore > 0 ? Math.max(0, Math.round((h.score / h.maxScore) * 100)) : 0;
+          if (p > bestPct) bestPct = p;
+        }
+      }
+      html += '<article class="card">' +
+        '<div class="badges-row">' +
+          '<span class="chip-tag ' + (isFull ? 'chip-full' : 'chip-chapter') + '">' + (isFull ? (en ? '📋 Full Test' : '📋 फुल टेस्ट') : (en ? '📚 Chapter' : '📚 चैप्टर')) + '</span>' +
+          '<span class="chip-tag">' + esc(sub) + '</span>' +
+          (tt.fromSync ? '<span class="chip-tag chip-sync">' + (en ? '☁ Synced' : '☁ सिंक') + '</span>' : '') +
+        '</div>' +
+        '<div><h3 class="card-title">' + esc(title) + '</h3>' +
+          (attempts > 0 ? '<div class="card-sub">' + (en ? ('Attempted: ' + attempts + 'x • Best: ' + bestPct + '%') : ('दिया गया: ' + attempts + ' बार • बेस्ट: ' + bestPct + '%')) + '</div>' : '') +
+        '</div>' +
+        '<div class="meta-row">' +
+          '<span class="meta-chip">📝 ' + tt.questions.length + (en ? ' Qs' : ' प्रश्न') + '</span>' +
+          '<span class="meta-chip">⏱ ' + tt.duration + (en ? ' min' : ' मि.') + '</span>' +
+          '<span class="meta-chip">+' + tt.pos + ' / -' + tt.neg + '</span>' +
+        '</div>' +
+        '<div class="card-actions">' +
+          '<button type="button" class="btn btn-primary" style="flex:1" data-start="' + esc(tt.id) + '">' + (en ? 'Start →' : 'टेस्ट खोलें →') + '</button>' +
+          '<button type="button" class="btn btn-outline btn-icon" data-share="' + esc(tt.id) + '" title="Share / Export">📤</button>' +
+          '<button type="button" class="btn btn-outline btn-icon" data-edit="' + esc(tt.id) + '" title="Edit / Move Folder">✏️</button>' +
+          '<button type="button" class="btn btn-ghost-danger btn-icon" data-deltest="' + esc(tt.id) + '" title="Delete">🗑</button>' +
+        '</div>' +
+      '</article>';
+    }
+    wrap.innerHTML = html;
+
+    var startBtns = wrap.querySelectorAll('[data-start]');
+    for (var j = 0; j < startBtns.length; j++) {
+      startBtns[j].addEventListener('click', function () { openStartScreen(this.getAttribute('data-start')); });
+    }
+    var shareBtns = wrap.querySelectorAll('[data-share]');
+    for (var sh = 0; sh < shareBtns.length; sh++) {
+      shareBtns[sh].addEventListener('click', function () { openShareModal(this.getAttribute('data-share')); });
+    }
+    var editBtns = wrap.querySelectorAll('[data-edit]');
+    for (var ed = 0; ed < editBtns.length; ed++) {
+      editBtns[ed].addEventListener('click', function () {
+        var existing = findTest(this.getAttribute('data-edit'));
+        if (existing) openTestMetaModal('edit', existing);
+      });
+    }
+    var delBtns = wrap.querySelectorAll('[data-deltest]');
+    for (var d = 0; d < delBtns.length; d++) {
+      delBtns[d].addEventListener('click', function () {
+        var tid = this.getAttribute('data-deltest');
+        openModal(
+          en ? 'Delete Test?' : 'टेस्ट हटाएं?',
+          en ? 'Are you sure you want to remove this test from Hub?' : 'क्या आप इस टेस्ट को Hub से हटाना चाहते हैं?',
+          en ? 'Delete' : 'हटाएं',
+          en ? 'Cancel' : 'रद्द करें',
+          'btn-danger',
+          function () {
+            var delObj = findTest(tid);
+            if ((tid === 'rrb_alp_pct_50q' || tid.indexOf('def_') === 0 || (delObj && delObj.fromSync)) && state.removedDefaults.indexOf(tid) === -1) {
+              state.removedDefaults.push(tid);
+            }
+            state.tests = state.tests.filter(function (x) { return x.id !== tid; });
+            saveData();
+            renderHub();
+            toast(en ? 'Test deleted' : 'टेस्ट हटाया गया');
+          }
+        );
+      });
+    }
+  }
+
+  function syncManualCatUI() {
+    $('mCatFullBtn').className = 'cat-pill-btn' + (state.manualCat === 'full' ? ' active-full' : '');
+    $('mCatChapBtn').className = 'cat-pill-btn' + (state.manualCat === 'chapter' ? ' active-chapter' : '');
+  }
+
+  function renderDraftQs() {
+    var box = $('draftQList');
+    var en = isEn();
+    $('draftCntBadge').textContent = state.draftQs.length + (en ? ' Qs' : ' प्रश्न');
+    if (!state.draftQs.length) {
+      box.innerHTML = '<div class="helper-note">' + (en ? '0 questions added yet. Add 5, 50, 75, 100 or more!' : 'अभी 0 प्रश्न जुड़े हैं। आप 5, 50, 75, 100 या उससे ज़्यादा प्रश्न जोड़ सकते हैं!') + '</div>';
+      return;
+    }
+    var html = '<div style="font-weight:700;font-size:12px;margin-bottom:6px">' + (en ? 'Added Questions (' + state.draftQs.length + '):' : 'जोड़े गए प्रश्न (' + state.draftQs.length + '):') + '</div>';
+    for (var i = 0; i < state.draftQs.length; i++) {
+      var q = state.draftQs[i];
+      html += '<div class="q-draft-item">' +
+        '<span><b>Q' + (i + 1) + '.</b> ' + esc((en ? q.q_en : q.q_hi).slice(0, 65)) + ' <small style="color:#4ade80">[' + OPT_LETTERS[q.a] + ']</small></span>' +
+        '<button type="button" class="btn btn-ghost-danger btn-sm" data-rmq="' + i + '">✕</button>' +
+      '</div>';
+    }
+    box.innerHTML = html;
+    var rm = box.querySelectorAll('[data-rmq]');
+    for (var r = 0; r < rm.length; r++) {
+      rm[r].addEventListener('click', function () {
+        state.draftQs.splice(Number(this.getAttribute('data-rmq')), 1);
+        renderDraftQs();
+      });
+    }
+  }
+
+  function renderHistory() {
+    var wrap = $('historyList');
+    var en = isEn();
+    if (!state.history.length) {
+      wrap.innerHTML = '<div class="empty-state">' + (en ? 'No test attempts saved yet. Complete a mock test to see your scorecard here!' : 'अभी तक कोई स्कोर सेव नहीं हुआ है। कोई मॉक टेस्ट पूरा करें, स्कोरकार्ड यहाँ दिखेगा।') + '</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < state.history.length; i++) {
+      var h = state.history[i];
+      var pct = h.maxScore > 0 ? Math.max(0, Math.round((h.score / h.maxScore) * 100)) : 0;
+      var tTitle = en ? (h.title_en || h.title_hi) : (h.title_hi || h.title_en);
+      html += '<div class="hist-item">' +
+        '<div>' +
+          '<div style="font-weight:800;font-size:14px">' + esc(tTitle) + '</div>' +
+          '<div class="helper-note">' + esc(h.dateText) + ' • ' + (h.mode === 'practice' ? (en ? 'Practice' : 'अभ्यास') : (en ? 'Exam' : 'परीक्षा')) + ' • ' + (en ? 'Time: ' : 'समय: ') + fmtTime(h.timeTaken || 0) + '</div>' +
+          '<div class="meta-row" style="margin-top:6px">' +
+            '<span class="meta-chip" style="color:#60a5fa">' + fmtNum(h.score) + ' / ' + fmtNum(h.maxScore) + ' (' + pct + '%)</span>' +
+            '<span class="meta-chip" style="color:#4ade80">✔ ' + h.correct + '</span>' +
+            '<span class="meta-chip" style="color:#f87171">✘ ' + h.wrong + '</span>' +
+            '<span class="meta-chip">— ' + h.skipped + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px">' +
+          (h.snapshot ? '<button type="button" class="btn btn-primary btn-sm" data-viewres="' + i + '">' + (en ? 'Review' : 'समीक्षा') + '</button>' : '') +
+          '<button type="button" class="btn btn-ghost-danger btn-sm" data-delres="' + i + '">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }
+    wrap.innerHTML = html;
+
+    var vBtns = wrap.querySelectorAll('[data-viewres]');
+    for (var v = 0; v < vBtns.length; v++) {
+      vBtns[v].addEventListener('click', function () {
+        state.lastResult = state.history[Number(this.getAttribute('data-viewres'))];
+        state.reviewFilter = 'all';
+        renderScorecard();
+        showView('scoreView');
+      });
+    }
+    var dBtns = wrap.querySelectorAll('[data-delres]');
+    for (var d = 0; d < dBtns.length; d++) {
+      dBtns[d].addEventListener('click', function () {
+        state.history.splice(Number(this.getAttribute('data-delres')), 1);
+        saveData();
+        renderHub();
+      });
+    }
+  }
+
+  function switchTab(tabName) {
+    state.tab = tabName;
+    var tabs = ['tests', 'add', 'history', 'backup'];
+    var panes = { tests: 'paneTests', add: 'paneAdd', history: 'paneHistory', backup: 'paneBackup' };
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tabName);
+    }
+    for (var j = 0; j < tabs.length; j++) {
+      $(panes[tabs[j]]).classList.toggle('hidden', tabs[j] !== tabName);
+    }
+  }
+
+  function switchAddSubtab(t) {
+    state.addTab = t;
+    var subTabBtns = document.querySelectorAll('.subtab-btn');
+    for (var k = 0; k < subTabBtns.length; k++) {
+      subTabBtns[k].classList.toggle('active', subTabBtns[k].getAttribute('data-addtab') === t);
+    }
+    $('addFilePane').classList.toggle('hidden', t !== 'file');
+    $('addPastePane').classList.toggle('hidden', t !== 'paste');
+    $('addManualPane').classList.toggle('hidden', t !== 'manual');
+  }
+
+  function renderHub() {
+    document.body.classList.toggle('light-exam', state.lightExam);
+    applyLangLabels();
+    renderStats();
+    renderFolderBar();
+    renderTests();
+    syncManualCatUI();
+    renderDraftQs();
+    renderHistory();
+    switchTab(state.tab);
+    switchAddSubtab(state.addTab);
+  }
+
+  /* ---------- Start Screen ---------- */
+  function findTest(id) {
+    for (var i = 0; i < state.tests.length; i++) {
+      if (state.tests[i].id === id) return state.tests[i];
+    }
+    return null;
+  }
+
+  function openStartScreen(testId) {
+    var t = findTest(testId);
+    if (!t) return;
+    state.selectedTestId = testId;
+    var en = isEn();
+    var isFull = t.category === 'full';
+    $('stFolderBadge').textContent = isFull ? (en ? '📋 Full Test' : '📋 फुल टेस्ट') : (en ? '📚 Chapter Test' : '📚 चैप्टर टेस्ट');
+    $('stFolderBadge').className = 'chip-tag ' + (isFull ? 'chip-full' : 'chip-chapter');
+    $('stSubjectBadge').textContent = en ? (t.subject_en || t.subject_hi) : (t.subject_hi || t.subject_en);
+    $('stTitle').textContent = en ? (t.title_en || t.title_hi) : (t.title_hi || t.title_en);
+    $('stInfoQ').textContent = t.questions.length;
+    $('stInfoTime').textContent = t.duration + (en ? 'm' : ' मि.');
+    $('stInfoMark').textContent = '+' + t.pos + ' / -' + t.neg;
+    applyLangLabels();
+    showView('startView');
+  }
+
+  /* ---------- CBT Exam Session (Synced Question + Option Shuffle) ---------- */
+  function shuffleIndices(n) {
+    var arr = [];
+    for (var i = 0; i < n; i++) arr.push(i);
+    for (var j = n - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp;
+    }
+    return arr;
+  }
+
+  function cloneAndShuffleQuestions(origQs, shufQ, shufOpt) {
+    var out = [];
+    for (var i = 0; i < origQs.length; i++) {
+      var q = origQs[i];
+      var perm = shufOpt ? shuffleIndices(4) : [0, 1, 2, 3];
+      var oHi = [], oEn = [];
+      for (var p = 0; p < 4; p++) {
+        oHi.push(q.o_hi[perm[p]]);
+        oEn.push(q.o_en[perm[p]]);
+      }
+      var newA = perm.indexOf(q.a);
+      if (newA === -1) newA = q.a;
+      out.push({
+        q_hi: q.q_hi,
+        q_en: q.q_en,
+        o_hi: oHi,
+        o_en: oEn,
+        a: newA,
+        e_hi: q.e_hi,
+        e_en: q.e_en
+      });
+    }
+    if (shufQ) {
+      var qOrder = shuffleIndices(out.length);
+      var reordered = [];
+      for (var r = 0; r < qOrder.length; r++) reordered.push(out[qOrder[r]]);
+      return reordered;
+    }
+    return out;
+  }
+
+  function startSession(testId, mode, shufQ, shufOpt) {
+    var t = findTest(testId);
+    if (!t) return;
+    var qs = cloneAndShuffleQuestions(t.questions, shufQ, shufOpt);
+    var statuses = [];
+    var answers = [];
+    for (var i = 0; i < qs.length; i++) {
+      statuses.push(i === 0 ? 'na' : 'nv');
+      answers.push(null);
+    }
+    state.session = {
+      testId: t.id,
+      title_hi: t.title_hi,
+      title_en: t.title_en,
+      mode: mode,
+      pos: t.pos,
+      neg: t.neg,
+      totalSec: Math.round(t.duration * 60),
+      leftSec: Math.round(t.duration * 60),
+      paused: false,
+      idx: 0,
+      qs: qs,
+      answers: answers,
+      statuses: statuses
+    };
+    startTimer();
+    renderPlayerChrome();
+    renderQuestion();
+    renderPalette();
+    showView('playerView');
+  }
+
+  function stopTimer() {
+    if (state.timerHandle) {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    updateTimerDisplay();
+    state.timerHandle = setInterval(function () {
+      var s = state.session;
+      if (!s || s.paused) return;
+      s.leftSec--;
+      updateTimerDisplay();
+      if (s.leftSec <= 0) {
+        stopTimer();
+        toast(isEn() ? "Time's up! Auto-submitting..." : 'समय समाप्त! टेस्ट अपने आप सबमिट हो रहा है...');
+        submitSession();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    var s = state.session;
+    if (!s) return;
+    var el = $('plTimer');
+    el.textContent = fmtTime(s.leftSec);
+    el.classList.toggle('low', s.leftSec <= 60);
+    $('plPauseBtn').textContent = s.paused ? '▶' : '⏸';
+  }
+
+  function renderPlayerChrome() {
+    var s = state.session;
+    if (!s) return;
+    var en = isEn();
+    $('plTestTitle').textContent = en ? (s.title_en || s.title_hi) : (s.title_hi || s.title_en);
+    $('plLangBtn').textContent = en ? 'हि' : 'EN';
+    $('plThemeBtn').textContent = state.lightExam ? '🌙' : '☀';
+    $('plPrevBtn').textContent = en ? 'Prev' : 'पिछला';
+    $('plRevBtn').textContent = en ? 'Mark & Next' : 'रिव्यू & अगला';
+    $('plClrBtn').textContent = en ? 'Clear' : 'हटाएं';
+    $('lblPalTitle').textContent = en ? 'Question Palette' : 'प्रश्न पैलेट';
+    $('lgNvTxt').textContent = en ? 'Not Visited' : 'देखा नहीं';
+    $('lgNaTxt').textContent = en ? 'Not Answered' : 'उत्तर नहीं';
+    $('lgAnsTxt').textContent = en ? 'Answered' : 'उत्तरित';
+    $('lgMrTxt').textContent = en ? 'Review' : 'रिव्यू';
+    $('lgAmrTxt').textContent = en ? 'Answered & Review' : 'उत्तरित और रिव्यू';
+    $('plSubmitBtn').textContent = en ? 'Submit Test' : 'टेस्ट सबमिट करें';
+    $('plExitBtn').textContent = en ? 'Exit Test' : 'बाहर निकलें';
+  }
+
+  function renderQuestion() {
+    var s = state.session;
+    if (!s) return;
+    var q = s.qs[s.idx];
+    var en = isEn();
+    $('plQNum').textContent = (en ? 'Question ' : 'प्रश्न ') + (s.idx + 1) + ' / ' + s.qs.length;
+    $('plMarkPos').textContent = '+' + s.pos;
+    $('plMarkNeg').textContent = '-' + s.neg;
+    $('plQText').textContent = en ? (q.q_en || q.q_hi) : (q.q_hi || q.q_en);
+
+    var opts = en ? (q.o_en && q.o_en.length ? q.o_en : q.o_hi) : (q.o_hi || q.o_en);
+    var ua = s.answers[s.idx];
+    var wrap = $('plOptions');
+    wrap.innerHTML = '';
+
+    for (var i = 0; i < 4; i++) {
+      (function (oi) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-card';
+        if (s.mode === 'practice' && ua !== null) {
+          if (oi === q.a) btn.classList.add('correct');
+          else if (oi === ua && ua !== q.a) btn.classList.add('wrong');
+        } else if (ua === oi) {
+          btn.classList.add('selected');
+        }
+        btn.innerHTML = '<span class="opt-key">' + OPT_LETTERS[oi] + '</span><span>' + esc(opts[oi] || '') + '</span>';
+        btn.addEventListener('click', function () {
+          s.answers[s.idx] = oi;
+          s.statuses[s.idx] = (s.statuses[s.idx] === 'mr' || s.statuses[s.idx] === 'amr') ? 'amr' : 'ans';
+          renderQuestion();
+          renderPalette();
+        });
+        wrap.appendChild(btn);
+      })(i);
+    }
+
+    var expBox = $('plPracticeExp');
+    if (s.mode === 'practice' && ua !== null) {
+      var isOk = ua === q.a;
+      var expText = en ? (q.e_en || q.e_hi) : (q.e_hi || q.e_en);
+      expBox.className = 'exp-box' + (isOk ? '' : ' is-wrong');
+      expBox.innerHTML = '<div class="exp-head">' +
+        (isOk ? (en ? 'Correct!' : 'सही उत्तर!') : (en ? 'Wrong! Correct Answer: ' : 'गलत! सही उत्तर: ') + OPT_LETTERS[q.a]) +
+        '</div><div>' + esc(expText || (en ? 'No explanation provided.' : 'व्याख्या उपलब्ध नहीं है।')) + '</div>';
+      expBox.classList.remove('hidden');
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    $('plPrevBtn').disabled = s.idx === 0;
+    var isLast = s.idx === s.qs.length - 1;
+    $('plNextBtn').textContent = isLast ? (en ? 'Submit' : 'सबमिट') : (en ? 'Save & Next' : 'सेव & अगला');
+    $('plNextBtn').className = 'pf-btn ' + (isLast ? 'pf-sub' : 'pf-next');
+    $('plQScroll').scrollTop = 0;
+  }
+
+  function renderPalette() {
+    var s = state.session;
+    if (!s) return;
+    var grid = $('plPalGrid');
+    grid.innerHTML = '';
+    var cNv = 0, cNa = 0, cAns = 0, cMr = 0, cAmr = 0;
+    for (var i = 0; i < s.statuses.length; i++) {
+      (function (qi) {
+        var st = s.statuses[qi];
+        if (st === 'nv') cNv++;
+        else if (st === 'na') cNa++;
+        else if (st === 'ans') cAns++;
+        else if (st === 'mr') cMr++;
+        else if (st === 'amr') cAmr++;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'p-num ' + (st !== 'nv' ? st : '') + (qi === s.idx ? ' current' : '');
+        b.textContent = qi + 1;
+        b.addEventListener('click', function () {
+          s.idx = qi;
+          if (s.statuses[qi] === 'nv') s.statuses[qi] = 'na';
+          renderQuestion();
+          renderPalette();
+          toggleDrawer(false);
+        });
+        grid.appendChild(b);
+      })(i);
+    }
+    $('lgNv').textContent = cNv;
+    $('lgNa').textContent = cNa;
+    $('lgAns').textContent = cAns;
+    $('lgMr').textContent = cMr;
+    $('lgAmr').textContent = cAmr;
+    $('plPalBadge').textContent = (cAns + cAmr) + '/' + s.qs.length;
+  }
+
+  function toggleDrawer(open) {
+    $('plPalettePane').classList.toggle('open', !!open);
+    $('plBackdrop').classList.toggle('open', !!open);
+  }
+
+  function askSubmit() {
+    var s = state.session;
+    if (!s) return;
+    var en = isEn();
+    var cAns = 0, cMr = 0, cNa = 0, cNv = 0;
+    for (var i = 0; i < s.statuses.length; i++) {
+      var st = s.statuses[i];
+      if (st === 'ans' || st === 'amr') cAns++;
+      if (st === 'mr' || st === 'amr') cMr++;
+      if (st === 'na') cNa++;
+      if (st === 'nv') cNv++;
+    }
+    var body = '<div class="sum-grid">' +
+      '<div class="sum-cell"><span>' + (en ? 'Answered' : 'उत्तरित') + '</span><span style="color:#4ade80">' + cAns + '</span></div>' +
+      '<div class="sum-cell"><span>' + (en ? 'Not Answered' : 'उत्तर नहीं') + '</span><span style="color:#f87171">' + cNa + '</span></div>' +
+      '<div class="sum-cell"><span>' + (en ? 'Marked Review' : 'रिव्यू') + '</span><span style="color:#c084fc">' + cMr + '</span></div>' +
+      '<div class="sum-cell"><span>' + (en ? 'Not Visited' : 'देखा नहीं') + '</span><span style="color:#94a3b8">' + cNv + '</span></div>' +
+    '</div><p class="helper-note" style="margin:10px 0 0">' + (en ? 'Submit test and view your scorecard?' : 'क्या आप टेस्ट सबमिट करके स्कोरकार्ड देखना चाहते हैं?') + '</p>';
+    openModal(
+      en ? 'Submit Test?' : 'टेस्ट सबमिट करें?',
+      body,
+      en ? 'Yes, Submit' : 'हाँ, सबमिट करें',
+      en ? 'Continue Test' : 'टेस्ट जारी रखें',
+      'btn-success',
+      submitSession
+    );
+  }
+
+  function submitSession() {
+    var s = state.session;
+    if (!s) return;
+    stopTimer();
+    toggleDrawer(false);
+    var correct = 0, wrong = 0, skipped = 0;
+    for (var i = 0; i < s.qs.length; i++) {
+      if (s.answers[i] === null) skipped++;
+      else if (s.answers[i] === s.qs[i].a) correct++;
+      else wrong++;
+    }
+    var score = Math.round((correct * s.pos - wrong * s.neg) * 100) / 100;
+    var maxScore = Math.round((s.qs.length * s.pos) * 100) / 100;
+    var d = new Date();
+    var dateText = d.toLocaleDateString('hi-IN') + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+    var result = {
+      id: 'res_' + Date.now(),
+      testId: s.testId,
+      title_hi: s.title_hi,
+      title_en: s.title_en,
+      mode: s.mode,
+      pos: s.pos,
+      neg: s.neg,
+      correct: correct,
+      wrong: wrong,
+      skipped: skipped,
+      score: score,
+      maxScore: maxScore,
+      timeTaken: Math.max(0, s.totalSec - s.leftSec),
+      dateText: dateText,
+      snapshot: { qs: s.qs, answers: s.answers }
+    };
+    state.history.unshift(result);
+    if (state.history.length > 60) state.history = state.history.slice(0, 60);
+    state.lastResult = result;
+    state.session = null;
+    state.reviewFilter = 'all';
+    saveData();
+    renderScorecard();
+    showView('scoreView');
+  }
+
+  /* ---------- Scorecard ---------- */
+  function renderScorecard() {
+    var r = state.lastResult;
+    if (!r) { renderHub(); showView('hubView'); return; }
+    var en = isEn();
+    $('scTestTitle').textContent = en ? (r.title_en || r.title_hi) : (r.title_hi || r.title_en);
+    $('scMainScore').textContent = fmtNum(r.score) + ' / ' + fmtNum(r.maxScore);
+    var pct = r.maxScore > 0 ? Math.max(0, Math.round((r.score / r.maxScore) * 100)) : 0;
+    var att = r.correct + r.wrong;
+    var acc = att > 0 ? Math.round((r.correct / att) * 100) : 0;
+    $('scSubLine').textContent = pct + '% • ' + (en ? 'Time: ' : 'समय: ') + fmtTime(r.timeTaken || 0) + ' • ' + (r.mode === 'practice' ? (en ? 'Practice Mode' : 'अभ्यास मोड') : (en ? 'Exam Mode' : 'परीक्षा मोड'));
+    $('scAcc').textContent = acc + '%';
+    $('scCor').textContent = r.correct;
+    $('scWrg').textContent = r.wrong;
+    $('scSkp').textContent = r.skipped;
+
+    $('scLblAcc').textContent = en ? 'Accuracy' : 'सटीकता';
+    $('scLblCor').textContent = en ? 'Correct' : 'सही';
+    $('scLblWrg').textContent = en ? 'Wrong' : 'गलत';
+    $('scLblSkp').textContent = en ? 'Skipped' : 'छोड़े गए';
+    $('scLangBtn').textContent = en ? 'English / हिन्दी' : 'हिन्दी / EN';
+    $('scRetryBtn').textContent = en ? 'Re-attempt' : 'पुनः प्रयास';
+    $('scHistBtn').textContent = en ? 'Score History' : 'स्कोर इतिहास';
+    $('scHomeBtn').textContent = en ? 'Home' : 'होम पर जाएं';
+    $('fltAll').textContent = en ? 'All' : 'सभी';
+    $('fltCor').textContent = en ? 'Correct' : 'सही';
+    $('fltWrg').textContent = en ? 'Wrong' : 'गलत';
+    $('fltSkp').textContent = en ? 'Skipped' : 'छोड़े गए';
+
+    var fBtns = $('scFilterBar').querySelectorAll('button');
+    for (var fb = 0; fb < fBtns.length; fb++) {
+      var act = fBtns[fb].getAttribute('data-flt') === state.reviewFilter;
+      fBtns[fb].className = 'btn btn-sm ' + (act ? 'btn-primary' : 'btn-outline');
+    }
+
+    var wrap = $('scReviewList');
+    if (!r.snapshot || !r.snapshot.qs) {
+      wrap.innerHTML = '<div class="empty-state">' + (en ? 'Question review not stored for this older attempt.' : 'इस पुराने प्रयास के प्रश्नों का विवरण उपलब्ध नहीं है।') + '</div>';
+      return;
+    }
+    var qs = r.snapshot.qs;
+    var ans = r.snapshot.answers;
+    var html = '';
+    var shown = 0;
+    for (var i = 0; i < qs.length; i++) {
+      var q = qs[i];
+      var ua = ans[i];
+      var st = ua === null ? 'skipped' : (ua === q.a ? 'correct' : 'wrong');
+      if (state.reviewFilter !== 'all' && state.reviewFilter !== st) continue;
+      shown++;
+      var opts = en ? (q.o_en || q.o_hi) : (q.o_hi || q.o_en);
+      var badge = st === 'correct'
+        ? '<span style="color:#4ade80;font-weight:800">' + (en ? '✔ Correct (+' + r.pos + ')' : '✔ सही (+' + r.pos + ')') + '</span>'
+        : (st === 'wrong'
+          ? '<span style="color:#f87171;font-weight:800">' + (en ? '✘ Wrong (-' + r.neg + ')' : '✘ गलत (-' + r.neg + ')') + '</span>'
+          : '<span style="color:#fbbf24;font-weight:800">' + (en ? '— Skipped (0)' : '— छोड़ा गया (0)') + '</span>');
+
+      var optsHtml = '';
+      for (var o = 0; o < 4; o++) {
+        var cls = 'rev-opt';
+        var mark = '';
+        if (o === q.a) { cls += ' ok'; mark = ' ✔'; }
+        else if (o === ua && ua !== q.a) { cls += ' bad'; mark = ' ✘'; }
+        optsHtml += '<div class="' + cls + '"><b>' + OPT_LETTERS[o] + '.</b> ' + esc(opts[o] || '') + mark + '</div>';
+      }
+      var expTxt = en ? (q.e_en || q.e_hi) : (q.e_hi || q.e_en);
+      html += '<div class="review-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px">' +
+          '<b>' + (en ? 'Q' : 'प्रश्न ') + (i + 1) + '</b>' + badge +
+        '</div>' +
+        '<div style="font-weight:700;margin-bottom:6px">' + esc(en ? (q.q_en || q.q_hi) : (q.q_hi || q.q_en)) + '</div>' +
+        optsHtml +
+        (expTxt ? '<div class="helper-note" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:#cbd5e1"><b>' + (en ? 'Explanation: ' : 'व्याख्या: ') + '</b>' + esc(expTxt) + '</div>' : '') +
+      '</div>';
+    }
+    wrap.innerHTML = shown ? html : '<div class="empty-state">' + (en ? 'No questions in this filter.' : 'इस फ़िल्टर में कोई प्रश्न नहीं है।') + '</div>';
+  }
+
+  /* ---------- Event Wiring ---------- */
+  function toggleGlobalLang() {
+    state.lang = isEn() ? 'hi' : 'en';
+    saveData();
+    if (!$('hubView').classList.contains('hidden')) renderHub();
+    if (!$('startView').classList.contains('hidden') && state.selectedTestId) openStartScreen(state.selectedTestId);
+    if (!$('playerView').classList.contains('hidden')) { renderPlayerChrome(); renderQuestion(); renderPalette(); }
+    if (!$('scoreView').classList.contains('hidden')) renderScorecard();
+  }
+
+  $('hubLangBtn').addEventListener('click', toggleGlobalLang);
+  $('startLangBtn').addEventListener('click', toggleGlobalLang);
+  $('plLangBtn').addEventListener('click', toggleGlobalLang);
+  $('scLangBtn').addEventListener('click', toggleGlobalLang);
+
+  var hubTabBtns = document.querySelectorAll('.tab-btn');
+  for (var tb = 0; tb < hubTabBtns.length; tb++) {
+    hubTabBtns[tb].addEventListener('click', function () {
+      switchTab(this.getAttribute('data-tab'));
+    });
+  }
+
+  $('fldFullBtn').addEventListener('click', function () {
+    state.folder = 'full'; state.subjectFilter = 'all'; renderFolderBar(); renderTests();
+  });
+  $('fldChapBtn').addEventListener('click', function () {
+    state.folder = 'chapter'; state.subjectFilter = 'all'; renderFolderBar(); renderTests();
+  });
+  $('fldAllBtn').addEventListener('click', function () {
+    state.folder = 'all'; state.subjectFilter = 'all'; renderFolderBar(); renderTests();
+  });
+  $('testSearch').addEventListener('input', function () {
+    state.searchQ = this.value || ''; renderTests();
+  });
+  $('quickAddTestBtn').addEventListener('click', function () {
+    state.addTab = 'file'; switchAddSubtab('file'); switchTab('add');
+  });
+
+  var subTabBtns = document.querySelectorAll('.subtab-btn');
+  for (var sb = 0; sb < subTabBtns.length; sb++) {
+    subTabBtns[sb].addEventListener('click', function () {
+      switchAddSubtab(this.getAttribute('data-addtab'));
+    });
+  }
+
+  $('testFileInput').addEventListener('change', function () {
+    var files = this.files;
+    if (!files || !files.length) return;
+    if (files.length === 1) {
+      var f = files[0];
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        processImportedContent(String(ev.target.result || ''), f.name, false);
+        $('testFileInput').value = '';
+      };
+      reader.readAsText(f, 'UTF-8');
+    } else {
+      var done = 0, totalAdded = 0, totalFiles = files.length;
+      for (var i = 0; i < files.length; i++) {
+        (function (file) {
+          var r = new FileReader();
+          r.onload = function (ev) {
+            totalAdded += processImportedContent(String(ev.target.result || ''), file.name, true);
+            done++;
+            if (done === totalFiles) {
+              $('testFileInput').value = '';
+              state.tab = 'tests';
+              state.folder = 'all';
+              renderHub();
+              toast(isEn() ? (totalAdded + ' test(s) imported!') : (totalAdded + ' टेस्ट जुड़ गए!'));
+            }
+          };
+          r.readAsText(file, 'UTF-8');
+        })(files[i]);
+      }
+    }
+  });
+
+  $('btnLoadSample').addEventListener('click', function () {
+    var sample = {
+      title_hi: 'RRB ALP फुल मॉक — सैंपल',
+      title_en: 'RRB ALP Full Mock — Sample',
+      category: 'full',
+      subject_hi: 'फुल मॉक',
+      subject_en: 'Full Mock',
+      duration: 5,
+      pos: 1,
+      neg: 0.33,
+      questions: [
+        {
+          q_hi: 'विद्युत धारा (Electric Current) का SI मात्रक क्या है?',
+          q_en: 'What is the SI unit of electric current?',
+          o_hi: ['वोल्ट', 'एम्पियर', 'ओम', 'वाट'],
+          o_en: ['Volt', 'Ampere', 'Ohm', 'Watt'],
+          a: 1,
+          e_hi: 'विद्युत धारा का SI मात्रक एम्पियर (A) है।',
+          e_en: 'The SI unit of electric current is Ampere (A).'
+        },
+        {
+          q_hi: 'मनुष्य के शरीर की सबसे बड़ी ग्रंथि कौन-सी है?',
+          q_en: 'Which is the largest gland in the human body?',
+          o_hi: ['अग्न्याशय', 'थाइरॉइड', 'यकृत (Liver)', 'पीयूष ग्रंथि'],
+          o_en: ['Pancreas', 'Thyroid', 'Liver', 'Pituitary'],
+          a: 2,
+          e_hi: 'यकृत (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है।',
+          e_en: 'Liver is the largest gland in the human body.'
+        }
+      ]
+    };
+    $('jsonInput').value = JSON.stringify(sample, null, 2);
+  });
+  $('btnClearJson').addEventListener('click', function () { $('jsonInput').value = ''; });
+  $('btnAddJson').addEventListener('click', function () {
+    var raw = $('jsonInput').value.trim();
+    if (!raw) { toast(isEn() ? 'Please paste HTML or JSON code first.' : 'पहले HTML या JSON कोड पेस्ट करें।'); return; }
+    if (processImportedContent(raw, 'pasted_test', false) > 0) $('jsonInput').value = '';
+  });
+
+  $('mCatFullBtn').addEventListener('click', function () { state.manualCat = 'full'; syncManualCatUI(); });
+  $('mCatChapBtn').addEventListener('click', function () { state.manualCat = 'chapter'; syncManualCatUI(); });
+
+  var presetBtns = document.querySelectorAll('[data-preset]');
+  for (var pb = 0; pb < presetBtns.length; pb++) {
+    presetBtns[pb].addEventListener('click', function () {
+      var val = this.getAttribute('data-preset');
+      if (val === 'fixed60') { $('mDuration').value = 60; return; }
+      if (val === 'fixed90') { $('mDuration').value = 90; return; }
+      var qCnt = state.draftQs.length;
+      if (!qCnt) { toast(isEn() ? 'Add questions first to auto-calc timer.' : 'टाइमर निकालने के लिए पहले कुछ प्रश्न जोड़ें।'); return; }
+      $('mDuration').value = Math.max(1, Math.round(qCnt * Number(val)));
+    });
+  }
+
+  $('btnAddDraftQ').addEventListener('click', function () {
+    var en = isEn();
+    var qHi = $('mQHi').value.trim();
+    var qEn = $('mQEn').value.trim() || qHi;
+    var o0 = $('mOpt0').value.trim();
+    var o1 = $('mOpt1').value.trim();
+    var o2 = $('mOpt2').value.trim();
+    var o3 = $('mOpt3').value.trim();
+    if (!qHi || !o0 || !o1 || !o2 || !o3) {
+      toast(en ? 'Fill question and all 4 options.' : 'प्रश्न और चारों विकल्प भरें।');
+      return;
+    }
+    state.draftQs.push({
+      q_hi: qHi,
+      q_en: qEn,
+      o_hi: [o0, o1, o2, o3],
+      o_en: [o0, o1, o2, o3],
+      a: Number($('mAns').value) || 0,
+      e_hi: $('mExp').value.trim(),
+      e_en: $('mExp').value.trim()
+    });
+    $('mQHi').value = ''; $('mQEn').value = '';
+    $('mOpt0').value = ''; $('mOpt1').value = ''; $('mOpt2').value = ''; $('mOpt3').value = '';
+    $('mExp').value = '';
+    renderDraftQs();
+    toast(en ? ('Question #' + state.draftQs.length + ' added!') : ('प्रश्न #' + state.draftQs.length + ' जुड़ गया!'));
+  });
+
+  $('btnSaveManualTest').addEventListener('click', function () {
+    var en = isEn();
+    if (!state.draftQs.length) {
+      toast(en ? 'Add at least 1 question first.' : 'पहले कम से कम 1 प्रश्न जोड़ें।');
+      return;
+    }
+    var tHi = $('mTitleHi').value.trim() || $('mTitleEn').value.trim() || ('कस्टम टेस्ट ' + (state.tests.length + 1));
+    var tEn = $('mTitleEn').value.trim() || tHi;
+    var subj = $('mSubject').value.trim() || (state.manualCat === 'full' ? 'फुल मॉक' : 'कस्टम');
+    var nt = normalizeTest({
+      category: state.manualCat,
+      subject_hi: subj,
+      subject_en: subj,
+      title_hi: tHi,
+      title_en: tEn,
+      duration: Number($('mDuration').value) || state.draftQs.length,
+      pos: Number($('mPos').value) || 1,
+      neg: Number($('mNeg').value) >= 0 ? Number($('mNeg').value) : 0.33,
+      questions: state.draftQs.slice()
+    });
+    if (nt) {
+      state.tests.unshift(nt);
+      state.draftQs = [];
+      $('mTitleHi').value = ''; $('mTitleEn').value = ''; $('mSubject').value = '';
+      saveData();
+      state.tab = 'tests';
+      state.folder = nt.category;
+      state.subjectFilter = 'all';
+      renderHub();
+      toast(en ? 'Custom test saved!' : 'कस्टम टेस्ट सेव हो गया!');
+    }
+  });
+
+  function buildBackupJson() {
+    return JSON.stringify({
+      app: 'GAURAV CBT Mock Hub',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      tests: state.tests,
+      history: state.history
+    }, null, 2);
+  }
+
+  $('btnExportFile').addEventListener('click', function () {
+    try {
+      downloadJsonFile(buildBackupJson(), 'cbt_mock_hub_backup_' + new Date().toISOString().slice(0, 10) + '.json');
+      toast(isEn() ? 'Backup file downloaded!' : 'बैकअप फ़ाइल डाउनलोड हो गई!');
+    } catch (e) {
+      $('backupText').value = buildBackupJson();
+      toast(isEn() ? 'Download blocked — copy code from Layer 3 box.' : 'डाउनलोड ब्लॉक हुआ — लेयर 3 बॉक्स से कोड कॉपी कर लें।');
+    }
+  });
+
+  $('btnShareBackup').addEventListener('click', function () {
+    shareJsonNative(
+      buildBackupJson(),
+      'cbt_mock_hub_backup_' + new Date().toISOString().slice(0, 10) + '.json',
+      'CBT Mock Hub Full Backup'
+    );
+  });
+
+  $('backupFileInput').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        var obj = JSON.parse(String(ev.target.result || ''));
+        if (obj && Array.isArray(obj.tests)) promptBackupMode(obj);
+        else toast(isEn() ? 'Invalid backup file!' : 'बैकअप फ़ाइल सही नहीं है!');
+      } catch (e) {
+        toast(isEn() ? 'Invalid JSON backup file!' : 'बैकअप फ़ाइल का फ़ॉर्मैट गलत है!');
+      }
+      $('backupFileInput').value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  });
+
+  $('btnGenBackupText').addEventListener('click', function () {
+    $('backupText').value = buildBackupJson();
+    toast(isEn() ? 'Backup code generated!' : 'बैकअप कोड तैयार है!');
+  });
+  $('btnCopyBackupText').addEventListener('click', function () {
+    var val = $('backupText').value.trim();
+    if (!val) { val = buildBackupJson(); $('backupText').value = val; }
+    copyTextSmart(val, $('backupText'));
+  });
+  $('btnMergeBackupText').addEventListener('click', function () {
+    var raw = $('backupText').value.trim();
+    if (!raw) { toast(isEn() ? 'Paste backup code first.' : 'पहले बैकअप कोड पेस्ट करें।'); return; }
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && Array.isArray(obj.tests)) mergeBackupData(obj);
+      else toast(isEn() ? 'Invalid backup format!' : 'गलत बैकअप कोड!');
+    } catch (e) { toast(isEn() ? 'Invalid JSON!' : 'गलत JSON कोड!'); }
+  });
+  $('btnRestoreBackupText').addEventListener('click', function () {
+    var raw = $('backupText').value.trim();
+    if (!raw) { toast(isEn() ? 'Paste backup code first.' : 'पहले बैकअप कोड पेस्ट करें।'); return; }
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && Array.isArray(obj.tests)) replaceBackupData(obj);
+      else toast(isEn() ? 'Invalid backup format!' : 'गलत बैकअप कोड!');
+    } catch (e) { toast(isEn() ? 'Invalid JSON!' : 'गलत JSON कोड!'); }
+  });
+  $('btnResetAll').addEventListener('click', function () {
+    var en = isEn();
+    openModal(
+      en ? 'Reset All Data?' : 'सारा डेटा रीसेट करें?',
+      en ? 'All custom tests and score history will be erased. Default 4 tests will load back and tests.json will re-sync when online.' : 'आपके सभी कस्टम टेस्ट और स्कोर इतिहास हट जाएंगे, डिफ़ॉल्ट 4 टेस्ट वापस आ जाएंगे और ऑनलाइन होने पर tests.json फिर सिंक होगा।',
+      en ? 'Reset' : 'रीसेट करें',
+      en ? 'Cancel' : 'रद्द करें',
+      'btn-danger',
+      function () {
+        state.removedDefaults = [];
+        state.lastSyncAt = '';
+        state.lastSyncNote = '';
+        state.tests = getDefaultTests();
+        state.history = [];
+        state.folder = 'all';
+        state.subjectFilter = 'all';
+        saveData();
+        renderHub();
+        toast(en ? 'Reset complete!' : 'डिफ़ॉल्ट डेटा वापस आ गया!');
+        if (location.protocol === 'https:' || location.protocol === 'http:') syncRemoteTests(false);
+      }
+    );
+  });
+
+  $('btnBackFromStart').addEventListener('click', function () { renderHub(); showView('hubView'); });
+  $('modeExamBtn').addEventListener('click', function () {
+    state.startMode = 'exam';
+    $('modeExamBtn').classList.add('active');
+    $('modePracBtn').classList.remove('active');
+  });
+  $('modePracBtn').addEventListener('click', function () {
+    state.startMode = 'practice';
+    $('modePracBtn').classList.add('active');
+    $('modeExamBtn').classList.remove('active');
+  });
+  $('btnBeginTest').addEventListener('click', function () {
+    if (!state.selectedTestId) return;
+    startSession(state.selectedTestId, state.startMode, $('chkShuffleQ').checked, $('chkShuffleOpt').checked);
+  });
+
+  $('plPauseBtn').addEventListener('click', function () {
+    if (!state.session) return;
+    state.session.paused = !state.session.paused;
+    updateTimerDisplay();
+    toast(state.session.paused ? (isEn() ? 'Timer paused' : 'टाइमर रोका गया') : (isEn() ? 'Timer resumed' : 'टाइमर चालू'));
+  });
+  $('plThemeBtn').addEventListener('click', function () {
+    state.lightExam = !state.lightExam;
+    document.body.classList.toggle('light-exam', state.lightExam);
+    saveData();
+    renderPlayerChrome();
+  });
+  $('plPalBtn').addEventListener('click', function () { toggleDrawer(true); });
+  $('plPalClose').addEventListener('click', function () { toggleDrawer(false); });
+  $('plBackdrop').addEventListener('click', function () { toggleDrawer(false); });
+
+  $('plPrevBtn').addEventListener('click', function () {
+    var s = state.session;
+    if (!s || s.idx <= 0) return;
+    s.idx--;
+    if (s.statuses[s.idx] === 'nv') s.statuses[s.idx] = 'na';
+    renderQuestion(); renderPalette();
+  });
+  $('plRevBtn').addEventListener('click', function () {
+    var s = state.session;
+    if (!s) return;
+    var hasAns = s.answers[s.idx] !== null;
+    s.statuses[s.idx] = hasAns ? 'amr' : 'mr';
+    if (s.idx < s.qs.length - 1) {
+      s.idx++;
+      if (s.statuses[s.idx] === 'nv') s.statuses[s.idx] = 'na';
+    } else {
+      toast(isEn() ? 'Marked for review!' : 'रिव्यू के लिए मार्क हो गया!');
+    }
+    renderQuestion(); renderPalette();
+  });
+  $('plClrBtn').addEventListener('click', function () {
+    var s = state.session;
+    if (!s) return;
+    s.answers[s.idx] = null;
+    if (s.statuses[s.idx] === 'amr') s.statuses[s.idx] = 'mr';
+    else if (s.statuses[s.idx] === 'ans') s.statuses[s.idx] = 'na';
+    renderQuestion(); renderPalette();
+  });
+  $('plNextBtn').addEventListener('click', function () {
+    var s = state.session;
+    if (!s) return;
+    if (s.answers[s.idx] !== null && s.statuses[s.idx] === 'na') s.statuses[s.idx] = 'ans';
+    if (s.idx === s.qs.length - 1) {
+      askSubmit();
+      return;
+    }
+    s.idx++;
+    if (s.statuses[s.idx] === 'nv') s.statuses[s.idx] = 'na';
+    renderQuestion(); renderPalette();
+  });
+  $('plSubmitBtn').addEventListener('click', function () { toggleDrawer(false); askSubmit(); });
+  $('plExitBtn').addEventListener('click', function () {
+    var en = isEn();
+    toggleDrawer(false);
+    openModal(
+      en ? 'Exit Test?' : 'टेस्ट से बाहर निकलें?',
+      en ? 'Your current progress in this test will not be saved.' : 'इस टेस्ट की मौजूदा प्रगति सेव नहीं होगी।',
+      en ? 'Exit' : 'बाहर निकलें',
+      en ? 'Stay' : 'यहीं रहें',
+      'btn-danger',
+      function () {
+        stopTimer();
+        state.session = null;
+        renderHub();
+        showView('hubView');
+      }
+    );
+  });
+
+  $('scRetryBtn').addEventListener('click', function () {
+    if (state.lastResult && findTest(state.lastResult.testId)) openStartScreen(state.lastResult.testId);
+    else { renderHub(); showView('hubView'); }
+  });
+  $('scHistBtn').addEventListener('click', function () {
+    state.tab = 'history'; renderHub(); showView('hubView');
+  });
+  $('scHomeBtn').addEventListener('click', function () {
+    state.tab = 'tests'; renderHub(); showView('hubView');
+  });
+  var scFilters = $('scFilterBar').querySelectorAll('button');
+  for (var sf = 0; sf < scFilters.length; sf++) {
+    scFilters[sf].addEventListener('click', function () {
+      state.reviewFilter = this.getAttribute('data-flt');
+      renderScorecard();
+    });
+  }
+
+  /* ---------- GitHub Auto-Sync Engine (tests.json) ---------- */
+  function cleanTestForExport(t, bumpRev) {
+    var qsClean = [];
+    for (var i = 0; i < t.questions.length; i++) {
+      var q = t.questions[i];
+      qsClean.push({
+        q_hi: String(q.q_hi || ''),
+        q_en: String(q.q_en || q.q_hi || ''),
+        o_hi: (q.o_hi || []).slice(0, 4).map(String),
+        o_en: (q.o_en || q.o_hi || []).slice(0, 4).map(String),
+        a: Number(q.a) || 0,
+        e_hi: String(q.e_hi || ''),
+        e_en: String(q.e_en || q.e_hi || '')
+      });
+    }
+    var out = {
+      id: t.id,
+      builtin: !!t.builtin,
+      category: (t.category === 'full' || t.category === 'chapter') ? t.category : detectCategory(t),
+      subject_hi: String(t.subject_hi || ''),
+      subject_en: String(t.subject_en || ''),
+      title_hi: String(t.title_hi || ''),
+      title_en: String(t.title_en || ''),
+      duration: Number(t.duration) || Math.max(1, qsClean.length),
+      pos: Number(t.pos) || 1,
+      neg: t.neg !== undefined ? Number(t.neg) : 0.33,
+      questions: qsClean
+    };
+    if (bumpRev) {
+      out.rev = Math.max(Number(t.rev) || 0, Math.floor(Date.now() / 1000));
+    } else if (t.rev) {
+      out.rev = Number(t.rev);
+    }
+    return out;
+  }
+
+  function computeTestHash(t) {
+    var parts = [
+      t.category || 'chapter',
+      t.subject_hi || '',
+      t.subject_en || '',
+      t.title_hi || '',
+      t.title_en || '',
+      String(t.duration || 0),
+      String(t.pos || 1),
+      String(t.neg !== undefined ? t.neg : 0.33),
+      JSON.stringify(t.questions || [])
+    ];
+    var s = parts.join('|');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  function buildCatalogJson() {
+    var cleanTests = [];
+    for (var i = 0; i < state.tests.length; i++) {
+      cleanTests.push(cleanTestForExport(state.tests[i], true));
+    }
+    return JSON.stringify({
+      catalog: true,
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      files: [],
+      tests: cleanTests
+    }, null, 2);
+  }
+
+  function updateSyncBadgeUI() {
+    var pill = $('syncBadge');
+    var stBox = $('ghSyncStatus');
+    var en = isEn();
+    var canHttp = (location.protocol === 'https:' || location.protocol === 'http:');
+
+    if (pill) {
+      if (!canHttp) {
+        pill.className = 'sync-pill hidden';
+      } else if (state.syncBusy) {
+        pill.className = 'sync-pill';
+        pill.textContent = en ? '↻ Syncing...' : '↻ सिंक हो रहा है...';
+      } else if (state.syncState === 'err') {
+        pill.className = 'sync-pill err';
+        pill.textContent = en ? '☁ Offline' : '☁ ऑफ़लाइन';
+      } else if (state.lastSyncAt) {
+        pill.className = 'sync-pill ok';
+        pill.textContent = en ? '☁ Synced' : '☁ सिंक है';
+      } else {
+        pill.className = 'sync-pill hidden';
+      }
+    }
+
+    if (stBox) {
+      if (!canHttp) {
+        stBox.textContent = en
+          ? 'ℹ️ Auto-sync works on your live GitHub Pages HTTPS link (disabled when opened as a local file).'
+          : 'ℹ️ ऑटो-सिंक आपके लाइव GitHub Pages लिंक (https://gauravghopla-ai.github.io/cbt-moc-hub/) पर काम करता है। लोकल फ़ाइल में यह बंद रहता है।';
+      } else if (state.syncBusy) {
+        stBox.textContent = en ? '⏳ Checking GitHub tests.json...' : '⏳ GitHub से tests.json जांचा जा रहा है...';
+      } else if (state.lastSyncAt) {
+        var note = state.lastSyncNote ? (' • ' + state.lastSyncNote) : '';
+        stBox.textContent = (en ? '✅ Last Sync: ' : '✅ पिछला सिंक: ') + state.lastSyncAt + note;
+      } else if (state.syncState === 'err') {
+        stBox.textContent = en
+          ? '⚠ Offline or tests.json not uploaded yet. Local tests remain safe.'
+          : '⚠ अभी ऑफ़लाइन हैं या GitHub पर tests.json अभी नहीं मिला। लोकल टेस्ट सुरक्षित हैं।';
+      } else {
+        stBox.textContent = en
+          ? 'Ready to auto-sync from GitHub tests.json when online.'
+          : 'इंटरनेट चालू होने पर GitHub के tests.json से अपने आप सिंक होने के लिए तैयार।';
+      }
+    }
+  }
+
+  function isSafeRelativeOrSameOrigin(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
+    var u = rawUrl.trim();
+    if (!u || /^javascript:/i.test(u) || /^data:/i.test(u)) return false;
+    try {
+      var parsed = new URL(u, window.location.href);
+      return parsed.origin === window.location.origin;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fetchTextNoCache(relUrl) {
+    var sep = relUrl.indexOf('?') === -1 ? '?' : '&';
+    var url = relUrl + sep + 'ts=' + Date.now();
+    return fetch(url, { cache: 'no-store' }).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.text();
+    });
+  }
+
+  function mergeRemoteTests(rawList) {
+    var added = 0, updated = 0, skippedDeleted = 0;
+    var toPrepend = [];
+    var seenRemote = {};
+
+    for (var i = 0; i < rawList.length; i++) {
+      var nt = normalizeTest(rawList[i], state.tests.length + 1 + i);
+      if (!nt) continue;
+      if (seenRemote[nt.id]) continue;
+      seenRemote[nt.id] = true;
+
+      if (state.removedDefaults.indexOf(nt.id) !== -1) {
+        skippedDeleted++;
+        continue;
+      }
+      var rHash = computeTestHash(nt);
+      var local = findTest(nt.id);
+
+      if (!local) {
+        nt.fromSync = true;
+        nt.lastRemoteHash = rHash;
+        nt.userEdited = false;
+        toPrepend.push(nt);
+        added++;
+      } else {
+        var lHash = computeTestHash(local);
+        if (lHash === rHash) {
+          if (!local.lastRemoteHash) local.lastRemoteHash = rHash;
+          continue;
+        }
+        var shouldUpdate = !local.userEdited && (
+          local.fromSync ||
+          (nt.rev && (!local.rev || nt.rev > local.rev)) ||
+          (local.lastRemoteHash && local.lastRemoteHash !== rHash)
+        );
+        if (shouldUpdate) {
+          local.category = nt.category;
+          local.subject_hi = nt.subject_hi;
+          local.subject_en = nt.subject_en;
+          local.title_hi = nt.title_hi;
+          local.title_en = nt.title_en;
+          local.duration = nt.duration;
+          local.pos = nt.pos;
+          local.neg = nt.neg;
+          local.questions = nt.questions;
+          local.rev = nt.rev || local.rev || 0;
+          local.fromSync = true;
+          local.lastRemoteHash = rHash;
+          updated++;
+        }
+      }
+    }
+
+    for (var k = toPrepend.length - 1; k >= 0; k--) {
+      state.tests.unshift(toPrepend[k]);
+    }
+    return { added: added, updated: updated, skippedDeleted: skippedDeleted };
+  }
+
+  function syncRemoteTests(manual) {
+    var en = isEn();
+    if (state.syncBusy) return;
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') {
+      if (manual) toast(en ? 'Auto-sync works on live GitHub Pages link (https://).' : 'ऑटो-सिंक लाइव GitHub Pages लिंक पर काम करता है।');
+      updateSyncBadgeUI();
+      return;
+    }
+    if (typeof fetch !== 'function') return;
+
+    state.syncBusy = true;
+    state.syncState = 'busy';
+    applyLangLabels();
+
+    var allRemote = [];
+    var fileErrors = 0;
+
+    fetchTextNoCache('./tests.json').then(function (txt) {
+      var trimmed = String(txt || '').trim();
+      if (!trimmed) throw new Error('Empty tests.json');
+      var catalog = JSON.parse(trimmed);
+      var extFiles = [];
+
+      if (Array.isArray(catalog)) {
+        allRemote = allRemote.concat(catalog);
+      } else if (catalog && typeof catalog === 'object') {
+        if (Array.isArray(catalog.tests)) allRemote = allRemote.concat(catalog.tests);
+        if (Array.isArray(catalog.files)) extFiles = catalog.files;
+      }
+
+      var fileChain = Promise.resolve();
+      for (var fi = 0; fi < extFiles.length; fi++) {
+        (function (rawName) {
+          if (!isSafeRelativeOrSameOrigin(rawName)) return;
+          var cleanName = String(rawName).trim();
+          var targetPath = /^https?:\/\//i.test(cleanName) ? cleanName : ('./' + cleanName.replace(/^\.?\//, ''));
+          fileChain = fileChain.then(function () {
+            return fetchTextNoCache(targetPath).then(function (body) {
+              if (/\.html?$/i.test(cleanName)) {
+                var parsedHtml = extractTestFromHTML(body, cleanName);
+                if (parsedHtml) allRemote.push(parsedHtml);
+              } else {
+                var parsedJson = JSON.parse(body);
+                if (Array.isArray(parsedJson)) allRemote = allRemote.concat(parsedJson);
+                else if (parsedJson && Array.isArray(parsedJson.tests)) allRemote = allRemote.concat(parsedJson.tests);
+                else if (parsedJson && typeof parsedJson === 'object') allRemote.push(parsedJson);
+              }
+            }).catch(function () {
+              fileErrors++;
+            });
+          });
+        })(extFiles[fi]);
+      }
+
+      return fileChain;
+    }).then(function () {
+      var res = mergeRemoteTests(allRemote);
+      var now = new Date();
+      state.lastSyncAt = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' (' + now.toLocaleDateString('hi-IN') + ')';
+      state.syncState = 'ok';
+      state.syncBusy = false;
+
+      if (res.added > 0 || res.updated > 0) {
+        state.lastSyncNote = en
+          ? ('+' + res.added + ' new' + (res.updated ? (', ' + res.updated + ' updated') : ''))
+          : ('+' + res.added + ' नए' + (res.updated ? (', ' + res.updated + ' अपडेट') : ''));
+        saveData();
+        if (!state.session && !$('hubView').classList.contains('hidden')) {
+          renderHub();
+        } else {
+          updateSyncBadgeUI();
+        }
+        toast(en
+          ? ('Synced! +' + res.added + ' new, ' + res.updated + ' updated.')
+          : ('सिंक पूरा! +' + res.added + ' नए टेस्ट' + (res.updated ? (', ' + res.updated + ' अपडेट') : '') + ' जुड़े।'));
+      } else {
+        state.lastSyncNote = fileErrors > 0
+          ? (en ? ('Up to date (' + fileErrors + ' file missing)') : ('अप टू डेट (' + fileErrors + ' फ़ाइल नहीं मिली)'))
+          : (en ? 'Already up to date' : 'सभी टेस्ट ताज़ा हैं');
+        saveData();
+        applyLangLabels();
+        if (manual) {
+          toast(en
+            ? (fileErrors > 0 ? ('Up to date (' + fileErrors + ' file failed).') : 'Already up to date!')
+            : (fileErrors > 0 ? ('अप टू डेट (' + fileErrors + ' फ़ाइल लोड नहीं हुई)।') : 'सब पहले से अप टू डेट है!'));
+        }
+      }
+    }).catch(function () {
+      state.syncBusy = false;
+      state.syncState = 'err';
+      applyLangLabels();
+      if (manual) {
+        toast(en
+          ? 'Could not reach tests.json (offline or not uploaded on GitHub yet).'
+          : 'tests.json नहीं मिला (इंटरनेट बंद है या अभी GitHub पर अपलोड नहीं हुआ)।');
+      }
+    });
+  }
+
+  $('hubSyncBtn').addEventListener('click', function () { syncRemoteTests(true); });
+  $('btnSyncNow').addEventListener('click', function () { syncRemoteTests(true); });
+  $('btnExportCatalog').addEventListener('click', function () {
+    try {
+      downloadJsonFile(buildCatalogJson(), 'tests.json');
+      toast(isEn()
+        ? 'tests.json downloaded! Upload it to GitHub repo.'
+        : 'tests.json डाउनलोड हो गया! इसे GitHub repo में अपलोड कर दें।');
+    } catch (e) {
+      $('backupText').value = buildCatalogJson();
+      toast(isEn() ? 'Download blocked — copy from Layer 3 box.' : 'डाउनलोड ब्लॉक हुआ — लेयर 3 बॉक्स से कॉपी करें।');
+    }
+  });
+  $('btnShareCatalog').addEventListener('click', function () {
+    shareJsonNative(buildCatalogJson(), 'tests.json', 'CBT Mock Hub tests.json');
+  });
+
+  window.addEventListener('online', function () {
+    syncRemoteTests(false);
+  });
+
+  loadData();
+  renderHub();
+  showView('hubView');
+
+  /* Register Service Worker for Install & Offline launch on HTTPS */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
+    });
+  }
+
+  /* Auto-sync new tests from GitHub tests.json (non-blocking) */
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    setTimeout(function () { syncRemoteTests(false); }, 350);
+  }
+})();
+</script>
+</body>
+</html>
