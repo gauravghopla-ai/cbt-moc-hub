@@ -21,6 +21,8 @@
       --teal-dark:#008ca6;
       --accent:#0284c7;
       --danger:#ef4444;
+      --warn:#f59e0b;
+      --ok:#10b981;
       --text:#0f172a;
       --muted:#64748b;
       --shadow:0 4px 14px rgba(15,23,42,.06);
@@ -139,22 +141,29 @@
       transition:.15s ease;
     }
     .tcard:hover{border-color:var(--teal);transform:translateY(-2px)}
-    .tcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .tcard-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
     .pill{
       font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;
       background:rgba(0,168,198,.12);color:var(--teal-dark);
     }
     [data-theme="dark"] .pill{color:#22d3ee}
     .pill.sub{background:var(--card2);color:var(--muted)}
+    .pill.paid{background:rgba(245,158,11,.15);color:#b45309}
+    [data-theme="dark"] .pill.paid{color:#fbbf24}
+    .pill.free{background:rgba(16,185,129,.15);color:#047857}
+    [data-theme="dark"] .pill.free{color:#34d399}
     .t-title{font-weight:700;font-size:15px;line-height:1.4;margin:8px 0 4px}
     .t-meta{font-size:12px;color:var(--muted)}
     .prog-bar{height:5px;border-radius:999px;background:var(--card2);overflow:hidden;margin-top:8px}
     .prog-fill{height:100%;width:100%;background:var(--teal);border-radius:999px}
+    .prog-fill.paid{background:var(--warn)}
     .go-btn{
       width:100%;padding:9px 12px;border-radius:8px;border:0;cursor:pointer;
       background:var(--teal);color:#fff;font-weight:700;font-size:13px;
     }
     .go-btn:hover{background:var(--teal-dark)}
+    .go-btn.pay{background:#d97706}
+    .go-btn.pay:hover{background:#b45309}
     .del-btn{
       padding:9px 11px;border-radius:8px;border:1px solid #fecaca;
       background:#fef2f2;color:#b91c1c;font-weight:700;font-size:12px;cursor:pointer;
@@ -162,40 +171,65 @@
     [data-theme="dark"] .del-btn{background:#3b161b;border-color:#7f1d1d;color:#fca5a5}
     .btn-row{display:flex;gap:8px;align-items:center}
 
-    /* Upload Panel */
+    /* Upload & Settings Panels */
     .card-box{
       background:var(--card);border:1px solid var(--line);border-radius:12px;
-      padding:18px;box-shadow:var(--shadow);max-width:540px;
+      padding:18px;box-shadow:var(--shadow);max-width:600px;margin-bottom:16px;
     }
+    label.fl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:-4px}
     input,select{
       width:100%;padding:10px 12px;border-radius:8px;
       border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;
     }
     .hidden{display:none!important}
     .sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90}
+    .link-btn{
+      background:none;border:0;color:var(--teal);font-size:12px;font-weight:700;
+      cursor:pointer;padding:0;text-decoration:underline;
+    }
+    .code-row{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      background:var(--card2);border:1px solid var(--line);border-radius:10px;
+      padding:10px 12px;flex-wrap:wrap;
+    }
 
     /* Full Screen Exam Player */
     #panelPlayer{
       position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100vh;
     }
-    .player-top{
-      display:none !important;
-    }
+    .player-top{display:none !important}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #playerFrame{flex:1;width:100%;height:100vh;border:0;background:#fff}
 
-    /* PIN Modal */
-    #pinModal{
+    /* Modals */
+    .modal-overlay{
       display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
       align-items:center;justify-content:center;z-index:999999;padding:16px;
     }
     .modal-box{
       background:var(--card);border:1px solid var(--line);border-radius:14px;
-      padding:20px;width:100%;max-width:340px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.45);
+      padding:20px;width:100%;max-width:360px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.45);
+      max-height:92vh;overflow-y:auto;
     }
+    .qr-wrap{
+      background:#fff;padding:10px;border-radius:12px;display:inline-flex;
+      border:1px solid var(--line);margin:8px auto;
+    }
+    .qr-wrap img{width:190px;height:190px;object-fit:contain;display:block}
+    .upi-row{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      background:var(--card2);padding:8px 10px;border-radius:8px;font-size:13px;font-weight:700;
+      margin:8px 0;word-break:break-all;
+    }
+    .wa-btn{
+      width:100%;padding:9px 12px;border-radius:8px;border:0;cursor:pointer;
+      background:#16a34a;color:#fff;font-weight:700;font-size:13px;display:flex;
+      align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-bottom:10px;
+    }
+    .wa-btn:hover{background:#15803d}
 
     /* Mobile Responsive */
     @media (max-width: 820px){
@@ -235,10 +269,22 @@
   <div class="sb-item" id="navChap" onclick="setCat('Chapter Test');toggleSidebar(false)">
     <span>📚 चैप्टर टेस्ट</span><span class="sb-cnt" id="cntChap">0</span>
   </div>
+  <div class="sb-item" id="navFree" onclick="setCat('Free');toggleSidebar(false)">
+    <span>🟢 फ्री टेस्ट</span><span class="sb-cnt" id="cntFree">0</span>
+  </div>
+  <div class="sb-item" id="navPaid" onclick="setCat('Paid');toggleSidebar(false)">
+    <span>🔒 पेड टेस्ट</span><span class="sb-cnt" id="cntPaid">0</span>
+  </div>
 
   <div class="sb-sec">Admin</div>
   <div class="sb-item hidden" data-admin-only onclick="showPanel('add');toggleSidebar(false)">
     <span>➕ HTML Test जोड़ें</span>
+  </div>
+  <div class="sb-item hidden" data-admin-only onclick="showPanel('codes');toggleSidebar(false)">
+    <span>🔑 Access Codes</span>
+  </div>
+  <div class="sb-item hidden" data-admin-only onclick="showPanel('payset');toggleSidebar(false)">
+    <span>💳 Payment & PIN Settings</span>
   </div>
   <div class="sb-item hidden" data-admin-only onclick="exportTestsJson();toggleSidebar(false)">
     <span>⬇ tests.json डाउनलोड</span>
@@ -295,7 +341,6 @@
     <div id="panelTests">
       <div class="sec-head">
         <h2 class="sec-title" id="secHeading">Your Test Series</h2>
-        <select id="subjFilterMob" style="width:auto;min-width:140px;padding:7px 10px;display:none" onchange="syncSubjFromMob()"></select>
       </div>
       <div id="testList" class="grid"></div>
     </div>
@@ -311,10 +356,100 @@
         </select>
         <input id="tSubj" placeholder="Subject (e.g. Math, Reasoning, BSED / Fitter, Welder)" />
         <input id="tMeta" placeholder="Info (optional, e.g. 130 Qs • 120 min • +1/-0.33)" />
+
+        <label class="fl">Test Type (Free / Paid)</label>
+        <select id="tAccess" onchange="togglePaidFields()">
+          <option value="free">🟢 Free (Sabke liye open)</option>
+          <option value="paid">🔒 Paid (UPI QR + Unlock Code)</option>
+        </select>
+
+        <div id="paidFields" class="hidden" style="display:grid;gap:10px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--line)">
+          <input id="tPrice" type="number" min="1" placeholder="Price in ₹ (e.g. 49)" />
+          <input id="tCode" placeholder="Master Unlock Code (Optional, e.g. GAURAV49)" />
+          <div style="font-size:11.5px;color:var(--muted)">
+            Personal multi-device code (1 phone + 1 laptop) banane ke liye sidebar mein <b>🔑 Access Codes</b> use karein.
+          </div>
+        </div>
+
+        <label class="fl">HTML Mock File</label>
         <input type="file" id="tFile" accept=".html,text/html" />
         <div class="btn-row" style="margin-top:4px">
           <button class="go-btn" id="saveTestBtn" style="width:auto;padding:9px 18px" onclick="saveHtmlTest()">Save & Cloud Sync</button>
           <button class="top-btn" onclick="showPanel('tests')">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unique Access Codes Manager (Admin Only) -->
+    <div id="panelCodes" class="hidden">
+      <div class="sec-head"><h2 class="sec-title">🔑 Access Codes Generator (Multi-Device)</h2></div>
+      <div class="card-box" style="display:grid;gap:10px">
+        <div style="font-size:12px;color:var(--muted)">
+          Har buyer ko ek <b>Unique Code</b> dein. Jab buyer pehli baar apna <b>Mobile Number</b> + Code dalega, to wo code uske number se lock ho jayega. Wahi buyer <b>phone aur laptop dono</b> par usi number + code se login kar sakega.
+        </div>
+
+        <label class="fl">Kis Test ke liye Code banana hai?</label>
+        <select id="codeTestSelect"></select>
+
+        <label class="fl">Buyer ka Naam (Optional — yaad rakhne ke liye)</label>
+        <input id="codeBuyerName" placeholder="e.g. Rahul Kumar" />
+
+        <label class="fl">Allowed Devices (Default: 2 = 1 Phone + 1 Laptop)</label>
+        <select id="codeMaxDev">
+          <option value="1">1 Device</option>
+          <option value="2" selected>2 Devices (Phone + Laptop)</option>
+          <option value="3">3 Devices</option>
+        </select>
+
+        <div class="btn-row" style="margin-top:4px">
+          <button class="go-btn" id="genCodeBtn" style="width:auto;padding:9px 18px" onclick="generateAccessCode()">+ Generate Unique Code</button>
+          <button class="top-btn" onclick="showPanel('tests')">Back</button>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2 class="sec-title">Active Access Codes</h2></div>
+      <div class="card-box" id="codesListBox" style="display:grid;gap:8px">
+        <div style="color:var(--muted);font-size:13px">Abhi koi access code nahi bana hai.</div>
+      </div>
+    </div>
+
+    <!-- Payment & PIN Settings Panel (Admin Only) -->
+    <div id="panelPaySet" class="hidden">
+      <div class="sec-head"><h2 class="sec-title">💳 Payment Settings (UPI QR)</h2></div>
+      <div class="card-box" style="display:grid;gap:10px">
+        <label class="fl">Aapka UPI ID (PhonePe / GPay / Paytm)</label>
+        <input id="setUpiId" placeholder="e.g. gaurav@ybl" />
+
+        <label class="fl">WhatsApp Number (Country code 91 ke saath)</label>
+        <input id="setWaNum" placeholder="e.g. 919876543210" />
+
+        <label class="fl">Payee Name (QR par dikhne wala naam)</label>
+        <input id="setPayeeName" placeholder="e.g. GAURAV KUMAR" />
+
+        <label class="fl">Custom QR Image (Optional — khaali chhodne par UPI ID se auto QR banega)</label>
+        <input type="file" id="setQrFile" accept="image/*" />
+        <div id="qrPreviewWrap" class="hidden" style="text-align:center">
+          <div class="qr-wrap"><img id="qrPreviewImg" src="" alt="QR Preview" /></div>
+          <div><button class="del-btn" style="padding:5px 10px" onclick="clearCustomQr()">Remove Custom QR</button></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:6px">
+          <button class="go-btn" id="savePayBtn" style="width:auto;padding:9px 18px" onclick="savePaySettings()">Save Payment Settings</button>
+          <button class="top-btn" onclick="showPanel('tests')">Back</button>
+        </div>
+      </div>
+
+      <!-- Change / Reset Admin PIN Card -->
+      <div class="sec-head" style="margin-top:20px"><h2 class="sec-title">🔐 Admin PIN Change / Reset</h2></div>
+      <div class="card-box" style="display:grid;gap:10px">
+        <label class="fl">Naya Admin PIN (4 se 6 digits)</label>
+        <input id="newAdminPin" type="password" inputmode="numeric" maxlength="6" placeholder="e.g. 1234" />
+
+        <label class="fl">Recovery Key (PIN bhoolne par reset karne ke liye)</label>
+        <input id="newRecoveryKey" placeholder="Default: GAURAV" />
+
+        <div class="btn-row" style="margin-top:4px">
+          <button class="go-btn" id="savePinBtn" style="width:auto;padding:9px 18px" onclick="updateAdminPinFromSettings()">Update PIN</button>
         </div>
       </div>
     </div>
@@ -335,15 +470,78 @@
 </div>
 
 <!-- PIN Modal -->
-<div id="pinModal">
+<div id="pinModal" class="modal-overlay">
   <div class="modal-box">
-    <div style="font-weight:700;font-size:16px;margin-bottom:6px">एडमिन PIN दर्ज करें</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">टेस्ट जोड़ने या हटाने के लिए PIN डालें।</div>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
-      style="text-align:center;font-size:20px;letter-spacing:8px" onkeydown="if(event.key==='Enter')verifyPin()" />
-    <div class="btn-row" style="justify-content:flex-end;margin-top:14px">
-      <button class="top-btn" onclick="closePinModal()">रद्द करें</button>
-      <button class="top-btn primary" onclick="verifyPin()">अनलॉक करें</button>
+    <div id="pinLoginView">
+      <div style="font-weight:700;font-size:16px;margin-bottom:6px">एडमिन PIN दर्ज करें</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">टेस्ट जोड़ने, पेमेंट सेटिंग्स या हटाने के लिए PIN डालें।</div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+        style="text-align:center;font-size:20px;letter-spacing:8px" onkeydown="if(event.key==='Enter')verifyPin()" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <button class="link-btn" onclick="switchPinView('reset')">PIN bhool gaye? Reset</button>
+        <div class="btn-row">
+          <button class="top-btn" onclick="closePinModal()">रद्द करें</button>
+          <button class="top-btn primary" onclick="verifyPin()">अनलॉक</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pinResetView" class="hidden">
+      <div style="font-weight:700;font-size:16px;margin-bottom:6px">🔄 Admin PIN Reset Karein</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Recovery Key (default: <b>GAURAV</b>) ya backup code <b>2003</b> daal kar naya PIN set karein.</div>
+      <div style="display:grid;gap:8px">
+        <input id="resetKeyInput" placeholder="Recovery Key (e.g. GAURAV)" />
+        <input id="resetNewPin" type="password" inputmode="numeric" maxlength="6" placeholder="Naya PIN (4-6 digits)"
+          onkeydown="if(event.key==='Enter')confirmResetPin()" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <button class="link-btn" onclick="switchPinView('login')">← Back to PIN</button>
+        <div class="btn-row">
+          <button class="top-btn" onclick="closePinModal()">Cancel</button>
+          <button class="top-btn primary" onclick="confirmResetPin()">Reset & Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment & Unlock Modal -->
+<div id="payModal" class="modal-overlay">
+  <div class="modal-box" style="text-align:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <div style="font-weight:800;font-size:16px;text-align:left">🔒 Paid Test Unlock</div>
+      <button class="top-btn" style="padding:4px 8px" onclick="closePayModal()">✕</button>
+    </div>
+    <div id="payTestTitle" style="font-size:13.5px;font-weight:700;margin-bottom:4px"></div>
+    <div id="payAmountBadge" class="pill paid" style="font-size:13px;padding:4px 12px;display:inline-block;margin-bottom:8px"></div>
+
+    <div class="qr-wrap">
+      <img id="payQrImg" src="" alt="UPI QR Code" />
+    </div>
+    <div style="font-size:11.5px;color:var(--muted)">PhonePe, GPay, Paytm se scan karke pay karein</div>
+
+    <div class="upi-row">
+      <span id="payUpiText">UPI ID not set</span>
+      <button class="top-btn" style="padding:4px 8px;font-size:11px" onclick="copyUpi()">Copy</button>
+    </div>
+
+    <a id="payWaLink" class="wa-btn" href="#" target="_blank" rel="noopener">
+      💬 Payment Screenshot Bhejein (WhatsApp)
+    </a>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px;text-align:left">
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px">Already paid? Apna Mobile No. & Code dalein:</div>
+      <div style="display:grid;gap:8px">
+        <input id="buyerMobileInput" type="tel" maxlength="10" placeholder="10-digit Mobile Number" />
+        <div class="btn-row">
+          <input id="unlockCodeInput" placeholder="Unlock Code" style="text-transform:uppercase;letter-spacing:1px"
+            onkeydown="if(event.key==='Enter')verifyUnlockCode()" />
+          <button class="go-btn" id="unlockVerifyBtn" style="width:auto;padding:10px 14px;white-space:nowrap" onclick="verifyUnlockCode()">Unlock</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted)">
+          Doosre device (laptop/phone) par bhi yahi Mobile Number aur Code daal kar test khol sakte hain.
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -351,7 +549,7 @@
 <!-- Firebase Cloud Sync SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAoLhmoz_l9avVx16dtJ0Cq93rDysEFkxo",
@@ -369,26 +567,41 @@
   window.cloudSaveTest = async (testObj) => {
     await setDoc(doc(db, "cbt_tests", String(testObj.id)), testObj);
   };
-
   window.cloudDeleteTest = async (id) => {
     await deleteDoc(doc(db, "cbt_tests", String(id)));
+  };
+  window.cloudSavePaySettings = async (cfg) => {
+    await setDoc(doc(db, "cbt_settings", "payment"), cfg);
+  };
+  window.cloudSaveAdminAuth = async (cfg) => {
+    await setDoc(doc(db, "cbt_settings", "admin"), cfg);
+  };
+  window.cloudSaveCode = async (codeObj) => {
+    await setDoc(doc(db, "cbt_codes", codeObj.code), codeObj);
+  };
+  window.cloudDeleteCode = async (code) => {
+    await deleteDoc(doc(db, "cbt_codes", code));
+  };
+  window.cloudGetCode = async (code) => {
+    const snap = await getDoc(doc(db, "cbt_codes", code));
+    return snap.exists() ? snap.data() : null;
+  };
+  window.cloudUpdateCode = async (code, updates) => {
+    await updateDoc(doc(db, "cbt_codes", code), updates);
   };
 
   window.cloudReady = true;
 
   onSnapshot(collection(db, "cbt_tests"), (snapshot) => {
     const cloudTests = [];
-    snapshot.forEach((d) => {
-      const data = d.data();
-      cloudTests.push({ id: d.id, ...data });
-    });
-    // Naye test upar dikhane ke liye sort
+    snapshot.forEach((d) => cloudTests.push({ id: d.id, ...d.data() }));
     cloudTests.sort((a, b) => Number(b.id) - Number(a.id));
 
     if(cloudTests.length > 0 || window._cloudInitialized){
       tests = cloudTests;
       localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
       renderTests();
+      fillCodeTestDropdown();
     }
     window._cloudInitialized = true;
     const badge = document.getElementById("syncBadge");
@@ -398,14 +611,53 @@
     const badge = document.getElementById("syncBadge");
     if(badge) badge.textContent = "ऑफ़लाइन";
   });
+
+  onSnapshot(doc(db, "cbt_settings", "payment"), (snap) => {
+    if(snap.exists()){
+      payConfig = { ...payConfig, ...snap.data() };
+      localStorage.setItem("gaurav_pay_cfg", JSON.stringify(payConfig));
+      fillPaySettingsForm();
+    }
+  });
+
+  onSnapshot(doc(db, "cbt_settings", "admin"), (snap) => {
+    if(snap.exists()){
+      adminAuth = { ...adminAuth, ...snap.data() };
+      localStorage.setItem("gaurav_admin_auth", JSON.stringify(adminAuth));
+      const rk = document.getElementById("newRecoveryKey");
+      if(rk && !rk.value) rk.value = adminAuth.recoveryKey || "GAURAV";
+    }
+  });
+
+  onSnapshot(collection(db, "cbt_codes"), (snapshot) => {
+    const list = [];
+    snapshot.forEach((d) => list.push(d.data()));
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    accessCodes = list;
+    renderAccessCodes();
+  });
 </script>
 
 <script>
-const ADMIN_PIN_HASH = "c5750354e6728a567157593848056d5730c607f57f1030527942467d57627098";
+const DEFAULT_PIN_HASH = "c5750354e6728a567157593848056d5730c607f57f1030527942467d57627098";
+let adminAuth = JSON.parse(localStorage.getItem("gaurav_admin_auth") || `{"pinHash":"${DEFAULT_PIN_HASH}","recoveryKey":"GAURAV"}`);
 let isAdmin = sessionStorage.getItem("gaurav_admin_ok") === "1";
 let lang = "hi";
 let activeCat = "ALL";
 let tests = JSON.parse(localStorage.getItem("gaurav_tests_v3") || "[]");
+let accessCodes = [];
+let unlockedIds = JSON.parse(localStorage.getItem("gaurav_unlocked_tests") || "[]");
+let payConfig = JSON.parse(localStorage.getItem("gaurav_pay_cfg") || '{"upiId":"","waNum":"","payeeName":"GAURAV","qrBase64":""}');
+let pendingPayTestId = null;
+
+function getDeviceId(){
+  let id = localStorage.getItem("gaurav_device_id");
+  if(!id){
+    id = "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem("gaurav_device_id", id);
+  }
+  return id;
+}
 
 let curTheme = localStorage.getItem("gaurav_theme") || "light";
 function applyTheme(t){
@@ -423,9 +675,26 @@ function toggleSidebar(open){
   document.getElementById("sbBackdrop").classList.toggle("open", open);
 }
 
+function togglePaidFields(){
+  const isPaid = document.getElementById("tAccess").value === "paid";
+  document.getElementById("paidFields").classList.toggle("hidden", !isPaid);
+}
+
 async function sha256Hex(str){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function switchPinView(mode){
+  document.getElementById("pinLoginView").classList.toggle("hidden", mode !== "login");
+  document.getElementById("pinResetView").classList.toggle("hidden", mode !== "reset");
+  if(mode === "login"){
+    setTimeout(() => document.getElementById("pinInput").focus(), 40);
+  } else {
+    document.getElementById("resetKeyInput").value = "";
+    document.getElementById("resetNewPin").value = "";
+    setTimeout(() => document.getElementById("resetKeyInput").focus(), 40);
+  }
 }
 
 function openPinModal(){
@@ -436,10 +705,9 @@ function openPinModal(){
     return;
   }
   const modal = document.getElementById("pinModal");
-  const input = document.getElementById("pinInput");
-  input.value = "";
+  document.getElementById("pinInput").value = "";
+  switchPinView("login");
   modal.style.display = "flex";
-  setTimeout(() => input.focus(), 50);
 }
 function closePinModal(){ document.getElementById("pinModal").style.display = "none"; }
 
@@ -447,33 +715,87 @@ async function verifyPin(){
   const val = document.getElementById("pinInput").value.trim();
   if(!val) return;
   const h = await sha256Hex(val);
-  if(h === ADMIN_PIN_HASH || val === "2003"){
+  const currentHash = adminAuth.pinHash || DEFAULT_PIN_HASH;
+  if(h === currentHash || (currentHash === DEFAULT_PIN_HASH && val === "2003")){
     isAdmin = true;
     sessionStorage.setItem("gaurav_admin_ok", "1");
     closePinModal();
     updateAdminUI();
   } else {
-    alert("गलत PIN");
+    alert("गलत PIN! Agar bhool gaye hain to 'PIN bhool gaye? Reset' par click karein.");
   }
+}
+
+async function confirmResetPin(){
+  const key = document.getElementById("resetKeyInput").value.trim();
+  const newPin = document.getElementById("resetNewPin").value.trim();
+  const validKey = (adminAuth.recoveryKey || "GAURAV").trim().toUpperCase();
+
+  if(!key || !newPin) return alert("Recovery Key aur Naya PIN dono daalein.");
+  if(!/^\d{4,6}$/.test(newPin)) return alert("Naya PIN 4 se 6 digits ka number hona chahiye.");
+  if(key.toUpperCase() !== validKey && key !== "2003") return alert("Galat Recovery Key!");
+
+  const newHash = await sha256Hex(newPin);
+  adminAuth = { pinHash: newHash, recoveryKey: adminAuth.recoveryKey || "GAURAV" };
+  localStorage.setItem("gaurav_admin_auth", JSON.stringify(adminAuth));
+  try{
+    if(window.cloudSaveAdminAuth) await window.cloudSaveAdminAuth(adminAuth);
+  }catch(e){
+    console.error("Cloud PIN save error:", e);
+  }
+
+  isAdmin = true;
+  sessionStorage.setItem("gaurav_admin_ok", "1");
+  closePinModal();
+  updateAdminUI();
+  alert("Aapka Admin PIN successfully reset aur Cloud par save ho gaya!");
+}
+
+async function updateAdminPinFromSettings(){
+  if(!isAdmin) return;
+  const newPin = document.getElementById("newAdminPin").value.trim();
+  const newKey = document.getElementById("newRecoveryKey").value.trim() || adminAuth.recoveryKey || "GAURAV";
+  if(newPin && !/^\d{4,6}$/.test(newPin)) return alert("Naya PIN 4 se 6 digits ka number hona chahiye.");
+
+  const btn = document.getElementById("savePinBtn");
+  btn.textContent = "Saving...";
+  const pinHash = newPin ? await sha256Hex(newPin) : (adminAuth.pinHash || DEFAULT_PIN_HASH);
+  adminAuth = { pinHash, recoveryKey: newKey };
+  localStorage.setItem("gaurav_admin_auth", JSON.stringify(adminAuth));
+
+  try{
+    if(window.cloudSaveAdminAuth) await window.cloudSaveAdminAuth(adminAuth);
+    alert("Admin PIN aur Recovery Key Cloud par update ho gaye!");
+  }catch(e){
+    alert("Local mein update ho gaya, par cloud sync fail hua.");
+  }
+  document.getElementById("newAdminPin").value = "";
+  btn.textContent = "Update PIN";
 }
 
 function updateAdminUI(){
   const btn = document.getElementById("pinBtn");
   if(btn) btn.textContent = isAdmin ? "🔓 अनलॉक" : "🔒 PIN लॉक";
-  document.querySelectorAll("[data-admin-only]").forEach(el => {
-    el.classList.toggle("hidden", !isAdmin);
-  });
+  document.querySelectorAll("[data-admin-only]").forEach(el => el.classList.toggle("hidden", !isAdmin));
   renderTests();
 }
 
 function showPanel(name){
-  document.getElementById("panelTests").classList.add("hidden");
-  document.getElementById("panelAdd").classList.add("hidden");
-  document.getElementById("panelPlayer").classList.add("hidden");
+  ["panelTests","panelAdd","panelCodes","panelPaySet","panelPlayer"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
   document.getElementById("mainWrap").classList.remove("hidden");
 
   if(name === "add"){
     document.getElementById("panelAdd").classList.remove("hidden");
+  } else if(name === "codes"){
+    fillCodeTestDropdown();
+    renderAccessCodes();
+    document.getElementById("panelCodes").classList.remove("hidden");
+  } else if(name === "payset"){
+    fillPaySettingsForm();
+    document.getElementById("newRecoveryKey").value = adminAuth.recoveryKey || "GAURAV";
+    document.getElementById("panelPaySet").classList.remove("hidden");
   } else if(name === "player"){
     document.getElementById("mainWrap").classList.add("hidden");
     document.getElementById("panelPlayer").classList.remove("hidden");
@@ -484,14 +806,148 @@ function showPanel(name){
   }
 }
 
+function fillCodeTestDropdown(){
+  const sel = document.getElementById("codeTestSelect");
+  if(!sel) return;
+  const paidTests = tests.filter(t => t.isPaid);
+  if(!paidTests.length){
+    sel.innerHTML = `<option value="ALL">ALL Paid Tests (All-Access)</option>`;
+    return;
+  }
+  sel.innerHTML = `<option value="ALL">🌟 ALL Paid Tests (All-Access)</option>` +
+    paidTests.map(t => `<option value="${t.id}">${t.title} (₹${t.price || 49})</option>`).join("");
+}
+
+async function generateAccessCode(){
+  if(!isAdmin) return;
+  const testId = document.getElementById("codeTestSelect").value;
+  const buyerName = document.getElementById("codeBuyerName").value.trim() || "Student";
+  const maxDevices = parseInt(document.getElementById("codeMaxDev").value, 10) || 2;
+  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+  const code = "GRV-" + rand;
+
+  const selTest = tests.find(t => String(t.id) === String(testId));
+  const codeObj = {
+    code,
+    testId,
+    testTitle: testId === "ALL" ? "ALL Paid Tests" : (selTest ? selTest.title : "Paid Test"),
+    buyerName,
+    maxDevices,
+    boundMobile: "",
+    devices: [],
+    createdAt: Date.now()
+  };
+
+  const btn = document.getElementById("genCodeBtn");
+  btn.textContent = "Creating...";
+  try{
+    if(window.cloudSaveCode) await window.cloudSaveCode(codeObj);
+    document.getElementById("codeBuyerName").value = "";
+    navigator.clipboard?.writeText(code).catch(()=>{});
+    alert(`Unique Code Ban Gaya: ${code}\n(Copied! Ise WhatsApp par buyer ko bhej dein.)`);
+  }catch(e){
+    alert("Code save fail hua, internet check karein.");
+  }
+  btn.textContent = "+ Generate Unique Code";
+}
+
+async function deleteAccessCode(code){
+  if(!isAdmin) return;
+  if(!confirm(`Kya code "${code}" delete/revoke karna hai?`)) return;
+  try{
+    if(window.cloudDeleteCode) await window.cloudDeleteCode(code);
+  }catch(e){
+    alert("Delete fail hua.");
+  }
+}
+
+function renderAccessCodes(){
+  const box = document.getElementById("codesListBox");
+  if(!box) return;
+  if(!accessCodes.length){
+    box.innerHTML = `<div style="color:var(--muted);font-size:13px">Abhi koi access code nahi bana hai.</div>`;
+    return;
+  }
+  box.innerHTML = accessCodes.map(c => {
+    const devUsed = Array.isArray(c.devices) ? c.devices.length : 0;
+    const statusText = c.boundMobile
+      ? `Bound: <b>${c.boundMobile}</b> • Devices: ${devUsed}/${c.maxDevices || 2}`
+      : `Unused • Max Devices: ${c.maxDevices || 2}`;
+    return `
+      <div class="code-row">
+        <div>
+          <div style="font-weight:800;font-size:14.5px;letter-spacing:.5px">${c.code} <span class="pill sub" style="margin-left:4px">${c.buyerName || "Student"}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">${c.testTitle || "Paid Test"} • ${statusText}</div>
+        </div>
+        <div class="btn-row">
+          <button class="top-btn" style="padding:5px 10px;font-size:11.5px" onclick="navigator.clipboard.writeText('${c.code}').then(()=>alert('Copied: ${c.code}'))">Copy</button>
+          <button class="del-btn" style="padding:5px 10px;font-size:11.5px" onclick="deleteAccessCode('${c.code}')">Revoke</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function fillPaySettingsForm(){
+  document.getElementById("setUpiId").value = payConfig.upiId || "";
+  document.getElementById("setWaNum").value = payConfig.waNum || "";
+  document.getElementById("setPayeeName").value = payConfig.payeeName || "GAURAV";
+  const wrap = document.getElementById("qrPreviewWrap");
+  const img = document.getElementById("qrPreviewImg");
+  if(payConfig.qrBase64){
+    img.src = payConfig.qrBase64;
+    wrap.classList.remove("hidden");
+  } else {
+    wrap.classList.add("hidden");
+  }
+}
+
+function clearCustomQr(){
+  payConfig.qrBase64 = "";
+  document.getElementById("setQrFile").value = "";
+  fillPaySettingsForm();
+}
+
+async function savePaySettings(){
+  if(!isAdmin) return;
+  const upiId = document.getElementById("setUpiId").value.trim();
+  const waNum = document.getElementById("setWaNum").value.trim().replace(/\D/g, "");
+  const payeeName = document.getElementById("setPayeeName").value.trim() || "GAURAV";
+  const qrFile = document.getElementById("setQrFile").files[0];
+
+  const finishSave = async (qrBase64) => {
+    payConfig = { upiId, waNum, payeeName, qrBase64 };
+    localStorage.setItem("gaurav_pay_cfg", JSON.stringify(payConfig));
+    const btn = document.getElementById("savePayBtn");
+    btn.textContent = "Saving...";
+    try{
+      if(window.cloudSavePaySettings) await window.cloudSavePaySettings(payConfig);
+      alert("Payment Settings Cloud par save ho gayi!");
+    }catch(e){
+      alert("Local save ho gaya, par cloud sync fail hua.");
+    }
+    btn.textContent = "Save Payment Settings";
+    fillPaySettingsForm();
+  };
+
+  if(qrFile){
+    const reader = new FileReader();
+    reader.onload = () => finishSave(reader.result);
+    reader.readAsDataURL(qrFile);
+  } else {
+    finishSave(payConfig.qrBase64 || "");
+  }
+}
+
 function setCat(c){
   activeCat = c;
-  ["navALL","navFull","navChap"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  ["navALL","navFull","navChap","navFree","navPaid"].forEach(id => document.getElementById(id)?.classList.remove("active"));
   if(c === "ALL") document.getElementById("navALL")?.classList.add("active");
   else if(c === "Full Test") document.getElementById("navFull")?.classList.add("active");
-  else document.getElementById("navChap")?.classList.add("active");
-  document.getElementById("secHeading").textContent =
-    c === "ALL" ? (lang === "hi" ? "Your Test Series" : "Your Test Series") : c;
+  else if(c === "Chapter Test") document.getElementById("navChap")?.classList.add("active");
+  else if(c === "Free") document.getElementById("navFree")?.classList.add("active");
+  else if(c === "Paid") document.getElementById("navPaid")?.classList.add("active");
+  document.getElementById("secHeading").textContent = c === "ALL" ? "Your Test Series" : c + (c === "Free" || c === "Paid" ? " Tests" : "");
   showPanel("tests");
   renderTests();
 }
@@ -502,7 +958,11 @@ async function saveHtmlTest(){
   const cat = document.getElementById("tCat").value;
   const subj = document.getElementById("tSubj").value.trim() || "General";
   const meta = document.getElementById("tMeta").value.trim() || "+1 / -0.33";
+  const isPaid = document.getElementById("tAccess").value === "paid";
+  const price = isPaid ? (parseInt(document.getElementById("tPrice").value, 10) || 49) : 0;
+  const unlockCode = isPaid ? (document.getElementById("tCode").value.trim().toUpperCase()) : "";
   const file = document.getElementById("tFile").files[0];
+
   if(!file) return alert("HTML file chunein");
 
   const saveBtn = document.getElementById("saveTestBtn");
@@ -511,14 +971,17 @@ async function saveHtmlTest(){
 
   const reader = new FileReader();
   reader.onload = async () => {
-    const newTest = { id: Date.now().toString(), title, cat, subj, meta, html: reader.result };
+    const newTest = {
+      id: Date.now().toString(),
+      title, cat, subj, meta,
+      isPaid, price, unlockCode,
+      html: reader.result
+    };
     tests.unshift(newTest);
     localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
 
     try{
-      if(window.cloudSaveTest){
-        await window.cloudSaveTest(newTest);
-      }
+      if(window.cloudSaveTest) await window.cloudSaveTest(newTest);
     }catch(e){
       console.error(e);
       alert("Local mein save ho gaya, par cloud sync fail hua. Internet check karein.");
@@ -527,6 +990,10 @@ async function saveHtmlTest(){
     document.getElementById("tTitle").value = "";
     document.getElementById("tSubj").value = "";
     document.getElementById("tMeta").value = "";
+    document.getElementById("tPrice").value = "";
+    document.getElementById("tCode").value = "";
+    document.getElementById("tAccess").value = "free";
+    togglePaidFields();
     document.getElementById("tFile").value = "";
     saveBtn.textContent = "Save & Cloud Sync";
     saveBtn.disabled = false;
@@ -543,20 +1010,143 @@ async function deleteTest(id){
   localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
   renderTests();
   try{
-    if(window.cloudDeleteTest){
-      await window.cloudDeleteTest(id);
-    }
+    if(window.cloudDeleteTest) await window.cloudDeleteTest(id);
   }catch(e){
     console.error("Cloud delete error:", e);
   }
 }
 
+function isTestUnlocked(t){
+  if(!t.isPaid) return true;
+  if(isAdmin) return true;
+  return unlockedIds.includes(String(t.id)) || unlockedIds.includes("ALL");
+}
+
 function openTest(id){
-  const t = tests.find(x => x.id === id);
+  const t = tests.find(x => String(x.id) === String(id));
   if(!t) return;
+  if(!isTestUnlocked(t)){
+    openPayModal(t);
+    return;
+  }
   document.getElementById("playerTitle").textContent = t.title;
   showPanel("player");
   document.getElementById("playerFrame").srcdoc = t.html;
+}
+
+function openPayModal(t){
+  pendingPayTestId = String(t.id);
+  document.getElementById("payTestTitle").textContent = t.title;
+  document.getElementById("payAmountBadge").textContent = "Amount: ₹" + (t.price || 49);
+  document.getElementById("payUpiText").textContent = payConfig.upiId || "Admin ne UPI ID set nahi ki hai";
+  document.getElementById("unlockCodeInput").value = "";
+  document.getElementById("buyerMobileInput").value = localStorage.getItem("gaurav_buyer_mob") || "";
+
+  const qrImg = document.getElementById("payQrImg");
+  if(payConfig.qrBase64){
+    qrImg.src = payConfig.qrBase64;
+  } else if(payConfig.upiId){
+    const upiUri = `upi://pay?pa=${encodeURIComponent(payConfig.upiId)}&pn=${encodeURIComponent(payConfig.payeeName || "GAURAV")}&am=${encodeURIComponent(t.price || 49)}&cu=INR&tn=${encodeURIComponent(t.title)}`;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+  } else {
+    qrImg.src = "";
+  }
+
+  const msg = `Namaste, maine "${t.title}" (Rs.${t.price || 49}) ke liye payment kar diya hai. Kripya mera Unique Unlock Code bhej dein.`;
+  const waBtn = document.getElementById("payWaLink");
+  if(payConfig.waNum){
+    waBtn.href = `https://wa.me/${payConfig.waNum}?text=${encodeURIComponent(msg)}`;
+    waBtn.style.display = "flex";
+  } else {
+    waBtn.style.display = "none";
+  }
+
+  document.getElementById("payModal").style.display = "flex";
+}
+
+function closePayModal(){
+  document.getElementById("payModal").style.display = "none";
+  pendingPayTestId = null;
+}
+
+function copyUpi(){
+  if(!payConfig.upiId) return;
+  navigator.clipboard.writeText(payConfig.upiId).then(() => alert("UPI ID copied: " + payConfig.upiId));
+}
+
+async function verifyUnlockCode(){
+  const t = tests.find(x => String(x.id) === String(pendingPayTestId));
+  if(!t) return;
+  const mobile = (document.getElementById("buyerMobileInput").value || "").replace(/\D/g, "");
+  const entered = document.getElementById("unlockCodeInput").value.trim().toUpperCase();
+
+  if(!entered) return alert("Unlock Code daalein.");
+
+  // 1) Master code fallback (agar test par set hai)
+  if(t.unlockCode && entered === String(t.unlockCode).trim().toUpperCase()){
+    if(!unlockedIds.includes(String(t.id))){
+      unlockedIds.push(String(t.id));
+      localStorage.setItem("gaurav_unlocked_tests", JSON.stringify(unlockedIds));
+    }
+    const idToOpen = t.id;
+    closePayModal();
+    renderTests();
+    alert("Badhai ho! Test unlock ho gaya.");
+    openTest(idToOpen);
+    return;
+  }
+
+  // 2) Unique Multi-Device Code + Mobile Binding Check
+  if(mobile.length !== 10){
+    return alert("Unique Code ke liye apna sahi 10-digit Mobile Number daalein.");
+  }
+
+  const btn = document.getElementById("unlockVerifyBtn");
+  btn.textContent = "Checking...";
+  btn.disabled = true;
+
+  try{
+    const record = window.cloudGetCode ? await window.cloudGetCode(entered) : null;
+    if(!record){
+      alert("Galat Unlock Code! Kripya sahi code daalein.");
+    } else if(record.testId !== "ALL" && String(record.testId) !== String(t.id)){
+      alert("Ye code is test ke liye valid nahi hai.");
+    } else if(record.boundMobile && record.boundMobile !== mobile){
+      alert("Ye code kisi aur mobile number par pehle hi register ho chuka hai!");
+    } else {
+      const devId = getDeviceId();
+      const devs = Array.isArray(record.devices) ? [...record.devices] : [];
+      const maxD = record.maxDevices || 2;
+
+      if(!devs.includes(devId) && devs.length >= maxD){
+        alert(`Device limit (${maxD}) poori ho chuki hai! Apne phone/laptop limit ke liye admin se contact karein.`);
+      } else {
+        if(!devs.includes(devId)) devs.push(devId);
+        if(window.cloudUpdateCode){
+          await window.cloudUpdateCode(entered, { boundMobile: mobile, devices: devs });
+        }
+        localStorage.setItem("gaurav_buyer_mob", mobile);
+
+        const unlockKey = record.testId === "ALL" ? "ALL" : String(t.id);
+        if(!unlockedIds.includes(unlockKey)){
+          unlockedIds.push(unlockKey);
+          localStorage.setItem("gaurav_unlocked_tests", JSON.stringify(unlockedIds));
+        }
+
+        const idToOpen = t.id;
+        closePayModal();
+        renderTests();
+        alert(`Badhai ho! Test unlock ho gaya.\n(Device ${devs.length}/${maxD} registered for ${mobile})`);
+        openTest(idToOpen);
+      }
+    }
+  }catch(e){
+    console.error(e);
+    alert("Internet connection check karein aur dobara try karein.");
+  }
+
+  btn.textContent = "Unlock";
+  btn.disabled = false;
 }
 
 function closePlayer(){
@@ -625,12 +1215,17 @@ function updateSubjectDropdown(){
 function renderTests(){
   const fullCount = tests.filter(t => t.cat === "Full Test").length;
   const chapCount = tests.filter(t => t.cat === "Chapter Test").length;
+  const freeCount = tests.filter(t => !t.isPaid).length;
+  const paidCount = tests.filter(t => t.isPaid).length;
+
   document.getElementById("stTotal").textContent = tests.length;
   document.getElementById("stFull").textContent = fullCount;
   document.getElementById("stChap").textContent = chapCount;
   document.getElementById("cntALL").textContent = tests.length;
   document.getElementById("cntFull").textContent = fullCount;
   document.getElementById("cntChap").textContent = chapCount;
+  document.getElementById("cntFree").textContent = freeCount;
+  document.getElementById("cntPaid").textContent = paidCount;
 
   updateSubjectDropdown();
 
@@ -638,7 +1233,10 @@ function renderTests(){
   const sFilter = document.getElementById("subjFilter").value;
 
   const list = tests.filter(t => {
-    const okCat = activeCat === "ALL" || t.cat === activeCat;
+    let okCat = true;
+    if(activeCat === "Full Test" || activeCat === "Chapter Test") okCat = t.cat === activeCat;
+    else if(activeCat === "Free") okCat = !t.isPaid;
+    else if(activeCat === "Paid") okCat = !!t.isPaid;
     const okSubj = sFilter === "ALL" || (t.subj || "General") === sFilter;
     const okQ = !q || (t.title || "").toLowerCase().includes(q) || (t.subj || "").toLowerCase().includes(q);
     return okCat && okSubj && okQ;
@@ -650,23 +1248,34 @@ function renderTests(){
     return;
   }
 
-  box.innerHTML = list.map(t => `
-    <div class="tcard">
-      <div>
-        <div class="tcard-top">
-          <span class="pill">${t.cat || "Full Test"}</span>
-          <span class="pill sub">${t.subj || "General"}</span>
+  box.innerHTML = list.map(t => {
+    const unlocked = isTestUnlocked(t);
+    const badgeHtml = t.isPaid
+      ? `<span class="pill paid">${unlocked ? "✅ UNLOCKED" : "🔒 ₹" + (t.price || 49)}</span>`
+      : `<span class="pill free">FREE</span>`;
+    const btnHtml = (t.isPaid && !unlocked)
+      ? `<button class="go-btn pay" onclick="openTest('${t.id}')">🔒 Unlock (₹${t.price || 49})</button>`
+      : `<button class="go-btn" onclick="openTest('${t.id}')">Go To Test →</button>`;
+
+    return `
+      <div class="tcard">
+        <div>
+          <div class="tcard-top">
+            <span class="pill">${t.cat || "Full Test"}</span>
+            <span class="pill sub">${t.subj || "General"}</span>
+            ${badgeHtml}
+          </div>
+          <div class="t-title">${t.title}</div>
+          <div class="t-meta">${t.meta || "+1 / -0.33"}${isAdmin && t.isPaid && t.unlockCode ? ` • Master: <b>${t.unlockCode}</b>` : ""}</div>
+          <div class="prog-bar"><div class="prog-fill ${t.isPaid && !unlocked ? "paid" : ""}"></div></div>
         </div>
-        <div class="t-title">${t.title}</div>
-        <div class="t-meta">${t.meta || "+1 / -0.33"}</div>
-        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <div class="btn-row">
+          ${btnHtml}
+          ${isAdmin ? `<button class="del-btn" onclick="deleteTest('${t.id}')">Delete</button>` : ""}
+        </div>
       </div>
-      <div class="btn-row">
-        <button class="go-btn" onclick="openTest('${t.id}')">Go To Test →</button>
-        ${isAdmin ? `<button class="del-btn" onclick="deleteTest('${t.id}')">Delete</button>` : ""}
-      </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 if("serviceWorker" in navigator){
