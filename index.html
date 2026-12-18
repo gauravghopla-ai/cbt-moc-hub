@@ -1,4 +1,195 @@
-if(!res.ok) throw new Error("fetch failed");
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GAURAV — CBT Mock Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./1000103296.png" />
+  <link rel="apple-touch-icon" href="./1000103296.png" />
+  <style>
+    :root{--bg:#0b1426;--card:#111f3a;--accent:#2563eb;--text:#e5e7eb;--muted:#94a3b8}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:#0f1e3a;border-bottom:1px solid #1e335c}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:46px;height:46px;border-radius:12px;object-fit:cover;border:2px solid #3b82f6;background:#1d4ed8}
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    button{background:var(--card);color:var(--text);border:1px solid #284273;padding:9px 13px;border-radius:10px;cursor:pointer}
+    button.primary{background:var(--accent);border-color:var(--accent)}
+    .card{background:var(--card);border:1px solid #1f355e;border-radius:14px;padding:14px;margin-top:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+    .hidden{display:none!important}
+    iframe{width:100%;height:78vh;border:0;border-radius:12px;background:#fff}
+    input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #284273;background:#0b1426;color:var(--text);margin:6px 0}
+    #pinModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:9999}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="avatar" src="./1000103296.png" onerror="this.src='./icon-512.png';this.onerror=null;" alt="GAURAV" />
+    <div>
+      <div style="font-weight:700;font-size:18px">GAURAV</div>
+      <div style="font-size:12px;color:var(--muted)" data-i18n="sub">Testbook-स्टाइल ऑफ़लाइन CBT मॉक टेस्ट</div>
+    </div>
+  </div>
+  <div class="row" style="margin:0">
+    <button id="pinBtn" onclick="openPinModal()">🔒 PIN लॉक</button>
+    <button onclick="syncTests()">🔄 <span data-i18n="sync">सिंक</span></button>
+    <button onclick="toggleLang()">हिन्दी / EN</button>
+    <button class="hidden primary" data-admin-only onclick="showPanel('add')">+ HTML Test</button>
+    <button class="hidden" data-admin-only onclick="exportTestsJson()">⬇ tests.json</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="panelTests" class="card">
+    <h3 data-i18n="tests">मॉक टेस्ट</h3>
+    <div id="testList" class="grid"></div>
+  </div>
+
+  <div id="panelAdd" class="card hidden">
+    <h3>Testbook HTML Mock Upload</h3>
+    <input id="tTitle" placeholder="Test Title (e.g. RRB ALP BSED Mock 1)" />
+    <select id="tCat">
+      <option value="Full Test">Full Test</option>
+      <option value="Chapter Test">Chapter Test</option>
+    </select>
+    <input type="file" id="tFile" accept=".html,text/html" />
+    <div class="row">
+      <button class="primary" onclick="saveHtmlTest()">Save & Add</button>
+      <button onclick="showPanel('tests')">Cancel</button>
+    </div>
+  </div>
+
+  <div id="panelPlayer" class="card hidden">
+    <button onclick="closePlayer()">← Back</button>
+    <iframe id="playerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
+  </div>
+</div>
+
+<div id="pinModal">
+  <div style="background:#111f3a;border:1px solid #284273;border-radius:14px;padding:18px;width:90%;max-width:340px;color:#e5e7eb">
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px">एडमिन PIN दर्ज करें</div>
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:12px">टेस्ट जोड़ने या हटाने के लिए PIN डालें।</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+      style="text-align:center;font-size:18px;letter-spacing:6px" />
+    <div class="row" style="justify-content:flex-end;margin-bottom:0">
+      <button onclick="closePinModal()">रद्द करें</button>
+      <button class="primary" onclick="verifyPin()">अनलॉक करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PIN_HASH = "c5750354e6728a567157593848056d5730c607f57f1030527942467d57627098";
+let isAdmin = sessionStorage.getItem("gaurav_admin_ok") === "1";
+let lang = "hi";
+let tests = JSON.parse(localStorage.getItem("gaurav_tests_v3") || "[]");
+
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function openPinModal(){
+  if(isAdmin){
+    isAdmin = false;
+    sessionStorage.removeItem("gaurav_admin_ok");
+    updateAdminUI();
+    return;
+  }
+  const modal = document.getElementById("pinModal");
+  const input = document.getElementById("pinInput");
+  input.value = "";
+  modal.style.display = "flex";
+  setTimeout(()=>input.focus(), 50);
+}
+
+function closePinModal(){
+  document.getElementById("pinModal").style.display = "none";
+}
+
+async function verifyPin(){
+  const val = document.getElementById("pinInput").value.trim();
+  if(!val) return;
+  const h = await sha256Hex(val);
+  if(h === ADMIN_PIN_HASH || val === "2003"){
+    isAdmin = true;
+    sessionStorage.setItem("gaurav_admin_ok", "1");
+    closePinModal();
+    updateAdminUI();
+  } else {
+    alert("गलत PIN");
+  }
+}
+
+function updateAdminUI(){
+  document.getElementById("pinBtn").textContent = isAdmin ? "🔓 अनलॉक" : "🔒 PIN लॉक";
+  document.querySelectorAll("[data-admin-only]").forEach(el=>{
+    el.style.display = isAdmin ? "" : "none";
+  });
+  renderTests();
+}
+
+function showPanel(name){
+  ["panelTests","panelAdd","panelPlayer"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  if(name==="add") document.getElementById("panelAdd").classList.remove("hidden");
+  else if(name==="player") document.getElementById("panelPlayer").classList.remove("hidden");
+  else document.getElementById("panelTests").classList.remove("hidden");
+}
+
+function saveHtmlTest(){
+  if(!isAdmin) return;
+  const title = document.getElementById("tTitle").value.trim() || "Untitled Mock";
+  const cat = document.getElementById("tCat").value;
+  const file = document.getElementById("tFile").files[0];
+  if(!file) return alert("HTML file chunein");
+  const reader = new FileReader();
+  reader.onload = () => {
+    tests.unshift({ id: Date.now().toString(), title, cat, html: reader.result });
+    localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
+    document.getElementById("tTitle").value = "";
+    document.getElementById("tFile").value = "";
+    showPanel("tests");
+    renderTests();
+  };
+  reader.readAsText(file);
+}
+
+function deleteTest(id){
+  if(!isAdmin) return;
+  tests = tests.filter(t => t.id !== id);
+  localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
+  renderTests();
+}
+
+function openTest(id){
+  const t = tests.find(x => x.id === id);
+  if(!t) return;
+  showPanel("player");
+  document.getElementById("playerFrame").srcdoc = t.html;
+}
+
+function closePlayer(){
+  document.getElementById("playerFrame").srcdoc = "";
+  showPanel("tests");
+}
+
+function exportTestsJson(){
+  const blob = new Blob([JSON.stringify(tests, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tests.json";
+  a.click();
+}
+
+async function syncTests(){
+  try{
+    const res = await fetch("./tests.json?t=" + Date.now());
+    if(!res.ok) throw new Error("fetch failed");
     const remote = await res.json();
     if(Array.isArray(remote)){
       tests = remote;
@@ -27,16 +218,16 @@ function renderTests(){
     box.innerHTML = "<div style='color:#94a3b8'>Koi test nahi hai. PIN unlock karke HTML test add ya Sync karein.</div>";
     return;
   }
-  box.innerHTML = tests.map(t => 
+  box.innerHTML = tests.map(t => `
     <div class="card" style="margin:0">
       <div style="font-size:12px;color:#93c5fd">${t.cat}</div>
       <div style="font-weight:700;margin:4px 0 10px">${t.title}</div>
       <div class="row" style="margin:0">
         <button class="primary" onclick="openTest('${t.id}')">Start</button>
-        ${isAdmin ? <button onclick="deleteTest('${t.id}')">Delete</button> : ""}
+        ${isAdmin ? `<button onclick="deleteTest('${t.id}')">Delete</button>` : ""}
       </div>
     </div>
-  ).join("");
+  `).join("");
 }
 
 if("serviceWorker" in navigator){
