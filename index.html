@@ -196,13 +196,13 @@
     /* Full Screen Exam Player */
     #panelPlayer{
       position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
-      background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100vh;
+      background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100dvh;
     }
     .player-top{display:none !important}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #playerFrame{flex:1;width:100%;height:100vh;border:0;background:#fff}
+    #playerFrame{flex:1;width:100%;height:100dvh;border:0;background:#fff}
 
     /* Modals */
     .modal-overlay{
@@ -349,13 +349,16 @@
     <div id="panelAdd" class="hidden">
       <div class="sec-head"><h2 class="sec-title">Upload Testbook HTML Mock</h2></div>
       <div class="card-box" style="display:grid;gap:10px">
-        <input id="tTitle" placeholder="Test Title (e.g. RRB ALP Welder PYQ Q1-Q130)" />
+        <input id="tTitle" placeholder="Test Title (e.g. RRB Group D Science 01-20)" />
         <select id="tCat">
           <option value="Full Test">Full Test</option>
           <option value="Chapter Test">Chapter Test</option>
         </select>
-        <input id="tSubj" placeholder="Subject (e.g. Math, Reasoning, BSED / Fitter, Welder)" />
-        <input id="tMeta" placeholder="Info (optional, e.g. 130 Qs • 120 min • +1/-0.33)" />
+        <input id="tSubj" placeholder="Subject (e.g. Math, Reasoning, Science, BSED / Fitter)" />
+        <input id="tMeta" placeholder="Info (optional, e.g. 30 Qs • +1/-0.33)" />
+
+        <label class="fl">⏱ Custom Timer in Minutes (Optional — e.g. Science = 15, Math = 30)</label>
+        <input id="tDuration" type="number" min="1" max="300" placeholder="e.g. 15 (blank = file default)" />
 
         <label class="fl">Test Type (Free / Paid)</label>
         <select id="tAccess" onchange="togglePaidFields()">
@@ -649,6 +652,55 @@ let accessCodes = [];
 let unlockedIds = JSON.parse(localStorage.getItem("gaurav_unlocked_tests") || "[]");
 let payConfig = JSON.parse(localStorage.getItem("gaurav_pay_cfg") || '{"upiId":"","waNum":"","payeeName":"GAURAV","qrBase64":""}');
 let pendingPayTestId = null;
+
+/* Auto-Injected Testbook Full-Screen Responsive Style for ALL Tests (Phone + Laptop + Large Screen) */
+const TESTBOOK_FULLSCREEN_CSS = `
+<style id="gaurav-tb-full">
+  html, body { height: 100dvh !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; }
+  .wrap { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; flex: 1 !important; display: flex !important; flex-direction: column !important; }
+  #hubScreen, #resultScreen { padding: 14px !important; }
+  #examScreen { height: calc(100dvh - 50px) !important; overflow: hidden !important; }
+  .exam-grid { display: grid !important; grid-template-columns: 1fr 290px !important; gap: 0 !important; height: 100% !important; width: 100% !important; }
+  .exam-grid > .card:first-child {
+    border-radius: 0 !important; border-left: 0 !important; border-top: 0 !important; border-bottom: 0 !important;
+    display: flex !important; flex-direction: column !important; height: 100% !important; padding: 18px 22px !important;
+    overflow-y: auto !important; box-shadow: none !important;
+  }
+  .exam-grid > .card:first-child .actions {
+    margin-top: auto !important; position: sticky !important; bottom: -18px !important;
+    background: #fff !important; padding: 12px 0 !important; border-top: 1px solid #dce4ee !important; z-index: 10 !important;
+  }
+  .exam-grid > .card:last-child {
+    border-radius: 0 !important; border-top: 0 !important; border-right: 0 !important; border-bottom: 0 !important;
+    display: flex !important; flex-direction: column !important; height: 100% !important;
+    background: #f8fafc !important; overflow-y: auto !important; box-shadow: none !important;
+  }
+  .exam-grid > .card:last-child .pal { max-height: none !important; flex: 1 !important; align-content: start !important; }
+  @media (max-width: 780px) {
+    #examScreen { height: calc(100dvh - 48px) !important; overflow-y: auto !important; }
+    .exam-grid { grid-template-columns: 1fr !important; height: auto !important; min-height: 100% !important; }
+    .exam-grid > .card:first-child { height: auto !important; min-height: calc(100dvh - 48px) !important; padding: 14px !important; overflow: visible !important; }
+    .exam-grid > .card:first-child .actions { position: sticky !important; bottom: 0 !important; margin-left: -14px !important; margin-right: -14px !important; padding: 10px 14px !important; }
+    .exam-grid > .card:last-child { height: auto !important; border-top: 2px solid #dce4ee !important; }
+  }
+</style>`;
+
+function injectTestEnhancements(html, durationMin){
+  let out = html || "";
+  if(!out.includes("gaurav-tb-full")){
+    if(out.includes("</head>")) out = out.replace("</head>", TESTBOOK_FULLSCREEN_CSS + "\n</head>");
+    else out = TESTBOOK_FULLSCREEN_CSS + out;
+  }
+  const mins = parseInt(durationMin, 10);
+  if(mins > 0){
+    const secs = mins * 60;
+    out = out.replace(/secLeft\s*=\s*\d+\s*\*\s*60/g, `secLeft = ${secs}`);
+    out = out.replace(/secLeft\s*=\s*\d+/g, `secLeft = ${secs}`);
+    out = out.replace(/30\s*Minute\s*Timer/gi, `${mins} Minute Timer`);
+    out = out.replace(/30\s*Min/g, `${mins} Min`);
+  }
+  return out;
+}
 
 function getDeviceId(){
   let id = localStorage.getItem("gaurav_device_id");
@@ -957,7 +1009,9 @@ async function saveHtmlTest(){
   const title = document.getElementById("tTitle").value.trim() || "Untitled Mock";
   const cat = document.getElementById("tCat").value;
   const subj = document.getElementById("tSubj").value.trim() || "General";
-  const meta = document.getElementById("tMeta").value.trim() || "+1 / -0.33";
+  const durationMin = parseInt(document.getElementById("tDuration").value, 10) || 0;
+  const metaInput = document.getElementById("tMeta").value.trim();
+  const meta = metaInput || (durationMin > 0 ? `${durationMin} min • +1 / -0.33` : "+1 / -0.33");
   const isPaid = document.getElementById("tAccess").value === "paid";
   const price = isPaid ? (parseInt(document.getElementById("tPrice").value, 10) || 49) : 0;
   const unlockCode = isPaid ? (document.getElementById("tCode").value.trim().toUpperCase()) : "";
@@ -974,6 +1028,7 @@ async function saveHtmlTest(){
     const newTest = {
       id: Date.now().toString(),
       title, cat, subj, meta,
+      durationMin,
       isPaid, price, unlockCode,
       html: reader.result
     };
@@ -989,6 +1044,7 @@ async function saveHtmlTest(){
 
     document.getElementById("tTitle").value = "";
     document.getElementById("tSubj").value = "";
+    document.getElementById("tDuration").value = "";
     document.getElementById("tMeta").value = "";
     document.getElementById("tPrice").value = "";
     document.getElementById("tCode").value = "";
@@ -1001,6 +1057,24 @@ async function saveHtmlTest(){
     renderTests();
   };
   reader.readAsText(file);
+}
+
+async function editTestTimer(id){
+  if(!isAdmin) return;
+  const t = tests.find(x => String(x.id) === String(id));
+  if(!t) return;
+  const cur = t.durationMin || "";
+  const val = prompt(`"${t.title}" ke liye Custom Timer (Minutes) daalein:\n(e.g. Science = 15, Math = 30)`, cur);
+  if(val === null) return;
+  const mins = parseInt(val.trim(), 10) || 0;
+  t.durationMin = mins;
+  localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
+  renderTests();
+  try{
+    if(window.cloudSaveTest) await window.cloudSaveTest(t);
+  }catch(e){
+    console.error("Timer update error:", e);
+  }
 }
 
 async function deleteTest(id){
@@ -1031,7 +1105,7 @@ function openTest(id){
   }
   document.getElementById("playerTitle").textContent = t.title;
   showPanel("player");
-  document.getElementById("playerFrame").srcdoc = t.html;
+  document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
 }
 
 function openPayModal(t){
@@ -1082,7 +1156,6 @@ async function verifyUnlockCode(){
 
   if(!entered) return alert("Unlock Code daalein.");
 
-  // 1) Master code fallback (agar test par set hai)
   if(t.unlockCode && entered === String(t.unlockCode).trim().toUpperCase()){
     if(!unlockedIds.includes(String(t.id))){
       unlockedIds.push(String(t.id));
@@ -1096,7 +1169,6 @@ async function verifyUnlockCode(){
     return;
   }
 
-  // 2) Unique Multi-Device Code + Mobile Binding Check
   if(mobile.length !== 10){
     return alert("Unique Code ke liye apna sahi 10-digit Mobile Number daalein.");
   }
@@ -1253,6 +1325,7 @@ function renderTests(){
     const badgeHtml = t.isPaid
       ? `<span class="pill paid">${unlocked ? "✅ UNLOCKED" : "🔒 ₹" + (t.price || 49)}</span>`
       : `<span class="pill free">FREE</span>`;
+    const timerBadge = t.durationMin > 0 ? `<span class="pill sub">⏱ ${t.durationMin} min</span>` : "";
     const btnHtml = (t.isPaid && !unlocked)
       ? `<button class="go-btn pay" onclick="openTest('${t.id}')">🔒 Unlock (₹${t.price || 49})</button>`
       : `<button class="go-btn" onclick="openTest('${t.id}')">Go To Test →</button>`;
@@ -1263,6 +1336,7 @@ function renderTests(){
           <div class="tcard-top">
             <span class="pill">${t.cat || "Full Test"}</span>
             <span class="pill sub">${t.subj || "General"}</span>
+            ${timerBadge}
             ${badgeHtml}
           </div>
           <div class="t-title">${t.title}</div>
@@ -1271,6 +1345,7 @@ function renderTests(){
         </div>
         <div class="btn-row">
           ${btnHtml}
+          ${isAdmin ? `<button class="top-btn" style="padding:9px 10px" title="Edit Timer" onclick="editTestTimer('${t.id}')">⏱</button>` : ""}
           ${isAdmin ? `<button class="del-btn" onclick="deleteTest('${t.id}')">Delete</button>` : ""}
         </div>
       </div>
