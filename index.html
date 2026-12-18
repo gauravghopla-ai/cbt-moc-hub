@@ -116,7 +116,7 @@ async function verifyPin(){
   const val = document.getElementById("pinInput").value.trim();
   if(!val) return;
   const h = await sha256Hex(val);
-  if(h === ADMIN_PIN_HASH || val === "2003"){
+  if(h === ADMIN_PIN_HASH || val === "8650"){
     isAdmin = true;
     sessionStorage.setItem("gaurav_admin_ok", "1");
     closePinModal();
@@ -129,7 +129,8 @@ async function verifyPin(){
 function updateAdminUI(){
   document.getElementById("pinBtn").textContent = isAdmin ? "🔓 अनलॉक" : "🔒 PIN लॉक";
   document.querySelectorAll("[data-admin-only]").forEach(el=>{
-    el.style.display = isAdmin ? "" : "none";
+   el.classList.toggle("hidden", !isAdmin);
+el.style.display = isAdmin ? "inline-block" : "none";
   });
   renderTests();
 }
