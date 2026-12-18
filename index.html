@@ -21,6 +21,23 @@
       --text:#e5e7eb;
       --muted:#94a3b8;
     }
+    [data-theme="light"]{
+      --bg:#f1f5f9;
+      --bg2:#ffffff;
+      --card:#ffffff;
+      --card2:#e2e8f0;
+      --line:#cbd5e1;
+      --text:#0f172a;
+      --muted:#475569;
+    }
+    [data-theme="light"] .stat{background:linear-gradient(135deg,#ffffff,#e2e8f0)}
+    [data-theme="light"] .stat .v{color:#0f172a}
+    [data-theme="light"] .folder{background:#ffffff;color:#0f172a}
+    [data-theme="light"] .folder.active{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
+    [data-theme="light"] .tcard{background:#f8fafc}
+    [data-theme="light"] input, [data-theme="light"] select{background:#ffffff;color:#0f172a}
+    [data-theme="light"] .badge{background:#dcfce7;color:#166534;border-color:#86efac}
+
     *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
     body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
     header{
@@ -98,41 +115,45 @@
 
     /* Full Screen CBT Player */
     #panelPlayer{
-      position:fixed;inset:0;z-index:9990;margin:0;padding:0;border:0;border-radius:0;
-      background:#0b1426;display:flex;flex-direction:column;
+      position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
+      background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100vh;
     }
     .player-top{
       display:flex;align-items:center;justify-content:space-between;gap:8px;
-      padding:6px 12px;background:#0f1e3a;border-bottom:1px solid var(--line);flex-shrink:0;
+      padding:4px 10px;background:#0f1e3a;border-bottom:1px solid #243c69;
+      height:36px;flex-shrink:0;
     }
     #playerTitle{font-size:13px;font-weight:700;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #playerFrame{flex:1;width:100%;height:100%;border:0;background:#fff}
+    #playerFrame{
+      flex:1;width:100%;height:calc(100vh - 36px);border:0;background:#fff;
+    }
 
     /* PIN Modal */
     #pinModal{
       display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
-      align-items:center;justify-content:center;z-index:9999;padding:16px;
+      align-items:center;justify-content:center;z-index:999999;padding:16px;
     }
     .modal-box{
       background:var(--card);border:1px solid var(--line);border-radius:16px;
       padding:20px;width:100%;max-width:340px;color:var(--text);
       box-shadow:0 20px 50px rgba(0,0,0,.5);
     }
+
     /* Mobile Responsive Fix */
-@media (max-width: 600px) {
-  header { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
-  .brand { align-items: center; }
-  .brand-sub { white-space: normal; line-height: 1.3; }
-  .badges { flex-wrap: nowrap; }
-  .badge { white-space: nowrap; font-size: 10px; padding: 3px 9px; }
-  header .row { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
-  header .row button { flex: 1 1 auto; font-size: 12px; padding: 8px 10px; white-space: nowrap; text-align: center; }
-  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .folders { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  #folALL { grid-column: 1 / -1; }
-  .search-bar { flex-direction: column; }
-  .search-bar select { max-width: 100% !important; }
-}
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+      .brand { align-items: center; }
+      .brand-sub { white-space: normal; line-height: 1.3; }
+      .badges { flex-wrap: nowrap; }
+      .badge { white-space: nowrap; font-size: 10px; padding: 3px 9px; }
+      header .row { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+      header .row button { flex: 1 1 auto; font-size: 12px; padding: 8px 10px; white-space: nowrap; text-align: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .folders { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      #folALL { grid-column: 1 / -1; }
+      .search-bar { flex-direction: column; }
+      .search-bar select { max-width: 100% !important; }
+    }
   </style>
 </head>
 <body>
@@ -153,6 +174,7 @@
     <button id="pinBtn" onclick="openPinModal()">🔒 PIN लॉक</button>
     <button onclick="syncTests()">🔄 <span data-i18n="sync">सिंक</span></button>
     <button onclick="toggleLang()">हिन्दी / EN</button>
+    <button id="themeBtn" onclick="toggleTheme()">☀ Light</button>
     <button class="hidden primary" data-admin-only onclick="showPanel('add')">+ HTML Test</button>
     <button class="hidden" data-admin-only onclick="exportTestsJson()">⬇ tests.json</button>
   </div>
@@ -218,9 +240,9 @@
 <!-- Full Screen Player -->
 <div id="panelPlayer" class="hidden">
   <div class="player-top">
-    <button onclick="closePlayer()" style="padding:6px 12px">← Back</button>
+    <button onclick="closePlayer()" style="padding:4px 10px;font-size:12px">← Back</button>
     <div id="playerTitle">Mock Test</div>
-    <div style="width:68px"></div>
+    <div style="width:60px"></div>
   </div>
   <iframe id="playerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
 </div>
@@ -245,6 +267,19 @@ let isAdmin = sessionStorage.getItem("gaurav_admin_ok") === "1";
 let lang = "hi";
 let activeCat = "ALL";
 let tests = JSON.parse(localStorage.getItem("gaurav_tests_v3") || "[]");
+
+let curTheme = localStorage.getItem("gaurav_theme") || "dark";
+function applyTheme(t){
+  curTheme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("gaurav_theme", t);
+  const btn = document.getElementById("themeBtn");
+  if(btn) btn.textContent = t === "light" ? "🌙 Dark" : "☀ Light";
+}
+function toggleTheme(){
+  applyTheme(curTheme === "dark" ? "light" : "dark");
+}
+applyTheme(curTheme);
 
 async function sha256Hex(str){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
