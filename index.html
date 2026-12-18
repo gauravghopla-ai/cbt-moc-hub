@@ -180,12 +180,12 @@
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100vh;
     }
     .player-top{
-  display:none !important;
-}
+      display:none !important;
+    }
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-   #playerFrame{flex:1;width:100%;height:100vh;border:0;background:#fff}
+    #playerFrame{flex:1;width:100%;height:100vh;border:0;background:#fff}
 
     /* PIN Modal */
     #pinModal{
@@ -221,7 +221,7 @@
     <img class="sb-logo" src="./1000103296.png" onerror="this.src='./icon-512.png';this.onerror=null;" alt="GAURAV" />
     <div>
       <div class="sb-name">GAURAV</div>
-      <div class="sb-sub">CBT Mock Hub • Offline</div>
+      <div class="sb-sub">CBT Mock Hub • Cloud</div>
     </div>
   </div>
 
@@ -286,8 +286,8 @@
         <div class="stat-ico">📚</div>
       </div>
       <div class="stat">
-        <div><div class="k" data-i18n="stSync">स्टेटस</div><div class="v" id="syncBadge" style="font-size:15px;color:var(--teal)">ऑफ़लाइन</div></div>
-        <div class="stat-ico">✅</div>
+        <div><div class="k" data-i18n="stSync">स्टेटस</div><div class="v" id="syncBadge" style="font-size:15px;color:var(--teal)">कनेक्ट हो रहा...</div></div>
+        <div class="stat-ico">☁️</div>
       </div>
     </div>
 
@@ -313,7 +313,7 @@
         <input id="tMeta" placeholder="Info (optional, e.g. 130 Qs • 120 min • +1/-0.33)" />
         <input type="file" id="tFile" accept=".html,text/html" />
         <div class="btn-row" style="margin-top:4px">
-          <button class="go-btn" style="width:auto;padding:9px 18px" onclick="saveHtmlTest()">Save & Add</button>
+          <button class="go-btn" id="saveTestBtn" style="width:auto;padding:9px 18px" onclick="saveHtmlTest()">Save & Cloud Sync</button>
           <button class="top-btn" onclick="showPanel('tests')">Cancel</button>
         </div>
       </div>
@@ -347,6 +347,58 @@
     </div>
   </div>
 </div>
+
+<!-- Firebase Cloud Sync SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAoLhmoz_l9avVx16dtJ0Cq93rDysEFkxo",
+    authDomain: "gaurav-27d7b.firebaseapp.com",
+    projectId: "gaurav-27d7b",
+    storageBucket: "gaurav-27d7b.firebasestorage.app",
+    messagingSenderId: "815041571257",
+    appId: "1:815041571257:web:376c5747964a9da9332e68",
+    measurementId: "G-03RTMQ7Q76"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.cloudSaveTest = async (testObj) => {
+    await setDoc(doc(db, "cbt_tests", String(testObj.id)), testObj);
+  };
+
+  window.cloudDeleteTest = async (id) => {
+    await deleteDoc(doc(db, "cbt_tests", String(id)));
+  };
+
+  window.cloudReady = true;
+
+  onSnapshot(collection(db, "cbt_tests"), (snapshot) => {
+    const cloudTests = [];
+    snapshot.forEach((d) => {
+      const data = d.data();
+      cloudTests.push({ id: d.id, ...data });
+    });
+    // Naye test upar dikhane ke liye sort
+    cloudTests.sort((a, b) => Number(b.id) - Number(a.id));
+
+    if(cloudTests.length > 0 || window._cloudInitialized){
+      tests = cloudTests;
+      localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
+      renderTests();
+    }
+    window._cloudInitialized = true;
+    const badge = document.getElementById("syncBadge");
+    if(badge) badge.textContent = "☁️ सिंक (" + cloudTests.length + ")";
+  }, (err) => {
+    console.error("Firestore sync error:", err);
+    const badge = document.getElementById("syncBadge");
+    if(badge) badge.textContent = "ऑफ़लाइन";
+  });
+</script>
 
 <script>
 const ADMIN_PIN_HASH = "c5750354e6728a567157593848056d5730c607f57f1030527942467d57627098";
@@ -444,7 +496,7 @@ function setCat(c){
   renderTests();
 }
 
-function saveHtmlTest(){
+async function saveHtmlTest(){
   if(!isAdmin) return;
   const title = document.getElementById("tTitle").value.trim() || "Untitled Mock";
   const cat = document.getElementById("tCat").value;
@@ -453,26 +505,50 @@ function saveHtmlTest(){
   const file = document.getElementById("tFile").files[0];
   if(!file) return alert("HTML file chunein");
 
+  const saveBtn = document.getElementById("saveTestBtn");
+  saveBtn.textContent = "Saving...";
+  saveBtn.disabled = true;
+
   const reader = new FileReader();
-  reader.onload = () => {
-    tests.unshift({ id: Date.now().toString(), title, cat, subj, meta, html: reader.result });
+  reader.onload = async () => {
+    const newTest = { id: Date.now().toString(), title, cat, subj, meta, html: reader.result };
+    tests.unshift(newTest);
     localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
+
+    try{
+      if(window.cloudSaveTest){
+        await window.cloudSaveTest(newTest);
+      }
+    }catch(e){
+      console.error(e);
+      alert("Local mein save ho gaya, par cloud sync fail hua. Internet check karein.");
+    }
+
     document.getElementById("tTitle").value = "";
     document.getElementById("tSubj").value = "";
     document.getElementById("tMeta").value = "";
     document.getElementById("tFile").value = "";
+    saveBtn.textContent = "Save & Cloud Sync";
+    saveBtn.disabled = false;
     showPanel("tests");
     renderTests();
   };
   reader.readAsText(file);
 }
 
-function deleteTest(id){
+async function deleteTest(id){
   if(!isAdmin) return;
   if(!confirm("Kya ye test delete karna hai?")) return;
   tests = tests.filter(t => t.id !== id);
   localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
   renderTests();
+  try{
+    if(window.cloudDeleteTest){
+      await window.cloudDeleteTest(id);
+    }
+  }catch(e){
+    console.error("Cloud delete error:", e);
+  }
 }
 
 function openTest(id){
@@ -502,16 +578,22 @@ async function syncTests(silent = false){
     const res = await fetch("./tests.json?t=" + Date.now());
     if(!res.ok) throw new Error("fetch failed");
     const remote = await res.json();
-    if(Array.isArray(remote)){
+    if(Array.isArray(remote) && remote.length){
       tests = remote;
       localStorage.setItem("gaurav_tests_v3", JSON.stringify(tests));
       renderTests();
-      if(badge) badge.textContent = "सिंक (" + tests.length + ")";
-      if(!silent) alert("Synced! Total tests: " + tests.length);
+      if(window.cloudSaveTest){
+        for(const t of remote){
+          if(!t.id) t.id = Date.now().toString();
+          await window.cloudSaveTest(t);
+        }
+      }
+      if(badge) badge.textContent = "☁️ सिंक (" + tests.length + ")";
+      if(!silent) alert("Cloud synced! Total tests: " + tests.length);
     }
   }catch(e){
-    if(badge) badge.textContent = "ऑफ़लाइन";
-    if(!silent) alert("tests.json sync nahi ho paya");
+    if(badge && !window.cloudReady) badge.textContent = "ऑफ़लाइन";
+    if(!silent) alert("Auto cloud sync pehle se chalu hai!");
   }
 }
 
@@ -564,7 +646,7 @@ function renderTests(){
 
   const box = document.getElementById("testList");
   if(!list.length){
-    box.innerHTML = `<div style='color:var(--muted);grid-column:1/-1;padding:12px'>${lang === "hi" ? "इस फ़ोल्डर में कोई टेस्ट नहीं है। PIN अनलॉक करके नया टेस्ट जोड़ें या सिंक करें।" : "No tests in this folder. Unlock PIN to add a test or click Sync."}</div>`;
+    box.innerHTML = `<div style='color:var(--muted);grid-column:1/-1;padding:12px'>${lang === "hi" ? "इस फ़ोल्डर में कोई टेस्ट नहीं है। PIN अनलॉक करके नया टेस्ट जोड़ें।" : "No tests in this folder. Unlock PIN to add a test."}</div>`;
     return;
   }
 
@@ -592,9 +674,6 @@ if("serviceWorker" in navigator){
 }
 
 updateAdminUI();
-if(!tests.length){
-  syncTests(true);
-}
 </script>
 </body>
 </html>
