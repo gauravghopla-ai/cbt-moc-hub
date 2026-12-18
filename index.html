@@ -699,6 +699,42 @@ function injectTestEnhancements(html, durationMin){
     out = out.replace(/30\s*Minute\s*Timer/gi, `${mins} Minute Timer`);
     out = out.replace(/30\s*Min/g, `${mins} Min`);
   }
+  const ENHANCE_JS = `
+<script>
+window.addEventListener("load", function(){
+  // 1. Neeche wala "All 20 Tests" button hide karein
+  document.querySelectorAll("button, a").forEach(function(el){
+    if(/All\\s+20\\s+Tests/i.test((el.textContent || "").trim())){
+      el.style.display = "none";
+    }
+  });
+
+  // 2. "Save & Next" ke left side mein thodi doori par "← Previous" button add karein
+  const acts = document.querySelector(".exam-grid > .card:first-child .actions");
+  if(acts && !document.getElementById("gauravPrevBtn")){
+    const nextBtn = acts.querySelector("button:last-of-type");
+    if(nextBtn){
+      const prevBtn = document.createElement("button");
+      prevBtn.id = "gauravPrevBtn";
+      prevBtn.type = "button";
+      prevBtn.className = "btn";
+      prevBtn.textContent = "← Previous";
+      prevBtn.style.cssText = "margin-right:12px;background:#e2e8f0;color:#0f172a;border:1px solid #cbd5e1;font-weight:700;padding:10px 16px;border-radius:8px;cursor:pointer;";
+      prevBtn.onclick = function(){
+        const cur = document.querySelector(".pal button.current, .pal .current, .pal button.active");
+        if(cur && cur.previousElementSibling){
+          cur.previousElementSibling.click();
+        }
+      };
+      nextBtn.parentNode.insertBefore(prevBtn, nextBtn);
+    }
+  }
+});
+<\/script>`;
+  if(!out.includes("gauravPrevBtn")){
+    if(out.includes("</body>")) out = out.replace("</body>", ENHANCE_JS + "\n</body>");
+    else out = out + ENHANCE_JS;
+  }
   return out;
 }
 
