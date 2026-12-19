@@ -1272,7 +1272,7 @@ function openTest(id){
       const win = pf.contentWindow;
       const doc = pf.contentDocument || win.document;
 
-      // 0. UNIVERSAL PAUSE / RESUME (Free + Paid, Laptop + Phone sabke liye)
+      // 0. UNIVERSAL PAUSE / RESUME (Free + Paid, Laptop + Phone)
       win._hubPaused = false;
       const _origSetInterval = win.setInterval.bind(win);
       win.setInterval = function(fn, delay, ...args) {
@@ -1303,20 +1303,23 @@ function openTest(id){
         }
       };
 
-      const topBar = document.querySelector(".player-top");
-      if (topBar) {
+      // Pause button ko LEFT side (avatar ke bagal) mein rakhein taaki right side ka Timer / EN-HI / Menu na chhupe
+      const playerLeft = document.querySelector(".player-left");
+      if (playerLeft) {
         let pBtn = document.getElementById("hubPauseBtn");
         if (!pBtn) {
           pBtn = document.createElement("button");
           pBtn.id = "hubPauseBtn";
           pBtn.type = "button";
-          pBtn.style.cssText = "margin-left:auto;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:#f59e0b;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;pointer-events:auto;";
-          topBar.appendChild(pBtn);
+          pBtn.style.cssText = "padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:#f59e0b;color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;pointer-events:auto;";
+          playerLeft.appendChild(pBtn);
         }
         pBtn.textContent = "⏸ Pause";
+        pBtn.style.display = "inline-flex";
         pBtn.onclick = () => toggleHubPause();
       }
 
+      // Test ke andar wale Pause button ko bhi isi se jod dein
       doc.addEventListener("click", function(e) {
         const btn = e.target.closest("button");
         if (!btn || btn.id === "hubResumeInner") return;
@@ -1327,9 +1330,12 @@ function openTest(id){
         }
       }, true);
 
-      // 1. SIRF PHONE (<= 768px) ke liye Testbook-style Slide-in Drawer (Laptop 100% same rahega)
+      // 1. SIRF PHONE (<= 768px) ke liye Slide-in Drawer (Laptop 100% same rahega)
       const st = doc.createElement("style");
       st.textContent = `@media (max-width: 768px) {
+        .mob-has-drawer header, .mob-has-drawer .header, .mob-has-drawer .topbar, .mob-has-drawer .top-bar {
+          padding-right: 48px !important;
+        }
         .mob-drawer-pal {
           position: fixed !important;
           top: 0 !important;
@@ -1377,7 +1383,7 @@ function openTest(id){
       }`;
       doc.head.appendChild(st);
 
-      // 2. Previous button fix (Laptop + Phone dono ke liye)
+      // 2. Previous button click handler (Free + Paid dono ke liye)
       doc.addEventListener("click", function(e) {
         const btn = e.target.closest("button");
         if (!btn || !/previous/i.test(btn.textContent || "")) return;
@@ -1402,7 +1408,9 @@ function openTest(id){
       try {
         const doc = pf.contentDocument || pf.contentWindow.document;
         const all = Array.from(doc.querySelectorAll("div, span, h1, h2, h3, p, b, strong"));
+        const allBtns = Array.from(doc.querySelectorAll("button"));
 
+        // Title sync
         const match = all.find(el => {
           if (el.tagName === "BUTTON" || el.children.length > 0) return false;
           const r = el.getBoundingClientRect();
@@ -1414,12 +1422,33 @@ function openTest(id){
           match.style.visibility = "hidden";
         }
 
-        const hasBottomSub = Array.from(doc.querySelectorAll("button")).some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
-        const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
+        // Duplicate Pause button fix: Agar test ke andar apna Pause button hai, toh upar wala orange Pause hide kar dein
+        const hasOwnPause = allBtns.some(b => /^pause$/i.test((b.textContent || "").trim()) && b.offsetParent !== null);
+        const hubPBtn = document.getElementById("hubPauseBtn");
+        if (hubPBtn) hubPBtn.style.display = hasOwnPause ? "none" : "inline-flex";
+
+        // Universal Previous button: Agar Save & Next hai par Previous nahi hai, toh add kar dein
+        const hasPrev = allBtns.some(b => /previous/i.test((b.textContent || "").trim()));
+        if (!hasPrev) {
+          const saveNextBtn = allBtns.find(b => /save\s*&\s*next/i.test((b.textContent || "").trim()));
+          if (saveNextBtn && saveNextBtn.parentNode) {
+            const prevBtn = doc.createElement("button");
+            prevBtn.id = "gauravAutoPrevBtn";
+            prevBtn.type = "button";
+            prevBtn.textContent = "← Previous";
+            prevBtn.style.cssText = "padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer;margin-right:8px;";
+            saveNextBtn.parentNode.insertBefore(prevBtn, saveNextBtn);
+          }
+        }
+
+        // Upar wala duplicate Submit button hatayein
+        const hasBottomSub = allBtns.some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
+        const topSub = allBtns.find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
         if (topSub && hasBottomSub) topSub.style.display = "none";
 
+        // SIRF PHONE par: Agar test mein pehle se menu button NAHI hai, tabhi drawer banayein
         if (window.innerWidth <= 768) {
-          const hasOwnMenu = Array.from(doc.querySelectorAll("button")).some(b => b.id !== "mobDrawerBtn" && /☰|≡/.test((b.textContent || "").trim()));
+          const hasOwnMenu = allBtns.some(b => b.id !== "mobDrawerBtn" && /☰|≡/.test((b.textContent || "").trim()));
           if (!hasOwnMenu) {
             const qpEl = all.find(el => el.children.length === 0 && /^question palette$/i.test((el.textContent || "").trim()));
             if (qpEl) {
@@ -1429,6 +1458,7 @@ function openTest(id){
                 box = box.parentElement;
               }
               if (!/Save\s*&\s*Next/i.test(box.innerText || "")) {
+                doc.body.classList.add("mob-has-drawer");
                 if (!box.classList.contains("mob-drawer-pal")) {
                   box.classList.add("mob-drawer-pal");
                   box.addEventListener("click", (e) => {
