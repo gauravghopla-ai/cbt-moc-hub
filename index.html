@@ -1160,23 +1160,24 @@ document.getElementById("playerCenterTitle").textContent = "";
   history.pushState({ screen: 'player' }, '', '#player');
   document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
   const pf = document.getElementById("playerFrame");
+if (window._titleSync) clearInterval(window._titleSync);
 pf.onload = function() {
-  setTimeout(function() {
+  window._titleSync = setInterval(function() {
     try {
       const doc = pf.contentDocument || pf.contentWindow.document;
       const all = Array.from(doc.querySelectorAll("div, span, h1, h2, h3, p, b, strong"));
       const match = all.find(el => {
-  if (el.children.length > 0) return false;
-  if (el.offsetParent === null) return false;
-  const txt = (el.textContent || "").trim();
-  return txt.length > 3 && txt.length < 35 && /test\s*\d+/i.test(txt) && !txt.includes("–") && !txt.includes("-");
-});
+        if (el.tagName === "BUTTON" || el.children.length > 0) return false;
+        const r = el.getBoundingClientRect();
+        const txt = (el.textContent || "").trim();
+        return txt.length > 3 && r.width > 0 && r.top >= 0 && r.top < 55 && r.left < 100;
+      });
       if (match) {
         document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
-        match.style.display = "none";
+        match.style.visibility = "hidden";
       }
     } catch (e) {}
-  }, 150);
+  }, 250);
 };
 }
 
