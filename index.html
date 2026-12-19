@@ -1155,10 +1155,21 @@ function openTest(id){
   }
   document.getElementById("playerTitle").textContent = t.title;
   
-  document.getElementById("playerCenterTitle").textContent = t.title;
-showPanel("player");
+document.getElementById("playerCenterTitle").textContent = "";
+  showPanel("player");
   history.pushState({ screen: 'player' }, '', '#player');
   document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
+  const pf = document.getElementById("playerFrame");
+pf.onload = function() {
+  try {
+    const doc = pf.contentDocument || pf.contentWindow.document;
+    const h = doc.querySelector("h1, h2, h3, .test-title, .header-title, header div");
+    if (h && h.textContent.trim()) {
+      document.getElementById("playerCenterTitle").textContent = h.textContent.trim();
+      h.style.display = "none";
+    }
+  } catch (e) {}
+};
 }
 
 function openPayModal(t){
