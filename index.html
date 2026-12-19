@@ -199,6 +199,7 @@
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100dvh;
     }
 .player-top{position:absolute;top:0;left:0;right:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:transparent;color:#fff;}
+    @media(max-width:768px){#playerTitle,#playerCenterTitle{display:none!important;}}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1162,6 +1163,39 @@ document.getElementById("playerCenterTitle").textContent = "";
   const pf = document.getElementById("playerFrame");
 if (window._titleSync) clearInterval(window._titleSync);
 pf.onload = function() {
+  try {
+    const doc = pf.contentDocument || pf.contentWindow.document;
+
+    // 1. सिर्फ़ Phone के लिए: Question Palette और Submit Test पूरा दिखे (Laptop 100% same रहेगा)
+    const st = doc.createElement("style");
+    st.textContent = `@media (max-width: 768px) {
+      html, body { height: auto !important; min-height: 100% !important; overflow-y: auto !important; }
+      .main, .layout, .container, .exam-body, .content, .exam-wrap, .split { display: flex !important; flex-direction: column !important; height: auto !important; overflow: visible !important; }
+      .sidebar, .palette, .question-palette, .right-panel, aside { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; border-left: none !important; border-top: 1px solid #e2e8f0 !important; padding-bottom: 30px !important; }
+    }`;
+    doc.head.appendChild(st);
+
+    // 2. Previous बटन fix (Laptop + Phone दोनों के लिए)
+    doc.addEventListener("click", function(e) {
+      const btn = e.target.closest("button");
+      if (!btn || !/previous/i.test(btn.textContent || "")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const m = (doc.body.innerText || "").match(/Question\s+(\d+)\s*\//i);
+      if (m) {
+        const prevNum = parseInt(m[1], 10) - 1;
+        if (prevNum >= 1) {
+          const pBtn = Array.from(doc.querySelectorAll("button, div, span")).find(el => {
+            if (el.children.length > 0 || (el.textContent || "").trim() !== String(prevNum)) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 15 && r.width < 65 && r.height > 15 && r.height < 65;
+          });
+          if (pBtn) pBtn.click();
+        }
+      }
+    }, true);
+  } catch (e) {}
+
   window._titleSync = setInterval(function() {
     try {
       const doc = pf.contentDocument || pf.contentWindow.document;
@@ -1176,6 +1210,10 @@ pf.onload = function() {
         document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
         match.style.visibility = "hidden";
       }
+      // 3. ऊपर वाला डुप्लीकेट Submit बटन हटाएँ
+      const hasBottomSub = Array.from(doc.querySelectorAll("button")).some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
+      const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
+      if (topSub && hasBottomSub) topSub.style.display = "none";
     } catch (e) {}
   }, 250);
 };
