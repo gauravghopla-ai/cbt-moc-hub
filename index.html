@@ -198,7 +198,7 @@
       position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100dvh;
     }
-.player-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0d1b2a;color:#fff;}
+.player-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0d1b2a;color:#fff;}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -480,6 +480,7 @@
       <img class="player-avatar" src="./1000103296.png" onerror="this.src='./icon-512.png';this.onerror=null;" alt="GAURAV" />
       <div id="playerTitle">Mock Test</div>
     </div>
+    <div id="playerCenterTitle" style="position:absolute;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;color:#fff;white-space:nowrap;"></div>
     <span style="font-size:11px;color:#94a3b8;font-weight:700">GAURAV</span>
   </div>
   <iframe id="playerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
