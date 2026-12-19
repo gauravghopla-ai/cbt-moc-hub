@@ -1154,7 +1154,9 @@ function openTest(id){
     return;
   }
   document.getElementById("playerTitle").textContent = t.title;
-  showPanel("player");
+  
+  document.getElementById("playerCenterTitle").textContent = t.title;
+showPanel("player");
   history.pushState({ screen: 'player' }, '', '#player');
   document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
 }
