@@ -1163,11 +1163,15 @@ document.getElementById("playerCenterTitle").textContent = "";
 pf.onload = function() {
   try {
     const doc = pf.contentDocument || pf.contentWindow.document;
-    const h = doc.querySelector("h1, h2, h3, .test-title, .header-title, header div");
-    if (h && h.textContent.trim()) {
-      document.getElementById("playerCenterTitle").textContent = h.textContent.trim();
-      h.style.display = "none";
-    }
+    const els = Array.from(doc.querySelectorAll("h1, h2, h3, .test-title, .header-title, .exam-title, header div, .top-bar div, .topbar div"));
+const h = els.find(el => {
+  const txt = (el.textContent || "").trim();
+  return el.offsetParent !== null && txt.length > 0 && txt.length < 40 && /test\s*\d+/i.test(txt) && !txt.includes("–") && !txt.includes("-");
+});
+if (h) {
+  document.getElementById("playerCenterTitle").textContent = h.textContent.trim();
+  h.style.display = "none";
+}
   } catch (e) {}
 };
 }
