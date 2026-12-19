@@ -1166,16 +1166,88 @@ pf.onload = function() {
   try {
     const doc = pf.contentDocument || pf.contentWindow.document;
 
-    // 1. सिर्फ़ Phone के लिए: Question Palette और Submit Test पूरा दिखे (Laptop 100% same रहेगा)
+    // 1. SIRF PHONE (<= 768px) ke liye Testbook-style Slide-in Drawer (Laptop 100% same rahega)
     const st = doc.createElement("style");
     st.textContent = `@media (max-width: 768px) {
-      html, body { height: auto !important; min-height: 100% !important; overflow-y: auto !important; }
-      .main, .layout, .container, .exam-body, .content, .exam-wrap, .split { display: flex !important; flex-direction: column !important; height: auto !important; overflow: visible !important; }
-      .sidebar, .palette, .question-palette, .right-panel, aside { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; border-left: none !important; border-top: 1px solid #e2e8f0 !important; padding-bottom: 30px !important; }
+      header, .header, .topbar, .top-bar { padding-right: 52px !important; }
+      .sidebar, .palette, .question-palette, .right-panel, aside {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important;
+        width: 82% !important;
+        max-width: 320px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: 99999 !important;
+        background: #ffffff !important;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.45) !important;
+        overflow-y: auto !important;
+        transition: right 0.25s ease !important;
+        padding-top: 52px !important;
+        padding-bottom: 24px !important;
+        box-sizing: border-box !important;
+      }
+      .sidebar.mob-open, .palette.mob-open, .question-palette.mob-open, .right-panel.mob-open, aside.mob-open {
+        right: 0 !important;
+      }
+      #mobDrawerBtn {
+        position: fixed !important;
+        top: 7px !important;
+        right: 8px !important;
+        z-index: 100001 !important;
+        background: rgba(255,255,255,0.18) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255,255,255,0.35) !important;
+        border-radius: 6px !important;
+        width: 36px !important;
+        height: 32px !important;
+        font-size: 19px !important;
+        line-height: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+      }
+      #mobDrawerBackdrop {
+        display: none;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(0,0,0,0.55) !important;
+        z-index: 99998 !important;
+      }
+      #mobDrawerBackdrop.mob-open { display: block !important; }
     }`;
     doc.head.appendChild(st);
 
-    // 2. Previous बटन fix (Laptop + Phone दोनों के लिए)
+    if (window.innerWidth <= 768) {
+      const pal = doc.querySelector(".sidebar, .palette, .question-palette, .right-panel, aside");
+      if (pal && !doc.getElementById("mobDrawerBtn")) {
+        const bg = doc.createElement("div");
+        bg.id = "mobDrawerBackdrop";
+        doc.body.appendChild(bg);
+
+        const mBtn = doc.createElement("button");
+        mBtn.id = "mobDrawerBtn";
+        mBtn.type = "button";
+        mBtn.textContent = "☰";
+        doc.body.appendChild(mBtn);
+
+        const toggleDrawer = (forceClose) => {
+          const open = forceClose ? false : !pal.classList.contains("mob-open");
+          pal.classList.toggle("mob-open", open);
+          bg.classList.toggle("mob-open", open);
+          mBtn.textContent = open ? "✕" : "☰";
+        };
+
+        mBtn.addEventListener("click", () => toggleDrawer(false));
+        bg.addEventListener("click", () => toggleDrawer(true));
+        pal.addEventListener("click", (e) => {
+          if (e.target.closest("button")) setTimeout(() => toggleDrawer(true), 120);
+        });
+      }
+    }
+
+    // 2. Previous button fix (Laptop + Phone dono ke liye)
     doc.addEventListener("click", function(e) {
       const btn = e.target.closest("button");
       if (!btn || !/previous/i.test(btn.textContent || "")) return;
@@ -1210,7 +1282,7 @@ pf.onload = function() {
         document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
         match.style.visibility = "hidden";
       }
-      // 3. ऊपर वाला डुप्लीकेट Submit बटन हटाएँ
+      // 3. Upar wala duplicate Submit button hatayein
       const hasBottomSub = Array.from(doc.querySelectorAll("button")).some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
       const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
       if (topSub && hasBottomSub) topSub.style.display = "none";
