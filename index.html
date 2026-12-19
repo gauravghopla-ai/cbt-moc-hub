@@ -1166,10 +1166,11 @@ pf.onload = function() {
       const doc = pf.contentDocument || pf.contentWindow.document;
       const all = Array.from(doc.querySelectorAll("div, span, h1, h2, h3, p, b, strong"));
       const match = all.find(el => {
-        if (el.children.length > 0) return false;
-        const txt = (el.textContent || "").trim();
-        return txt.length > 3 && txt.length < 35 && /test\s*\d+/i.test(txt) && !txt.includes("–") && !txt.includes("-");
-      });
+  if (el.children.length > 0) return false;
+  if (el.offsetParent === null) return false;
+  const txt = (el.textContent || "").trim();
+  return txt.length > 3 && txt.length < 35 && /test\s*\d+/i.test(txt) && !txt.includes("–") && !txt.includes("-");
+});
       if (match) {
         document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
         match.style.display = "none";
