@@ -1222,7 +1222,7 @@ pf.onload = function() {
       if (!btn || !/previous/i.test(btn.textContent || "")) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      const m = (doc.body.innerText || "").match(/Question\s+(\d+)\s*\//i);
+      const m = (doc.body.innerText || "").match(/Question\s+(?:No\.?\s*)?(\d+)\s*(?:\/|of)/i);
       if (m) {
         const prevNum = parseInt(m[1], 10) - 1;
         if (prevNum >= 1) {
@@ -1259,50 +1259,55 @@ pf.onload = function() {
       const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
       if (topSub && hasBottomSub) topSub.style.display = "none";
 
-      // 4. SIRF PHONE par: Test start hote hi Question Palette ko slide-in drawer banayein
+      // 4. SIRF PHONE par: Agar test mein pehle se menu button NAHI hai, tabhi drawer banayein
       if (window.innerWidth <= 768) {
-        const qpEl = all.find(el => el.children.length === 0 && /^question palette$/i.test((el.textContent || "").trim()));
-        if (qpEl) {
-          let box = qpEl;
-          while (box.parentElement && box.parentElement !== doc.body) {
-            if (/Question\s+\d+\s*\//i.test(box.parentElement.innerText || "")) break;
-            box = box.parentElement;
-          }
-          if (!box.classList.contains("mob-drawer-pal")) {
-            box.classList.add("mob-drawer-pal");
-            box.addEventListener("click", (e) => {
-              if (e.target.closest("button")) {
-                setTimeout(() => {
-                  box.classList.remove("mob-open");
-                  const bg = doc.getElementById("mobDrawerBackdrop");
-                  const mb = doc.getElementById("mobDrawerBtn");
-                  if (bg) bg.classList.remove("mob-open");
-                  if (mb) mb.textContent = "☰";
-                }, 120);
+        const hasOwnMenu = Array.from(doc.querySelectorAll("button")).some(b => b.id !== "mobDrawerBtn" && /☰|≡/.test((b.textContent || "").trim()));
+        if (!hasOwnMenu) {
+          const qpEl = all.find(el => el.children.length === 0 && /^question palette$/i.test((el.textContent || "").trim()));
+          if (qpEl) {
+            let box = qpEl;
+            while (box.parentElement && box.parentElement !== doc.body) {
+              if (/Question\s+(?:No\.?\s*)?\d+\s*(?:\/|of)|Save\s*&\s*Next/i.test(box.parentElement.innerText || "")) break;
+              box = box.parentElement;
+            }
+            if (!/Save\s*&\s*Next/i.test(box.innerText || "")) {
+              if (!box.classList.contains("mob-drawer-pal")) {
+                box.classList.add("mob-drawer-pal");
+                box.addEventListener("click", (e) => {
+                  if (e.target.closest("button")) {
+                    setTimeout(() => {
+                      box.classList.remove("mob-open");
+                      const bg = doc.getElementById("mobDrawerBackdrop");
+                      const mb = doc.getElementById("mobDrawerBtn");
+                      if (bg) bg.classList.remove("mob-open");
+                      if (mb) mb.textContent = "☰";
+                    }, 120);
+                  }
+                });
               }
-            });
-          }
-          if (!doc.getElementById("mobDrawerBtn")) {
-            const bg = doc.createElement("div");
-            bg.id = "mobDrawerBackdrop";
-            doc.body.appendChild(bg);
+              if (!doc.getElementById("mobDrawerBtn")) {
+                const bg = doc.createElement("div");
+                bg.id = "mobDrawerBackdrop";
+                doc.body.appendChild(bg);
 
-            const mBtn = doc.createElement("button");
-            mBtn.id = "mobDrawerBtn";
-            mBtn.type = "button";
-            mBtn.textContent = "☰";
-            doc.body.appendChild(mBtn);
+                const mBtn = doc.createElement("button");
+                mBtn.id = "mobDrawerBtn";
+                mBtn.type = "button";
+                mBtn.textContent = "☰";
+                doc.body.appendChild(mBtn);
 
-            const toggle = (forceClose) => {
-              const p = doc.querySelector(".mob-drawer-pal");
-              if (!p) return;
-              const open = forceClose ? false : !p.classList.contains("mob-open");
-              p.classList.toggle("mob-open", open);
-              bg.classList.toggle("mob-open", open);
-              mBtn.textContent = open ? "✕" : "☰";
-            };
-            mBtn.addEventListener("click", () => toggle(false));
-            bg.addEventListener("click", () => toggle(true));
+                const toggle = (forceClose) => {
+                  const p = doc.querySelector(".mob-drawer-pal");
+                  if (!p) return;
+                  const open = forceClose ? false : !p.classList.contains("mob-open");
+                  p.classList.toggle("mob-open", open);
+                  bg.classList.toggle("mob-open", open);
+                  mBtn.textContent = open ? "✕" : "☰";
+                };
+                mBtn.addEventListener("click", () => toggle(false));
+                bg.addEventListener("click", () => toggle(true));
+              }
+            }
           }
         }
       }
