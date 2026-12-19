@@ -198,7 +198,7 @@
       position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100dvh;
     }
-    .player-top{display:none !important}
+.player-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0d1b2a;color:#fff;}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1141,6 +1141,7 @@ function openTest(id){
   }
   document.getElementById("playerTitle").textContent = t.title;
   showPanel("player");
+  history.pushState({ screen: 'player' }, '', '#player');
   document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
 }
 
@@ -1394,6 +1395,11 @@ if("serviceWorker" in navigator){
 }
 
 updateAdminUI();
+window.addEventListener('popstate', function () {
+  if (typeof showPanel === 'function') {
+    showPanel('list');
+  }
+});
 </script>
 </body>
 </html>
