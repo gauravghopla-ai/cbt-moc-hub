@@ -133,6 +133,24 @@
     .stat .v{font-size:22px;font-weight:800;margin-top:2px}
     .stat-ico{font-size:22px}
 
+    /* Series & Folder Cards */
+    .folder-card{
+      background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+      padding:20px 18px;box-shadow:var(--shadow);cursor:pointer;
+      display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+      transition:.16s ease;
+    }
+    .folder-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+    .folder-card.free-hero{border-left:5px solid var(--ok)}
+    .folder-card.paid-hero{border-left:5px solid var(--warn)}
+    .folder-ico{font-size:28px;line-height:1}
+    .folder-title{font-size:17px;font-weight:800}
+    .folder-sub{font-size:12.5px;color:var(--muted);font-weight:600}
+    .crumb-bar{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+      margin-bottom:14px;
+    }
+
     /* Testbook-style Cards Grid */
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
     .tcard{
@@ -198,26 +216,26 @@
       position:fixed;inset:0;z-index:99999;margin:0;padding:0;border:0;
       background:#0b1426;display:flex;flex-direction:column;width:100vw;height:100dvh;
     }
-.player-top{position:absolute;top:0;left:0;right:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:transparent;color:#fff;}
+    .player-top{position:absolute;top:0;left:0;right:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:transparent;color:#fff;}
     @media(max-width:768px){#playerTitle,#playerCenterTitle{display:none!important;}}
     .player-left{display:flex;align-items:center;gap:10px;min-width:0}
     .player-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #22d3ee}
     #playerTitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #playerFrame{flex:1;width:100%;height:100dvh;border:0;background:#fff}
     .back-btn {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       pointer-events: auto;
-}
-.back-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
 
     /* Modals */
     .modal-overlay{
@@ -292,7 +310,7 @@
   </div>
 
   <div class="sb-sec">Admin</div>
-  <div class="sb-item hidden" data-admin-only onclick="showPanel('add');toggleSidebar(false)">
+  <div class="sb-item hidden" data-admin-only onclick="openAddInCurrentSection();toggleSidebar(false)">
     <span>➕ HTML Test जोड़ें</span>
   </div>
   <div class="sb-item hidden" data-admin-only onclick="showPanel('codes');toggleSidebar(false)">
@@ -326,7 +344,7 @@
       <select id="subjFilter" class="top-btn hide-sm" style="width:auto;padding:7px 10px" onchange="renderTests()">
         <option value="ALL">सभी विषय</option>
       </select>
-      <button class="top-btn primary hidden" data-admin-only onclick="showPanel('add')">+ HTML Test</button>
+      <button class="top-btn primary hidden" data-admin-only onclick="openAddInCurrentSection()">+ HTML Test</button>
       <img class="avatar-top" src="./1000103296.png" onerror="this.src='./icon-512.png';this.onerror=null;" alt="GAURAV" title="GAURAV" />
     </div>
   </div>
@@ -357,6 +375,7 @@
       <div class="sec-head">
         <h2 class="sec-title" id="secHeading">Your Test Series</h2>
       </div>
+      <div id="navBar" class="crumb-bar hidden"></div>
       <div id="testList" class="grid"></div>
     </div>
 
@@ -365,21 +384,33 @@
       <div class="sec-head"><h2 class="sec-title">Upload Testbook HTML Mock</h2></div>
       <div class="card-box" style="display:grid;gap:10px">
         <input id="tTitle" placeholder="Test Title (e.g. RRB Group D Science 01-20)" />
+
+        <label class="fl">Series Type (Free / Paid)</label>
+        <select id="tAccess" onchange="togglePaidFields()">
+          <option value="free">🟢 Free Series (Sabke liye open)</option>
+          <option value="paid">🔒 Paid Series (UPI QR + Unlock Code)</option>
+        </select>
+
+        <label class="fl">Subject Section</label>
+        <select id="tSubj">
+          <option value="MATH">MATH</option>
+          <option value="SCIENCE">SCIENCE</option>
+          <option value="REASONING">REASONING</option>
+          <option value="TRADE">TRADE</option>
+          <option value="GK GS">GK GS</option>
+          <option value="BSED">BSED</option>
+        </select>
+
+        <label class="fl">Test Category (Full Test / Chapter Test)</label>
         <select id="tCat">
           <option value="Full Test">Full Test</option>
           <option value="Chapter Test">Chapter Test</option>
         </select>
-        <input id="tSubj" placeholder="Subject (e.g. Math, Reasoning, Science, BSED / Fitter)" />
+
         <input id="tMeta" placeholder="Info (optional, e.g. 30 Qs • +1/-0.33)" />
 
         <label class="fl">⏱ Custom Timer in Minutes (Optional — e.g. Science = 15, Math = 30)</label>
         <input id="tDuration" type="number" min="1" max="300" placeholder="e.g. 15 (blank = file default)" />
-
-        <label class="fl">Test Type (Free / Paid)</label>
-        <select id="tAccess" onchange="togglePaidFields()">
-          <option value="free">🟢 Free (Sabke liye open)</option>
-          <option value="paid">🔒 Paid (UPI QR + Unlock Code)</option>
-        </select>
 
         <div id="paidFields" class="hidden" style="display:grid;gap:10px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--line)">
           <input id="tPrice" type="number" min="1" placeholder="Price in ₹ (e.g. 49)" />
@@ -478,12 +509,12 @@
 <div id="panelPlayer" class="hidden">
   <div class="player-top">
     <div class="player-left">
- <button type="button" class="back-btn" onclick="closePlayer()">← Back</button>
+      <button type="button" class="back-btn" onclick="closePlayer()">← Back</button>
       <img class="player-avatar" src="./1000103296.png" onerror="this.src='./icon-512.png';this.onerror=null;" alt="GAURAV" />
       <div id="playerTitle">Mock Test</div>
     </div>
     <div id="playerCenterTitle" style="position:absolute;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;color:#fff;white-space:nowrap;"></div>
-    </div>
+  </div>
   <iframe id="playerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
 </div>
 
@@ -658,22 +689,62 @@
 
 <script>
 const DEFAULT_PIN_HASH = "c5750354e6728a567157593848056d5730c607f57f1030527942467d57627098";
+const HUB_SUBJECTS = ["MATH", "SCIENCE", "REASONING", "TRADE", "GK GS", "BSED"];
+const SUBJ_ICONS = {
+  "MATH": "➗",
+  "SCIENCE": "🔬",
+  "REASONING": "🧠",
+  "TRADE": "🔧",
+  "GK GS": "🌍",
+  "BSED": "📐"
+};
+
 let adminAuth = JSON.parse(localStorage.getItem("gaurav_admin_auth") || `{"pinHash":"${DEFAULT_PIN_HASH}","recoveryKey":"GAURAV"}`);
 let isAdmin = sessionStorage.getItem("gaurav_admin_ok") === "1";
 let lang = "hi";
 let activeCat = "ALL";
+let navSeries = null;   // null | "Free" | "Paid"
+let navSubject = null;  // null | "MATH" | "SCIENCE" | "REASONING" | "TRADE" | "GK GS" | "BSED"
+let navType = null;     // null | "Full Test" | "Chapter Test"
 let tests = JSON.parse(localStorage.getItem("gaurav_tests_v3") || "[]");
 let accessCodes = [];
 let unlockedIds = JSON.parse(localStorage.getItem("gaurav_unlocked_tests") || "[]");
 let payConfig = JSON.parse(localStorage.getItem("gaurav_pay_cfg") || '{"upiId":"","waNum":"","payeeName":"GAURAV","qrBase64":""}');
 let pendingPayTestId = null;
 
+function normalizeSubject(t){
+  const raw = (t.subj || "").trim().toUpperCase();
+  if(HUB_SUBJECTS.includes(raw)) return raw;
+  const s = (raw + " " + (t.title || "")).toUpperCase();
+  if(/BSED|BASIC SCIENCE|ENGINEERING DRAWING/.test(s)) return "BSED";
+  if(/TRADE|FITTER|WELDER|ELECTRICIAN|DIESEL|ITI|MECHANIC|TURNER/.test(s)) return "TRADE";
+  if(/MATH|GANIT|ARITHMETIC|PERCENT|RATIO|ALGEBRA|GEOMETRY|MENSURATION/.test(s)) return "MATH";
+  if(/SCIENCE|PHYSICS|CHEM|BIO|VIGYAN/.test(s)) return "SCIENCE";
+  if(/REASONING|ANALOGY|CODING|PUZZLE|SYLLOGISM/.test(s)) return "REASONING";
+  if(/GK|GS|HISTORY|POLITY|GEOGRAPHY|CURRENT|STATIC|ECONOMICS|GENERAL/.test(s)) return "GK GS";
+  return "GK GS";
+}
+
+function normalizeCat(t){
+  return (t.cat === "Chapter Test") ? "Chapter Test" : "Full Test";
+}
+
+function openAddInCurrentSection(){
+  if(!isAdmin) return;
+  document.getElementById("tAccess").value = (navSeries === "Paid") ? "paid" : "free";
+  togglePaidFields();
+  document.getElementById("tSubj").value = navSubject || "MATH";
+  document.getElementById("tCat").value = navType || (activeCat === "Chapter Test" ? "Chapter Test" : "Full Test");
+  showPanel("add");
+}
+
 /* Auto-Injected Testbook Full-Screen Responsive Style for ALL Tests (Phone + Laptop + Large Screen) */
 const TESTBOOK_FULLSCREEN_CSS = `
 <style id="gaurav-tb-full">
   html, body { height: 100dvh !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; }
-.hide { display: none !important; }
-  .wrap:not(.hide) { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; flex: 1 !important; display: flex !important; flex-direction: column !important; }  #hubScreen, #resultScreen { padding: 14px !important; }
+  .hide { display: none !important; }
+  .wrap:not(.hide) { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; flex: 1 !important; display: flex !important; flex-direction: column !important; }
+  #hubScreen, #resultScreen { padding: 14px !important; }
   #examScreen { height: calc(100dvh - 50px) !important; overflow: hidden !important; }
   .exam-grid { display: grid !important; grid-template-columns: 1fr 290px !important; gap: 0 !important; height: 100% !important; width: 100% !important; }
   .exam-grid > .card:first-child {
@@ -717,14 +788,12 @@ function injectTestEnhancements(html, durationMin){
   const ENHANCE_JS = `
 <script>
 window.addEventListener("load", function(){
-  // 1. Neeche wala "All 20 Tests" button hide karein
   document.querySelectorAll("button, a").forEach(function(el){
     if(/All\\s+20\\s+Tests/i.test((el.textContent || "").trim())){
       el.style.display = "none";
     }
   });
 
-  // 2. "Save & Next" ke left side mein thodi doori par "← Previous" button add karein
   const acts = document.querySelector(".exam-grid > .card:first-child .actions");
   if(acts && !document.getElementById("gauravPrevBtn")){
     const nextBtn = acts.querySelector("button:last-of-type");
@@ -1044,14 +1113,48 @@ async function savePaySettings(){
 
 function setCat(c){
   activeCat = c;
+  if(c === "ALL"){
+    navSeries = null; navSubject = null; navType = null;
+  } else if(c === "Free"){
+    navSeries = "Free"; navSubject = null; navType = null;
+  } else if(c === "Paid"){
+    navSeries = "Paid"; navSubject = null; navType = null;
+  } else {
+    navSeries = null; navSubject = null; navType = null;
+  }
   ["navALL","navFull","navChap","navFree","navPaid"].forEach(id => document.getElementById(id)?.classList.remove("active"));
   if(c === "ALL") document.getElementById("navALL")?.classList.add("active");
   else if(c === "Full Test") document.getElementById("navFull")?.classList.add("active");
   else if(c === "Chapter Test") document.getElementById("navChap")?.classList.add("active");
   else if(c === "Free") document.getElementById("navFree")?.classList.add("active");
   else if(c === "Paid") document.getElementById("navPaid")?.classList.add("active");
-  document.getElementById("secHeading").textContent = c === "ALL" ? "Your Test Series" : c + (c === "Free" || c === "Paid" ? " Tests" : "");
   showPanel("tests");
+  renderTests();
+}
+
+function openSeries(series){
+  activeCat = series;
+  navSeries = series;
+  navSubject = null;
+  navType = null;
+  renderTests();
+}
+
+function openSubject(subj){
+  navSubject = subj;
+  navType = null;
+  renderTests();
+}
+
+function openType(type){
+  navType = type;
+  renderTests();
+}
+
+function navBack(){
+  if(navType){ navType = null; }
+  else if(navSubject){ navSubject = null; }
+  else if(navSeries){ navSeries = null; activeCat = "ALL"; }
   renderTests();
 }
 
@@ -1059,7 +1162,7 @@ async function saveHtmlTest(){
   if(!isAdmin) return;
   const title = document.getElementById("tTitle").value.trim() || "Untitled Mock";
   const cat = document.getElementById("tCat").value;
-  const subj = document.getElementById("tSubj").value.trim() || "General";
+  const subj = document.getElementById("tSubj").value;
   const durationMin = parseInt(document.getElementById("tDuration").value, 10) || 0;
   const metaInput = document.getElementById("tMeta").value.trim();
   const meta = metaInput || (durationMin > 0 ? `${durationMin} min • +1 / -0.33` : "+1 / -0.33");
@@ -1094,16 +1197,19 @@ async function saveHtmlTest(){
     }
 
     document.getElementById("tTitle").value = "";
-    document.getElementById("tSubj").value = "";
     document.getElementById("tDuration").value = "";
     document.getElementById("tMeta").value = "";
     document.getElementById("tPrice").value = "";
     document.getElementById("tCode").value = "";
-    document.getElementById("tAccess").value = "free";
-    togglePaidFields();
     document.getElementById("tFile").value = "";
     saveBtn.textContent = "Save & Cloud Sync";
     saveBtn.disabled = false;
+
+    // Save hote hi usi section mein le jayein jahan test add kiya hai
+    navSeries = isPaid ? "Paid" : "Free";
+    activeCat = navSeries;
+    navSubject = subj;
+    navType = cat;
     showPanel("tests");
     renderTests();
   };
@@ -1155,165 +1261,217 @@ function openTest(id){
     return;
   }
   document.getElementById("playerTitle").textContent = t.title;
-  
-document.getElementById("playerCenterTitle").textContent = "";
+  document.getElementById("playerCenterTitle").textContent = "";
   showPanel("player");
   history.pushState({ screen: 'player' }, '', '#player');
   document.getElementById("playerFrame").srcdoc = injectTestEnhancements(t.html, t.durationMin);
   const pf = document.getElementById("playerFrame");
-if (window._titleSync) clearInterval(window._titleSync);
-pf.onload = function() {
-  try {
-    const doc = pf.contentDocument || pf.contentWindow.document;
-
-    // 1. SIRF PHONE (<= 768px) ke liye Testbook-style Slide-in Drawer (Laptop 100% same rahega)
-    const st = doc.createElement("style");
-    st.textContent = `@media (max-width: 768px) {
-      .mob-drawer-pal {
-        position: fixed !important;
-        top: 0 !important;
-        right: -100% !important;
-        width: 82% !important;
-        max-width: 320px !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        z-index: 99999 !important;
-        background: #ffffff !important;
-        box-shadow: -4px 0 20px rgba(0,0,0,0.45) !important;
-        overflow-y: auto !important;
-        transition: right 0.25s ease !important;
-        padding: 54px 12px 24px 12px !important;
-        box-sizing: border-box !important;
-        display: block !important;
-      }
-      .mob-drawer-pal.mob-open { right: 0 !important; }
-      #mobDrawerBtn {
-        position: fixed !important;
-        top: 7px !important;
-        right: 8px !important;
-        z-index: 100001 !important;
-        background: rgba(255,255,255,0.2) !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(255,255,255,0.4) !important;
-        border-radius: 6px !important;
-        width: 36px !important;
-        height: 32px !important;
-        font-size: 19px !important;
-        line-height: 1 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        cursor: pointer !important;
-      }
-      #mobDrawerBackdrop {
-        display: none;
-        position: fixed !important;
-        inset: 0 !important;
-        background: rgba(0,0,0,0.55) !important;
-        z-index: 99998 !important;
-      }
-      #mobDrawerBackdrop.mob-open { display: block !important; }
-    }`;
-    doc.head.appendChild(st);
-
-    // 2. Previous button fix (Laptop + Phone dono ke liye)
-    doc.addEventListener("click", function(e) {
-      const btn = e.target.closest("button");
-      if (!btn || !/previous/i.test(btn.textContent || "")) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const m = (doc.body.innerText || "").match(/Question\s+(?:No\.?\s*)?(\d+)\s*(?:\/|of)/i);
-      if (m) {
-        const prevNum = parseInt(m[1], 10) - 1;
-        if (prevNum >= 1) {
-          const pBtn = Array.from(doc.querySelectorAll("button, div, span")).find(el => {
-            if (el.children.length > 0 || (el.textContent || "").trim() !== String(prevNum)) return false;
-            const r = el.getBoundingClientRect();
-            return r.width > 15 && r.width < 65 && r.height > 15 && r.height < 65;
-          });
-          if (pBtn) pBtn.click();
-        }
-      }
-    }, true);
-  } catch (e) {}
-
-  window._titleSync = setInterval(function() {
+  if (window._titleSync) clearInterval(window._titleSync);
+  pf.onload = function() {
     try {
-      const doc = pf.contentDocument || pf.contentWindow.document;
-      const all = Array.from(doc.querySelectorAll("div, span, h1, h2, h3, p, b, strong"));
+      const win = pf.contentWindow;
+      const doc = pf.contentDocument || win.document;
 
-      // Title sync
-      const match = all.find(el => {
-        if (el.tagName === "BUTTON" || el.children.length > 0) return false;
-        const r = el.getBoundingClientRect();
-        const txt = (el.textContent || "").trim();
-        return txt.length > 3 && r.width > 0 && r.top >= 0 && r.top < 55 && r.left < 100;
-      });
-      if (match) {
-        document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
-        match.style.visibility = "hidden";
+      // 0. UNIVERSAL PAUSE / RESUME (Free + Paid, Laptop + Phone sabke liye)
+      win._hubPaused = false;
+      const _origSetInterval = win.setInterval.bind(win);
+      win.setInterval = function(fn, delay, ...args) {
+        return _origSetInterval(function() {
+          if (win._hubPaused) return;
+          if (typeof fn === "function") fn(...args);
+          else win.eval(fn);
+        }, delay);
+      };
+
+      const toggleHubPause = (forceState) => {
+        win._hubPaused = typeof forceState === "boolean" ? forceState : !win._hubPaused;
+        const pBtn = document.getElementById("hubPauseBtn");
+        if (pBtn) pBtn.textContent = win._hubPaused ? "▶ Resume" : "⏸ Pause";
+        let ov = doc.getElementById("hubPauseOverlay");
+        if (win._hubPaused) {
+          if (!ov) {
+            ov = doc.createElement("div");
+            ov.id = "hubPauseOverlay";
+            ov.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-family:sans-serif;text-align:center;padding:20px;";
+            ov.innerHTML = `<div style="font-size:24px;font-weight:700;">⏸ Test Paused</div><div style="font-size:14px;color:#cbd5e1;">Timer ruk gaya hai. Wapas shuru karne ke liye niche click karein.</div><button id="hubResumeInner" type="button" style="padding:12px 28px;font-size:16px;font-weight:700;background:#10b981;color:#fff;border:none;border-radius:10px;cursor:pointer;">▶ Resume Test</button>`;
+            doc.body.appendChild(ov);
+            ov.querySelector("#hubResumeInner").addEventListener("click", () => toggleHubPause(false));
+          }
+          ov.style.display = "flex";
+        } else if (ov) {
+          ov.style.display = "none";
+        }
+      };
+
+      const topBar = document.querySelector(".player-top");
+      if (topBar) {
+        let pBtn = document.getElementById("hubPauseBtn");
+        if (!pBtn) {
+          pBtn = document.createElement("button");
+          pBtn.id = "hubPauseBtn";
+          pBtn.type = "button";
+          pBtn.style.cssText = "margin-left:auto;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:#f59e0b;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;pointer-events:auto;";
+          topBar.appendChild(pBtn);
+        }
+        pBtn.textContent = "⏸ Pause";
+        pBtn.onclick = () => toggleHubPause();
       }
 
-      // 3. Upar wala duplicate Submit button hatayein
-      const hasBottomSub = Array.from(doc.querySelectorAll("button")).some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
-      const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
-      if (topSub && hasBottomSub) topSub.style.display = "none";
+      doc.addEventListener("click", function(e) {
+        const btn = e.target.closest("button");
+        if (!btn || btn.id === "hubResumeInner") return;
+        if (/^pause$/i.test((btn.textContent || "").trim())) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          toggleHubPause(true);
+        }
+      }, true);
 
-      // 4. SIRF PHONE par: Agar test mein pehle se menu button NAHI hai, tabhi drawer banayein
-      if (window.innerWidth <= 768) {
-        const hasOwnMenu = Array.from(doc.querySelectorAll("button")).some(b => b.id !== "mobDrawerBtn" && /☰|≡/.test((b.textContent || "").trim()));
-        if (!hasOwnMenu) {
-          const qpEl = all.find(el => el.children.length === 0 && /^question palette$/i.test((el.textContent || "").trim()));
-          if (qpEl) {
-            let box = qpEl;
-            while (box.parentElement && box.parentElement !== doc.body) {
-              if (/Question\s+(?:No\.?\s*)?\d+\s*(?:\/|of)|Save\s*&\s*Next/i.test(box.parentElement.innerText || "")) break;
-              box = box.parentElement;
-            }
-            if (!/Save\s*&\s*Next/i.test(box.innerText || "")) {
-              if (!box.classList.contains("mob-drawer-pal")) {
-                box.classList.add("mob-drawer-pal");
-                box.addEventListener("click", (e) => {
-                  if (e.target.closest("button")) {
-                    setTimeout(() => {
-                      box.classList.remove("mob-open");
-                      const bg = doc.getElementById("mobDrawerBackdrop");
-                      const mb = doc.getElementById("mobDrawerBtn");
-                      if (bg) bg.classList.remove("mob-open");
-                      if (mb) mb.textContent = "☰";
-                    }, 120);
-                  }
-                });
+      // 1. SIRF PHONE (<= 768px) ke liye Testbook-style Slide-in Drawer (Laptop 100% same rahega)
+      const st = doc.createElement("style");
+      st.textContent = `@media (max-width: 768px) {
+        .mob-drawer-pal {
+          position: fixed !important;
+          top: 0 !important;
+          right: -100% !important;
+          width: 82% !important;
+          max-width: 320px !important;
+          height: 100vh !important;
+          height: 100dvh !important;
+          z-index: 99999 !important;
+          background: #ffffff !important;
+          box-shadow: -4px 0 20px rgba(0,0,0,0.45) !important;
+          overflow-y: auto !important;
+          transition: right 0.25s ease !important;
+          padding: 54px 12px 24px 12px !important;
+          box-sizing: border-box !important;
+          display: block !important;
+        }
+        .mob-drawer-pal.mob-open { right: 0 !important; }
+        #mobDrawerBtn {
+          position: fixed !important;
+          top: 7px !important;
+          right: 8px !important;
+          z-index: 100001 !important;
+          background: rgba(255,255,255,0.2) !important;
+          color: #ffffff !important;
+          border: 1px solid rgba(255,255,255,0.4) !important;
+          border-radius: 6px !important;
+          width: 36px !important;
+          height: 32px !important;
+          font-size: 19px !important;
+          line-height: 1 !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          cursor: pointer !important;
+        }
+        #mobDrawerBackdrop {
+          display: none;
+          position: fixed !important;
+          inset: 0 !important;
+          background: rgba(0,0,0,0.55) !important;
+          z-index: 99998 !important;
+        }
+        #mobDrawerBackdrop.mob-open { display: block !important; }
+      }`;
+      doc.head.appendChild(st);
+
+      // 2. Previous button fix (Laptop + Phone dono ke liye)
+      doc.addEventListener("click", function(e) {
+        const btn = e.target.closest("button");
+        if (!btn || !/previous/i.test(btn.textContent || "")) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const m = (doc.body.innerText || "").match(/Question\s+(?:No\.?\s*)?(\d+)\s*(?:\/|of)/i);
+        if (m) {
+          const prevNum = parseInt(m[1], 10) - 1;
+          if (prevNum >= 1) {
+            const pBtn = Array.from(doc.querySelectorAll("button, div, span")).find(el => {
+              if (el.children.length > 0 || (el.textContent || "").trim() !== String(prevNum)) return false;
+              const r = el.getBoundingClientRect();
+              return r.width > 15 && r.width < 65 && r.height > 15 && r.height < 65;
+            });
+            if (pBtn) pBtn.click();
+          }
+        }
+      }, true);
+    } catch (e) {}
+
+    window._titleSync = setInterval(function() {
+      try {
+        const doc = pf.contentDocument || pf.contentWindow.document;
+        const all = Array.from(doc.querySelectorAll("div, span, h1, h2, h3, p, b, strong"));
+
+        const match = all.find(el => {
+          if (el.tagName === "BUTTON" || el.children.length > 0) return false;
+          const r = el.getBoundingClientRect();
+          const txt = (el.textContent || "").trim();
+          return txt.length > 3 && r.width > 0 && r.top >= 0 && r.top < 55 && r.left < 100;
+        });
+        if (match) {
+          document.getElementById("playerCenterTitle").textContent = match.textContent.trim();
+          match.style.visibility = "hidden";
+        }
+
+        const hasBottomSub = Array.from(doc.querySelectorAll("button")).some(b => /submit/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top > 60);
+        const topSub = Array.from(doc.querySelectorAll("button")).find(b => /^submit$/i.test((b.textContent || "").trim()) && b.getBoundingClientRect().top < 60);
+        if (topSub && hasBottomSub) topSub.style.display = "none";
+
+        if (window.innerWidth <= 768) {
+          const hasOwnMenu = Array.from(doc.querySelectorAll("button")).some(b => b.id !== "mobDrawerBtn" && /☰|≡/.test((b.textContent || "").trim()));
+          if (!hasOwnMenu) {
+            const qpEl = all.find(el => el.children.length === 0 && /^question palette$/i.test((el.textContent || "").trim()));
+            if (qpEl) {
+              let box = qpEl;
+              while (box.parentElement && box.parentElement !== doc.body) {
+                if (/Question\s+(?:No\.?\s*)?\d+\s*(?:\/|of)|Save\s*&\s*Next/i.test(box.parentElement.innerText || "")) break;
+                box = box.parentElement;
               }
-              if (!doc.getElementById("mobDrawerBtn")) {
-                const bg = doc.createElement("div");
-                bg.id = "mobDrawerBackdrop";
-                doc.body.appendChild(bg);
+              if (!/Save\s*&\s*Next/i.test(box.innerText || "")) {
+                if (!box.classList.contains("mob-drawer-pal")) {
+                  box.classList.add("mob-drawer-pal");
+                  box.addEventListener("click", (e) => {
+                    if (e.target.closest("button")) {
+                      setTimeout(() => {
+                        box.classList.remove("mob-open");
+                        const bg = doc.getElementById("mobDrawerBackdrop");
+                        const mb = doc.getElementById("mobDrawerBtn");
+                        if (bg) bg.classList.remove("mob-open");
+                        if (mb) mb.textContent = "☰";
+                      }, 120);
+                    }
+                  });
+                }
+                if (!doc.getElementById("mobDrawerBtn")) {
+                  const bg = doc.createElement("div");
+                  bg.id = "mobDrawerBackdrop";
+                  doc.body.appendChild(bg);
 
-                const mBtn = doc.createElement("button");
-                mBtn.id = "mobDrawerBtn";
-                mBtn.type = "button";
-                mBtn.textContent = "☰";
-                doc.body.appendChild(mBtn);
+                  const mBtn = doc.createElement("button");
+                  mBtn.id = "mobDrawerBtn";
+                  mBtn.type = "button";
+                  mBtn.textContent = "☰";
+                  doc.body.appendChild(mBtn);
 
-                const toggle = (forceClose) => {
-                  const p = doc.querySelector(".mob-drawer-pal");
-                  if (!p) return;
-                  const open = forceClose ? false : !p.classList.contains("mob-open");
-                  p.classList.toggle("mob-open", open);
-                  bg.classList.toggle("mob-open", open);
-                  mBtn.textContent = open ? "✕" : "☰";
-                };
-                mBtn.addEventListener("click", () => toggle(false));
-                bg.addEventListener("click", () => toggle(true));
+                  const toggle = (forceClose) => {
+                    const p = doc.querySelector(".mob-drawer-pal");
+                    if (!p) return;
+                    const open = forceClose ? false : !p.classList.contains("mob-open");
+                    p.classList.toggle("mob-open", open);
+                    bg.classList.toggle("mob-open", open);
+                    mBtn.textContent = open ? "✕" : "☰";
+                  };
+                  mBtn.addEventListener("click", () => toggle(false));
+                  bg.addEventListener("click", () => toggle(true));
+                }
               }
             }
           }
         }
-      }
-    } catch (e) {}
-  }, 250);
-};
+      } catch (e) {}
+    }, 250);
+  };
 }
 
 function openPayModal(t){
@@ -1485,16 +1643,56 @@ function toggleLang(){
 function updateSubjectDropdown(){
   const sel = document.getElementById("subjFilter");
   const prev = sel.value || "ALL";
-  const subjects = [...new Set(tests.map(t => t.subj || "General"))];
   const opts = `<option value="ALL">${lang === "hi" ? "सभी विषय" : "All Subjects"}</option>` +
-    subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+    HUB_SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join("");
   sel.innerHTML = opts;
-  if(subjects.includes(prev)) sel.value = prev;
+  if(HUB_SUBJECTS.includes(prev)) sel.value = prev;
+}
+
+function renderTestCards(list){
+  const box = document.getElementById("testList");
+  if(!list.length){
+    box.innerHTML = `<div style='color:var(--muted);grid-column:1/-1;padding:12px'>${lang === "hi" ? "इस सेक्शन में अभी कोई टेस्ट नहीं है। PIN अनलॉक करके नया टेस्ट जोड़ें।" : "No tests in this section yet. Unlock PIN to add a test."}</div>`;
+    return;
+  }
+  box.innerHTML = list.map(t => {
+    const unlocked = isTestUnlocked(t);
+    const subjName = normalizeSubject(t);
+    const catName = normalizeCat(t);
+    const badgeHtml = t.isPaid
+      ? `<span class="pill paid">${unlocked ? "✅ UNLOCKED" : "🔒 ₹" + (t.price || 49)}</span>`
+      : `<span class="pill free">FREE</span>`;
+    const timerBadge = t.durationMin > 0 ? `<span class="pill sub">⏱ ${t.durationMin} min</span>` : "";
+    const btnHtml = (t.isPaid && !unlocked)
+      ? `<button class="go-btn pay" onclick="openTest('${t.id}')">🔒 Unlock (₹${t.price || 49})</button>`
+      : `<button class="go-btn" onclick="openTest('${t.id}')">Go To Test →</button>`;
+
+    return `
+      <div class="tcard">
+        <div>
+          <div class="tcard-top">
+            <span class="pill">${catName}</span>
+            <span class="pill sub">${subjName}</span>
+            ${timerBadge}
+            ${badgeHtml}
+          </div>
+          <div class="t-title">${t.title}</div>
+          <div class="t-meta">${t.meta || "+1 / -0.33"}${isAdmin && t.isPaid && t.unlockCode ? ` • Master: <b>${t.unlockCode}</b>` : ""}</div>
+          <div class="prog-bar"><div class="prog-fill ${t.isPaid && !unlocked ? "paid" : ""}"></div></div>
+        </div>
+        <div class="btn-row">
+          ${btnHtml}
+          ${isAdmin ? `<button class="top-btn" style="padding:9px 10px" title="Edit Timer" onclick="editTestTimer('${t.id}')">⏱</button>` : ""}
+          ${isAdmin ? `<button class="del-btn" onclick="deleteTest('${t.id}')">Delete</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function renderTests(){
-  const fullCount = tests.filter(t => t.cat === "Full Test").length;
-  const chapCount = tests.filter(t => t.cat === "Chapter Test").length;
+  const fullCount = tests.filter(t => normalizeCat(t) === "Full Test").length;
+  const chapCount = tests.filter(t => normalizeCat(t) === "Chapter Test").length;
   const freeCount = tests.filter(t => !t.isPaid).length;
   const paidCount = tests.filter(t => t.isPaid).length;
 
@@ -1511,54 +1709,132 @@ function renderTests(){
 
   const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
   const sFilter = document.getElementById("subjFilter").value;
-
-  const list = tests.filter(t => {
-    let okCat = true;
-    if(activeCat === "Full Test" || activeCat === "Chapter Test") okCat = t.cat === activeCat;
-    else if(activeCat === "Free") okCat = !t.isPaid;
-    else if(activeCat === "Paid") okCat = !!t.isPaid;
-    const okSubj = sFilter === "ALL" || (t.subj || "General") === sFilter;
-    const okQ = !q || (t.title || "").toLowerCase().includes(q) || (t.subj || "").toLowerCase().includes(q);
-    return okCat && okSubj && okQ;
-  });
-
+  const heading = document.getElementById("secHeading");
+  const navBar = document.getElementById("navBar");
   const box = document.getElementById("testList");
-  if(!list.length){
-    box.innerHTML = `<div style='color:var(--muted);grid-column:1/-1;padding:12px'>${lang === "hi" ? "इस फ़ोल्डर में कोई टेस्ट नहीं है। PIN अनलॉक करके नया टेस्ट जोड़ें।" : "No tests in this folder. Unlock PIN to add a test."}</div>`;
+
+  // Search ya Top Subject Filter ya Sidebar Full/Chapter view
+  if(q || sFilter !== "ALL" || activeCat === "Full Test" || activeCat === "Chapter Test"){
+    navBar.classList.add("hidden");
+    heading.textContent = q ? `Search: "${q}"` : (activeCat === "Full Test" || activeCat === "Chapter Test" ? activeCat : sFilter + " Tests");
+    const list = tests.filter(t => {
+      let okCat = true;
+      if(activeCat === "Full Test" || activeCat === "Chapter Test") okCat = normalizeCat(t) === activeCat;
+      const subj = normalizeSubject(t);
+      const okSubj = sFilter === "ALL" || subj === sFilter;
+      const okQ = !q || (t.title || "").toLowerCase().includes(q) || subj.toLowerCase().includes(q);
+      return okCat && okSubj && okQ;
+    });
+    renderTestCards(list);
     return;
   }
 
-  box.innerHTML = list.map(t => {
-    const unlocked = isTestUnlocked(t);
-    const badgeHtml = t.isPaid
-      ? `<span class="pill paid">${unlocked ? "✅ UNLOCKED" : "🔒 ₹" + (t.price || 49)}</span>`
-      : `<span class="pill free">FREE</span>`;
-    const timerBadge = t.durationMin > 0 ? `<span class="pill sub">⏱ ${t.durationMin} min</span>` : "";
-    const btnHtml = (t.isPaid && !unlocked)
-      ? `<button class="go-btn pay" onclick="openTest('${t.id}')">🔒 Unlock (₹${t.price || 49})</button>`
-      : `<button class="go-btn" onclick="openTest('${t.id}')">Go To Test →</button>`;
-
-    return `
-      <div class="tcard">
+  // LEVEL 0: First Page -> Free Series & Paid Series
+  if(!navSeries){
+    heading.textContent = "Your Test Series";
+    navBar.classList.add("hidden");
+    box.innerHTML = `
+      <div class="folder-card free-hero" onclick="openSeries('Free')">
+        <div class="folder-ico">🟢</div>
         <div>
-          <div class="tcard-top">
-            <span class="pill">${t.cat || "Full Test"}</span>
-            <span class="pill sub">${t.subj || "General"}</span>
-            ${timerBadge}
-            ${badgeHtml}
-          </div>
-          <div class="t-title">${t.title}</div>
-          <div class="t-meta">${t.meta || "+1 / -0.33"}${isAdmin && t.isPaid && t.unlockCode ? ` • Master: <b>${t.unlockCode}</b>` : ""}</div>
-          <div class="prog-bar"><div class="prog-fill ${t.isPaid && !unlocked ? "paid" : ""}"></div></div>
+          <div class="folder-title">Free Series</div>
+          <div class="folder-sub">MATH • SCIENCE • REASONING • TRADE • GK GS • BSED</div>
         </div>
-        <div class="btn-row">
-          ${btnHtml}
-          ${isAdmin ? `<button class="top-btn" style="padding:9px 10px" title="Edit Timer" onclick="editTestTimer('${t.id}')">⏱</button>` : ""}
-          ${isAdmin ? `<button class="del-btn" onclick="deleteTest('${t.id}')">Delete</button>` : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill free">${freeCount} Tests Available</span>
+          <span style="font-weight:700;color:var(--teal)">Open →</span>
+        </div>
+      </div>
+
+      <div class="folder-card paid-hero" onclick="openSeries('Paid')">
+        <div class="folder-ico">🔒</div>
+        <div>
+          <div class="folder-title">Paid Series</div>
+          <div class="folder-sub">MATH • SCIENCE • REASONING • TRADE • GK GS • BSED</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill paid">${paidCount} Tests Available</span>
+          <span style="font-weight:700;color:var(--warn)">Open →</span>
         </div>
       </div>
     `;
-  }).join("");
+    return;
+  }
+
+  const seriesTests = tests.filter(t => navSeries === "Paid" ? !!t.isPaid : !t.isPaid);
+  const seriesLabel = navSeries === "Paid" ? "🔒 Paid Series" : "🟢 Free Series";
+
+  // LEVEL 1: Subjects inside Free / Paid Series
+  if(!navSubject){
+    heading.textContent = `${seriesLabel} — Subjects`;
+    navBar.classList.remove("hidden");
+    navBar.innerHTML = `<button class="top-btn" onclick="navBack()">← Back to Series</button>`;
+    box.innerHTML = HUB_SUBJECTS.map(subj => {
+      const sTests = seriesTests.filter(t => normalizeSubject(t) === subj);
+      const fCnt = sTests.filter(t => normalizeCat(t) === "Full Test").length;
+      const cCnt = sTests.filter(t => normalizeCat(t) === "Chapter Test").length;
+      return `
+        <div class="folder-card" onclick="openSubject('${subj}')">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="folder-ico">${SUBJ_ICONS[subj] || "📘"}</div>
+            <span class="pill ${navSeries === "Paid" ? "paid" : "free"}">${sTests.length} Tests</span>
+          </div>
+          <div>
+            <div class="folder-title">${subj}</div>
+            <div class="folder-sub">Full Test (${fCnt}) • Chapter Test (${cCnt})</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return;
+  }
+
+  const subjTests = seriesTests.filter(t => normalizeSubject(t) === navSubject);
+
+  // LEVEL 2: Full Test & Chapter Test inside Subject
+  if(!navType){
+    heading.textContent = `${seriesLabel} › ${navSubject}`;
+    navBar.classList.remove("hidden");
+    navBar.innerHTML = `<button class="top-btn" onclick="navBack()">← Back to Subjects</button>`;
+    const fCnt = subjTests.filter(t => normalizeCat(t) === "Full Test").length;
+    const cCnt = subjTests.filter(t => normalizeCat(t) === "Chapter Test").length;
+    box.innerHTML = `
+      <div class="folder-card" onclick="openType('Full Test')">
+        <div class="folder-ico">📋</div>
+        <div>
+          <div class="folder-title">Full Test</div>
+          <div class="folder-sub">${navSubject} Full-Length Mock Tests</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill">${fCnt} Tests</span>
+          <span style="font-weight:700;color:var(--teal)">Open →</span>
+        </div>
+      </div>
+
+      <div class="folder-card" onclick="openType('Chapter Test')">
+        <div class="folder-ico">📚</div>
+        <div>
+          <div class="folder-title">Chapter Test</div>
+          <div class="folder-sub">${navSubject} Chapter-wise Practice Tests</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill">${cCnt} Tests</span>
+          <span style="font-weight:700;color:var(--teal)">Open →</span>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // LEVEL 3: Actual Tests inside Series > Subject > Full/Chapter Test
+  heading.textContent = `${seriesLabel} › ${navSubject} › ${navType}`;
+  navBar.classList.remove("hidden");
+  navBar.innerHTML = `
+    <button class="top-btn" onclick="navBack()">← Back</button>
+    ${isAdmin ? `<button class="top-btn primary" onclick="openAddInCurrentSection()">+ Add Test Here</button>` : ""}
+  `;
+  const finalTests = subjTests.filter(t => normalizeCat(t) === navType);
+  renderTestCards(finalTests);
 }
 
 if("serviceWorker" in navigator){
